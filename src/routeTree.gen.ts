@@ -8,35 +8,104 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as rootRouteImport } from './pages/__root'
+import { Route as HomeRouteImport } from './pages/home'
+import { Route as AboutRouteImport } from './pages/about'
+import { Route as RobotsDottxtRouteImport } from './pages/robots[.]txt'
+import { Route as BlogsBlogsHomeRouteImport } from './pages/blogs/blogs-home'
+import { Route as BlogsBlogSlugRouteImport } from './pages/blogs/$blogSlug'
+import { Route as LegalPrivacyRouteImport } from './pages/legal/privacy'
 
-const IndexRoute = IndexRouteImport.update({
+const HomeRoute = HomeRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsBlogsHomeRoute = BlogsBlogsHomeRouteImport.update({
+  id: '/blogs/',
+  path: '/blogs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsBlogSlugRoute = BlogsBlogSlugRouteImport.update({
+  id: '/blogs/$blogSlug',
+  path: '/blogs/$blogSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
+  id: '/legal/privacy',
+  path: '/legal/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof HomeRoute
+  '/about': typeof AboutRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/blogs/': typeof BlogsBlogsHomeRoute
+  '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof HomeRoute
+  '/about': typeof AboutRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/blogs': typeof BlogsBlogsHomeRoute
+  '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/': typeof HomeRoute
+  '/about': typeof AboutRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/blogs/': typeof BlogsBlogsHomeRoute
+  '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
+  '/legal/privacy': typeof LegalPrivacyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/robots.txt'
+    | '/blogs/'
+    | '/blogs/$blogSlug'
+    | '/legal/privacy'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/robots.txt'
+    | '/blogs'
+    | '/blogs/$blogSlug'
+    | '/legal/privacy'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/robots.txt'
+    | '/blogs/'
+    | '/blogs/$blogSlug'
+    | '/legal/privacy'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  HomeRoute: typeof HomeRoute
+  AboutRoute: typeof AboutRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  BlogsBlogsHomeRoute: typeof BlogsBlogsHomeRoute
+  BlogsBlogSlugRoute: typeof BlogsBlogSlugRoute
+  LegalPrivacyRoute: typeof LegalPrivacyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -45,14 +114,54 @@ declare module '@tanstack/react-router' {
       id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs/': {
+      id: '/blogs/'
+      path: '/blogs'
+      fullPath: '/blogs/'
+      preLoaderRoute: typeof BlogsBlogsHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs/$blogSlug': {
+      id: '/blogs/$blogSlug'
+      path: '/blogs/$blogSlug'
+      fullPath: '/blogs/$blogSlug'
+      preLoaderRoute: typeof BlogsBlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/privacy': {
+      id: '/legal/privacy'
+      path: '/legal/privacy'
+      fullPath: '/legal/privacy'
+      preLoaderRoute: typeof LegalPrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  HomeRoute: HomeRoute,
+  AboutRoute: AboutRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  BlogsBlogsHomeRoute: BlogsBlogsHomeRoute,
+  BlogsBlogSlugRoute: BlogsBlogSlugRoute,
+  LegalPrivacyRoute: LegalPrivacyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
