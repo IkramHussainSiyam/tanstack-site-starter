@@ -1,21 +1,31 @@
-//  @ts-check
+// @ts-check
 
-import { tanstackConfig } from '@tanstack/eslint-config'
+import { tanstackConfig } from "@tanstack/eslint-config";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 
 export default [
   ...tanstackConfig,
+  jsxA11y.flatConfigs.recommended,
   {
+    settings: {
+      "jsx-a11y": {
+        polymorphicPropName: "as",
+        components: {
+          Link: "a",
+        },
+      },
+    },
     rules: {
-      'import/no-cycle': 'off',
-      'import/order': 'off',
-      'sort-imports': 'off',
-      '@typescript-eslint/array-type': 'off',
-      '@typescript-eslint/require-await': 'off',
-      'pnpm/json-enforce-catalog': 'off',
-      'import/consistent-type-specifier-style': 'off',
+      "import/no-cycle": "off",
+      "import/order": "off",
+      "sort-imports": "off",
+      "@typescript-eslint/array-type": "off",
+      "@typescript-eslint/require-await": "off",
+      "pnpm/json-enforce-catalog": "off",
+      "import/consistent-type-specifier-style": "off",
     },
   },
   {
-    ignores: ['eslint.config.js', 'prettier.config.js'],
+    ignores: ["eslint.config.js", "prettier.config.js"],
   },
-]
+];
