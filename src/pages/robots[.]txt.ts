@@ -1,4 +1,4 @@
-import site from '#/site'
+import site from '#/utils/site'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/robots.txt')({

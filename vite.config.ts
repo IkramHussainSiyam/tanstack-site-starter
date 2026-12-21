@@ -1,4 +1,4 @@
-import site from '#/site'
+import site from '#/utils/site'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import { devtools } from '@tanstack/devtools-vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
@@ -8,7 +8,7 @@ import { defineConfig } from 'vite'
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
-    devtools(),
+    devtools({ injectSource: { enabled: false } }),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tanstackStart({
       router: {
@@ -23,9 +23,9 @@ const config = defineConfig({
         // If disabled, only the root path or the paths defined in the pages config will be prerendered
         autoStaticPathsDiscovery: true,
         crawlLinks: true,
+        failOnError: true,
         // Filter function takes the page object and returns whether it should prerender
         // filter: ({ path }) => !path.startsWith('/do-not-render-me'),
-        failOnError: true,
       },
       sitemap: {
         enabled: true,
