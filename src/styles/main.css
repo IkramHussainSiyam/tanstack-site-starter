@@ -1,15 +1,6 @@
 @layer reset, base, compositions, components, utils;
 
-@layer reset {
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-}
-
-@layer base {
-  body {
-    padding: 5rem;
-  }
-}
+@import "./reset.css" layer(reset);
+@import "./base.css" layer(base);
+/* @import "./compositions.css" layer(compositions);
+@import "./utils.css" layer(utils); */

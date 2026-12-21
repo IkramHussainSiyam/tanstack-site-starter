@@ -20,7 +20,6 @@ css`
 
       :is(h2, h3, h4) {
         font-size: 2rem;
-        font-weight: 500;
       }
 
       p {

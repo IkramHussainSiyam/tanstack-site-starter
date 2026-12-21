@@ -1,3 +1,4 @@
+import siteFonts from "#/assets/fonts";
 import site from "#/utils/site";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
@@ -16,13 +17,6 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      // {
-      //   rel: 'preload',
-      //   href: interFont,
-      //   as: 'font',
-      //   type: 'font/woff2',
-      //   crossOrigin: 'anonymous',
-      // },
       // favicons
       { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       {
@@ -44,6 +38,8 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: appCss,
       },
+      // fonts
+      ...siteFonts,
     ],
   }),
   shellComponent: RootDocument,
