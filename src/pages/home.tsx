@@ -1,3 +1,4 @@
+import Card from "#/components/Card";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -14,6 +15,7 @@ function Home() {
       <p className="mt-4 text-lg" data-test="test-1" data-test-2="test-2">
         Edit <code>src/routes/index.tsx</code> to get started.
       </p>
+      <Card />
     </div>
   );
 }

@@ -1,20 +1,21 @@
-import site from '#/utils/site'
-import { cloudflare } from '@cloudflare/vite-plugin'
-import { devtools } from '@tanstack/devtools-vite'
-import { tanstackStart } from '@tanstack/react-start/plugin/vite'
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import site from "#/utils/site";
+import { inlineGlobalCss } from "#/vite.plugins";
+import { cloudflare } from "@cloudflare/vite-plugin";
+import { devtools } from "@tanstack/devtools-vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools({ injectSource: { enabled: false } }),
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
       router: {
         indexToken: /^(home|.*-home)$/,
-        routeToken: 'layout',
-        routesDirectory: 'pages',
+        routeToken: "layout",
+        routesDirectory: "pages",
       },
       prerender: {
         enabled: true,
@@ -33,7 +34,8 @@ const config = defineConfig({
       },
     }),
     react(),
+    inlineGlobalCss(),
   ],
-})
+});
 
-export default config
+export default config;

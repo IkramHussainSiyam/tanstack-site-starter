@@ -1,9 +1,15 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer reset, base, compositions, components, utils;
+
+@layer reset {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
-body {
-  padding: 5rem;
+@layer base {
+  body {
+    padding: 5rem;
+  }
 }
