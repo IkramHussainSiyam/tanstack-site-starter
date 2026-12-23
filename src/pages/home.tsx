@@ -1,4 +1,7 @@
+import coupleHorizontal from "#/assets/images/couple-horizontal.png?responsive";
+import coupleVertical from "#/assets/images/couple-vertical.jpg?responsive";
 import Card from "#/components/Card";
+import Image from "#/components/Image";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -16,6 +19,8 @@ function Home() {
         Edit <code>src/routes/index.tsx</code> to get started.
       </p>
       <Card />
+      <Image src={coupleHorizontal} alt="A couple, landscape photo" />
+      <Image src={coupleVertical} alt="A couple, portrait photo" />
     </div>
   );
 }

@@ -30,8 +30,98 @@ If you prefer not to use Tailwind CSS:
 3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
 4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
 
-## Linting & Formatting
+## Images
 
+Images are optimized at build time with [vite-imagetools](https://github.com/JonasKruckenberg/imagetools). You import an image with `?responsive` and render it with `<Image>`; the build does the rest:
+
+- converts it to WebP (optionally AVIF) at several widths, never larger than the original
+- writes a `srcset`, so each device downloads only the size it needs
+- sets `width` and `height`, so the page does not shift while the image loads
+- lazy-loads it, and shows a blurred placeholder until it appears
+- strips private metadata (EXIF, GPS) from the files
+
+### Usage
+
+Put source images in `src/assets/images/` (not in `public/`, which is never processed). Use the largest, best-quality original you have; the build makes the smaller versions.
+
+```tsx
+import hero from "#/assets/images/hero.jpg?responsive";
+import Image from "#/components/Image";
+
+<Image src={hero} alt="Two people walking on a beach at sunset" />;
+```
+
+`alt` is required. Describe what the image shows; use `alt=""` only for purely decorative images.
+
+### Which props to use
+
+| Image                                    | What to write                                             |
+| ---------------------------------------- | --------------------------------------------------------- |
+| Main image at the top of the page (hero) | `priority`                                                |
+| Full-width image further down            | nothing extra                                             |
+| Image in a column, card or grid          | `sizes`, e.g. `sizes="(min-width: 48rem) 50vw, 100vw"`    |
+| Logo, icon or other transparent PNG      | nothing extra (WebP keeps transparency; no blur is added) |
+
+**`priority`**: use it on the one image that is visible as soon as the page opens, usually the largest image above the fold. It loads that image immediately at high priority and preloads it in `<head>`. Do not put it on every image: it switches off lazy loading.
+
+**`sizes`**: tells the browser how wide the image is shown, before it has loaded the CSS. The default is `100vw` (full screen width). For any image narrower than the screen, set it, or the browser downloads a file much larger than needed. Read it as "from this screen width up, the image is this wide":
+
+```tsx
+// Half the screen from 48rem up, full width below
+<Image src={photo} alt="..." sizes="(min-width: 48rem) 50vw, 100vw" />
+
+// Never wider than 24rem
+<Image src={avatar} alt="..." sizes="24rem" />
+```
+
+**`placeholder={false}`**: turns off the blurred preview for one image.
+
+Any other `<img>` prop (`className`, `style`, `loading`, `onClick`, ...) is passed to the `<img>` element. Style the image with `className` as you would a plain `<img>`; for cropping, use `object-fit: cover` together with a fixed `aspect-ratio` or height.
+
+### Import options
+
+Everything goes in the import path. Put `responsive` **last** when you add other options; the types only match `?responsive` or `...&responsive`.
+
+| Import                                 | Result                                                          |
+| -------------------------------------- | --------------------------------------------------------------- |
+| `hero.jpg?responsive`                  | WebP at 640, 960, 1280 and 1920 px                              |
+| `hero.jpg?format=avif;webp&responsive` | AVIF, with WebP for browsers without AVIF (renders `<picture>`) |
+| `hero.jpg?w=400;800&responsive`        | Only these widths                                               |
+| `hero.jpg?quality=60&responsive`       | Smaller files, lower quality (WebP default is 80)               |
+
+Any [imagetools directive](https://github.com/JonasKruckenberg/imagetools/blob/main/docs/directives.md) works the same way and overrides the defaults.
+
+**When to use AVIF**: AVIF files are about 20–30% smaller than WebP but take longer to build. Use it for large hero and full-width photos; WebP is enough for everything else.
+
+### Changing the defaults
+
+The project-wide defaults are set where the plugin is registered in `vite.config.ts`:
+
+```ts
+responsiveImages({
+  widths: [640, 960, 1280, 1920], // widths generated for every image
+  formats: ["webp"], // best first; the last one is the fallback
+  placeholderWidth: 16, // larger = sharper, heavier placeholder
+}),
+```
+
+### Good to know
+
+- **Images that do not use `?responsive`** are copied to the build unchanged. That is what you want for CSS `background-image: url(...)` and for files that must keep their exact format.
+- **In `pnpm dev`** each image is generated the first time it is requested, so images appear slowly the first time. Judge loading and the blur effect with `pnpm build && pnpm preview`.
+- **Build cache**: processed images are cached in `node_modules/.cache/imagetools`, so only new or changed images slow the build. Delete that folder if output ever looks stale.
+- **The placeholder** is a tiny inline image (about 0.5 KB) in the HTML. It is the `<img>`'s background, so it works before any JavaScript runs.
+- **SVG** is not processed: import it normally and render it with a plain `<img>`, or inline. **Animated GIFs** should be imported without `?responsive`, which would turn them into a still image (better: convert them to a muted, looping `<video>`).
+
+### Where the code lives
+
+| File                       | What it does                                                            |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `src/vite.plugins.ts`      | `responsiveImages()`: the `?responsive` preset and the blur placeholder |
+| `src/components/Image.tsx` | `<Image>` component                                                     |
+| `src/images.d.ts`          | TypeScript types for `?responsive` imports                              |
+
+## Linting & Formatting
 
 This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
 
@@ -40,7 +130,6 @@ pnpm lint
 pnpm format
 pnpm check
 ```
-
 
 ## Deploy to Cloudflare Workers
 
@@ -53,8 +142,6 @@ This project uses the Cloudflare Vite plugin (configured in `vite.config.ts`) an
 For production env vars, run `wrangler secret put MY_VAR` for each secret listed in `.env.example`. Public (non-secret) vars go in `wrangler.jsonc` under `vars`.
 
 KV, D1, R2, and Durable Object bindings are configured in `wrangler.jsonc` — see https://developers.cloudflare.com/workers/wrangler/configuration/.
-
-
 
 ## Routing
 
@@ -93,14 +180,14 @@ In the File Based Routing setup the layout is located in `src/routes/__root.tsx`
 Here is an example layout that includes a header:
 
 ```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "My App" },
     ],
   }),
   shellComponent: ({ children }) => (
@@ -120,7 +207,7 @@ export const Route = createRootRoute({
       </body>
     </html>
   ),
-})
+});
 ```
 
 More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
@@ -130,23 +217,23 @@ More information on layouts can be found in the [Layouts documentation](https://
 TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
 
 ```tsx
-import { createServerFn } from '@tanstack/react-start'
+import { createServerFn } from "@tanstack/react-start";
 
 const getServerTime = createServerFn({
-  method: 'GET',
+  method: "GET",
 }).handler(async () => {
-  return new Date().toISOString()
-})
+  return new Date().toISOString();
+});
 
 // Use in a component
 function MyComponent() {
-  const [time, setTime] = useState('')
-  
+  const [time, setTime] = useState("");
+
   useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
+    getServerTime().then(setTime);
+  }, []);
+
+  return <div>Server time: {time}</div>;
 }
 ```
 
@@ -155,16 +242,16 @@ function MyComponent() {
 You can create API routes by using the `server` property in your route definitions:
 
 ```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
+import { createFileRoute } from "@tanstack/react-router";
+import { json } from "@tanstack/react-start";
 
-export const Route = createFileRoute('/api/hello')({
+export const Route = createFileRoute("/api/hello")({
   server: {
     handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
+      GET: () => json({ message: "Hello, World!" }),
     },
   },
-})
+});
 ```
 
 ## Data Fetching
@@ -174,31 +261,29 @@ There are multiple ways to fetch data in your application. You can use TanStack 
 For example:
 
 ```tsx
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/people')({
+export const Route = createFileRoute("/people")({
   loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
+    const response = await fetch("https://swapi.dev/api/people");
+    return response.json();
   },
   component: PeopleComponent,
-})
+});
 
 function PeopleComponent() {
-  const data = Route.useLoaderData()
+  const data = Route.useLoaderData();
   return (
     <ul>
       {data.results.map((person) => (
         <li key={person.name}>{person.name}</li>
       ))}
     </ul>
-  )
+  );
 }
 ```
 
 Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-
 
 # Learn More
 

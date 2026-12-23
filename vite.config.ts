@@ -1,10 +1,11 @@
 import site from "#/utils/site";
-import { inlineGlobalCss } from "#/vite.plugins";
+import { inlineGlobalCss, responsiveImages } from "#/vite.plugins";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { imagetools } from "vite-imagetools";
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -35,6 +36,8 @@ const config = defineConfig({
     }),
     react(),
     inlineGlobalCss(),
+    responsiveImages(),
+    imagetools(),
   ],
 });
 

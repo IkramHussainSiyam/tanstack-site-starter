@@ -1,35 +1,19 @@
-// vite-plugin-inline-global-css.ts
-//
-// Write plain global CSS next to your component, SFC-style:
-//
-//   css`
-//     .card { padding: 1rem; background: url(./bg.svg); }
-//   `;
-//
-//   export function Card() { return <div className="card" />; }
-//
-// Each top-level css`...` block is extracted into a real CSS module that goes
-// through Vite's normal CSS pipeline (PostCSS, url()/@import resolution,
-// minification, code-splitting, HMR). The block is removed from the JS.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
+import { imagetools, type OutputFormat } from "vite-imagetools";
+
+// -----------------------------
+//  Same component file css
+// -----------------------------
 
 export interface InlineGlobalCssOptions {
-  /** Files to scan. Default: .jsx / .tsx */
   include?: RegExp;
 }
 
-// Virtual CSS modules sit next to their source file (Button.tsx.inline-0-1a2b3c4d.css),
-// so relative url() and @import resolve the same way they would in a real .css file.
-// The content hash changes the module id whenever the CSS changes; that is what
-// makes HMR swap the style (Vite prunes the old <style> on its own).
 const VIRTUAL_RE = /^(.+\.[cm]?[jt]sx?)\.inline-(\d+)-[0-9a-f]{8}\.css$/;
 
-// A css`...` block at the start of a line, optionally bound to a variable:
-//   css`...`;    const x = css`...`;    export const x = css`...`;
-// The body allows escaped characters (\`) but stops at the first bare backtick.
 const BLOCK_RE =
   /^([ \t]*)((?:export[ \t]+)?(?:const|let|var)[ \t]+[\w$]+[ \t]*=[ \t]*)?css`((?:[^`\\]|\\[\s\S])*)`[ \t]*;?/gm;
 
@@ -49,8 +33,6 @@ function extractBlocks(code: string): CssBlock[] {
       end: m.index + m[0].length,
       indent: m[1],
       declaration: m[2],
-      // Template-literal escapes \` and \$ become plain characters. Everything else stays
-      // raw, so CSS escapes such as content: "\201C" survive untouched.
       css: m[3].replace(/\\([`$])/g, "$1"),
     });
   }
@@ -136,4 +118,97 @@ export function inlineGlobalCss(options: InlineGlobalCssOptions = {}): Plugin {
       return { code: `${out}\n${imports.join("\n")}\n`, map: null };
     },
   };
+}
+
+// -----------------------------
+//  Responsive Image
+// -----------------------------
+
+export interface ResponsiveImage {
+  src: string;
+  width: number;
+  height: number;
+  sources: { format: string; srcset: string }[];
+  placeholder?: string;
+}
+
+export interface ResponsiveImagesOptions {
+  widths?: number[];
+  formats?: string[];
+  placeholderWidth?: number;
+}
+
+type ProcessedImage = Parameters<ReturnType<OutputFormat>>[0][number];
+
+async function blurPlaceholder(image: ProcessedImage, width: number) {
+  const { data, info } = await image.image
+    .clone()
+    .resize({ width })
+    .webp({ quality: 40 })
+    .toBuffer({ resolveWithObject: true });
+
+  // The tiny WebP is stretched over the image and blurred by an SVG filter, so it
+  // looks smooth at any size. feFuncA keeps the blurred edges opaque.
+  const svg =
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${info.width} ${info.height}' preserveAspectRatio='none'>` +
+    `<filter id='b' color-interpolation-filters='sRGB'><feGaussianBlur stdDeviation='1'/>` +
+    `<feComponentTransfer><feFuncA type='discrete' tableValues='1 1'/></feComponentTransfer></filter>` +
+    `<image filter='url(#b)' width='100%' height='100%' preserveAspectRatio='none' href='data:image/webp;base64,${data.toString("base64")}'/>` +
+    `</svg>`;
+  return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+}
+
+function responsiveFormat(placeholderWidth: number): OutputFormat {
+  return () => async (images) => {
+    // Group by format, keeping the order of the `format` directive (best first).
+    const byFormat = new Map<string, ProcessedImage[]>();
+    for (const image of images) {
+      const format = String(image.transforms.format ?? image.sharpMetadata.format);
+      byFormat.set(format, [...(byFormat.get(format) ?? []), image]);
+    }
+
+    const sources = [...byFormat].map(([format, list]) => ({
+      format,
+      srcset: [...list]
+        .sort((a, b) => a.info.width - b.info.width)
+        .map((i) => `${i.src} ${i.info.width}w`)
+        .join(", "),
+    }));
+
+    const fallback = [...byFormat.values()].at(-1) ?? [];
+    const largest = fallback.reduce((a, b) => (b.info.width > a.info.width ? b : a));
+    const smallest = fallback.reduce((a, b) => (b.info.width < a.info.width ? b : a));
+
+    const result: ResponsiveImage = {
+      src: largest.src,
+      width: largest.info.width,
+      height: largest.info.height,
+      sources,
+      placeholder: smallest.sharpMetadata.hasAlpha
+        ? undefined
+        : await blurPlaceholder(smallest, placeholderWidth),
+    };
+    return result;
+  };
+}
+
+export function responsiveImages({
+  widths = [640, 960, 1280, 1920],
+  formats = ["webp"],
+  placeholderWidth = 10,
+}: ResponsiveImagesOptions = {}): Plugin {
+  return imagetools({
+    extendOutputFormats: (builtins) => ({
+      ...builtins,
+      responsive: responsiveFormat(placeholderWidth),
+    }),
+    defaultDirectives: (url) => {
+      if (!url.searchParams.has("responsive")) return new URLSearchParams();
+      return new URLSearchParams({
+        as: "responsive",
+        format: formats.join(";"),
+        w: widths.join(";"),
+      });
+    },
+  });
 }
