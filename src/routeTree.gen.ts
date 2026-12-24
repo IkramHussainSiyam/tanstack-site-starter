@@ -14,7 +14,6 @@ import { Route as AboutRouteImport } from './pages/about'
 import { Route as RobotsDottxtRouteImport } from './pages/robots[.]txt'
 import { Route as BlogsBlogsHomeRouteImport } from './pages/blogs/blogs-home'
 import { Route as BlogsBlogSlugRouteImport } from './pages/blogs/$blogSlug'
-import { Route as LegalPrivacyRouteImport } from './pages/legal/privacy'
 
 const HomeRoute = HomeRouteImport.update({
   id: '/',
@@ -41,11 +40,6 @@ const BlogsBlogSlugRoute = BlogsBlogSlugRouteImport.update({
   path: '/blogs/$blogSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
-  id: '/legal/privacy',
-  path: '/legal/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeRoute
@@ -53,7 +47,6 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/blogs/': typeof BlogsBlogsHomeRoute
   '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
-  '/legal/privacy': typeof LegalPrivacyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof HomeRoute
@@ -61,7 +54,6 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/blogs': typeof BlogsBlogsHomeRoute
   '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
-  '/legal/privacy': typeof LegalPrivacyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,33 +62,14 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/blogs/': typeof BlogsBlogsHomeRoute
   '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
-  '/legal/privacy': typeof LegalPrivacyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/about'
-    | '/robots.txt'
-    | '/blogs/'
-    | '/blogs/$blogSlug'
-    | '/legal/privacy'
+  fullPaths: '/' | '/about' | '/robots.txt' | '/blogs/' | '/blogs/$blogSlug'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/about'
-    | '/robots.txt'
-    | '/blogs'
-    | '/blogs/$blogSlug'
-    | '/legal/privacy'
+  to: '/' | '/about' | '/robots.txt' | '/blogs' | '/blogs/$blogSlug'
   id:
-    | '__root__'
-    | '/'
-    | '/about'
-    | '/robots.txt'
-    | '/blogs/'
-    | '/blogs/$blogSlug'
-    | '/legal/privacy'
+    '__root__' | '/' | '/about' | '/robots.txt' | '/blogs/' | '/blogs/$blogSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -105,7 +78,6 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   BlogsBlogsHomeRoute: typeof BlogsBlogsHomeRoute
   BlogsBlogSlugRoute: typeof BlogsBlogSlugRoute
-  LegalPrivacyRoute: typeof LegalPrivacyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -145,13 +117,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogsBlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/legal/privacy': {
-      id: '/legal/privacy'
-      path: '/legal/privacy'
-      fullPath: '/legal/privacy'
-      preLoaderRoute: typeof LegalPrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -161,7 +126,6 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   BlogsBlogsHomeRoute: BlogsBlogsHomeRoute,
   BlogsBlogSlugRoute: BlogsBlogSlugRoute,
-  LegalPrivacyRoute: LegalPrivacyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

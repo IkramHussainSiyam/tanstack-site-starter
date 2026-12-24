@@ -1,9 +1,27 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { getSingleBlog } from "#/content/content.functions";
+import { seo } from "#/utils/seo";
 
-export const Route = createFileRoute('/blogs/$blogSlug')({
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/blogs/$blogSlug")({
+  loader: ({ params: { blogSlug: slug } }) => getSingleBlog({ data: { slug } }),
+  head: ({ loaderData: blog }) =>
+    seo({ path: `/blogs/${blog?.slug}`, title: blog?.title, description: blog?.description }),
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
-  return <div>Hello "/blogs/$blogSlug"!</div>
+  const singleBlog = Route.useLoaderData();
+
+  return (
+    <main>
+      <h1>{singleBlog.title}</h1>
+      <p>{singleBlog.description}</p>
+      <p>Author: {singleBlog.author}</p>
+
+      <hr style={{ marginBlock: "2rem" }} />
+
+      <article dangerouslySetInnerHTML={{ __html: singleBlog.html }}></article>
+    </main>
+  );
 }

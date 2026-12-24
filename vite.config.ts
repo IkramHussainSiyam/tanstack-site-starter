@@ -1,5 +1,6 @@
 import tanstackConfig from "#/tanstack.config";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import contentCollections from "@content-collections/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
@@ -11,6 +12,7 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools({ injectSource: { enabled: false } }),
+    contentCollections(),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart(tanstackConfig),
     react(),

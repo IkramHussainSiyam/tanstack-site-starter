@@ -23,6 +23,7 @@ export default [
       "@typescript-eslint/require-await": "off",
       "pnpm/json-enforce-catalog": "off",
       "import/consistent-type-specifier-style": "off",
+      "jsx-a11y/anchor-is-valid": ["error", { components: ["Link"], specialLink: ["to"] }],
     },
   },
   {

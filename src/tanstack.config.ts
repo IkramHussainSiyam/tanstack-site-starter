@@ -14,7 +14,7 @@ const tanstackConfig = {
     autoSubfolderIndex: false,
     autoStaticPathsDiscovery: true,
     crawlLinks: true,
-    filter: ({ path }) => !isExcluded(path),
+    // filter: ({ path }) => !isExcluded(path),
   },
   sitemap: {
     enabled: true,
@@ -25,12 +25,12 @@ const tanstackConfig = {
 export default tanstackConfig;
 
 // exclude pages that you don't want to pre-render
-const excludedRoutes = ["/login", "/register", "/admin/*"];
+// const excludedRoutes = ["/login", "/register", "/admin/*"];
 
-function isExcluded(path: string) {
-  return excludedRoutes.some((pattern) =>
-    pattern.endsWith("/*")
-      ? path === pattern.slice(0, -2) || path.startsWith(pattern.slice(0, -1))
-      : path === pattern,
-  );
-}
+// function isExcluded(path: string) {
+//   return excludedRoutes.some((pattern) =>
+//     pattern.endsWith("/*")
+//       ? path === pattern.slice(0, -2) || path.startsWith(pattern.slice(0, -1))
+//       : path === pattern,
+//   );
+// }
