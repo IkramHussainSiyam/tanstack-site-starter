@@ -27,6 +27,11 @@ export default [
     },
   },
   {
-    ignores: ["eslint.config.js", "prettier.config.js"],
+    ignores: [
+      ".content-collections/**",
+      "eslint.config.js",
+      "prettier.config.js",
+      "postcss.config.js",
+    ],
   },
 ];

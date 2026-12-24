@@ -1,3 +1,11 @@
+:root {
+  --view-min: 26.5;
+  --view-max: 90;
+
+  /* 0rem at the smallest, 1rem at the largest screen */
+  --fluid: calc((100vw - var(--view-min) * 1rem) / (var(--view-max) - var(--view-min)));
+}
+
 /* Inter Tight */
 @font-face {
   src: url("../assets/fonts/InterTight-Regular.ttf") format("truetype");
