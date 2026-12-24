@@ -1,0 +1,185 @@
+# Pages CMS (https://pagescms.org): what clients can edit, and how the forms look.
+#
+# Keep in sync with the Zod schemas in content-collections.ts: those validate the content
+# at build time, so a bad edit fails the build instead of reaching the live site.
+# Never list anything from content/internal/: that content is developer-only.
+
+media:
+  input: src/assets/uploads # where uploads are committed
+  output: /uploads # the path written into content files (see UPLOADS_URL in src/content/schema.ts)
+  extensions: [jpg, jpeg, png, webp, avif]
+  rename: safe
+
+settings:
+  content:
+    # Keep keys that are not described below when a client saves, instead of dropping them.
+    merge: true
+
+components:
+  link:
+    type: object
+    fields:
+      - { name: label, label: Text, type: string, required: true }
+      - name: href
+        label: URL
+        type: string
+        required: true
+        description: "A page on this site: `/about`. Another site: `https://…`. Email: `mailto:…`."
+  image:
+    type: object
+    fields:
+      - { name: src, label: Image, type: image, required: true }
+      - name: alt
+        label: Description (alt text)
+        type: string
+        description: What the image shows, for screen readers and search engines.
+  seo:
+    label: Search engines
+    type: object
+    fields:
+      - { name: title, label: Page title, type: string, options: { maxlength: 60 } }
+      - { name: description, label: Description, type: text, options: { maxlength: 160 } }
+
+content:
+  # -----------------------------
+  #  Pages
+  # -----------------------------
+  - name: home
+    label: Home page
+    type: file
+    path: content/pages/home.yaml
+    fields:
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - {
+              name: heading,
+              label: Heading,
+              type: string,
+              required: true,
+              options: { maxlength: 80 },
+            }
+          - { name: text, label: Text, type: text, options: { maxlength: 240 } }
+          - { name: image, label: Image, component: image, required: true }
+          - { name: button, label: Button, component: link }
+      - name: features
+        label: Features
+        type: object
+        fields:
+          - { name: show, label: Show this section, type: boolean, default: true }
+          - {
+              name: heading,
+              label: Heading,
+              type: string,
+              required: true,
+              options: { maxlength: 80 },
+            }
+          - name: items
+            label: Features
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - {
+                  name: title,
+                  label: Title,
+                  type: string,
+                  required: true,
+                  options: { maxlength: 60 },
+                }
+              - { name: text, label: Text, type: text, required: true, options: { maxlength: 200 } }
+      - name: cta
+        label: Call to action
+        type: object
+        fields:
+          - { name: show, label: Show this section, type: boolean, default: true }
+          - name: variant
+            label: Style
+            type: select
+            default: light
+            options:
+              values:
+                - { value: light, label: Light }
+                - { value: dark, label: Dark }
+          - {
+              name: heading,
+              label: Heading,
+              type: string,
+              required: true,
+              options: { maxlength: 80 },
+            }
+          - { name: button, label: Button, component: link, required: true }
+      - { name: seo, component: seo }
+
+  # -----------------------------
+  #  Collections
+  # -----------------------------
+  - name: blogs
+    label: Blog
+    type: collection
+    path: content/blogs
+    filename: "{primary}.md" # the file name is the URL: content/blogs/my-post.md -> /blogs/my-post
+    view:
+      primary: title
+      fields: [title, date, draft]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true, options: { maxlength: 100 } }
+      - name: description
+        label: Summary
+        type: text
+        required: true
+        description: Shown in the blog list and in search results.
+        options: { maxlength: 160 }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: cover, label: Cover image, component: image }
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Drafts are saved but not published.
+      - { name: body, label: Content, type: rich-text }
+
+  # -----------------------------
+  #  Site
+  # -----------------------------
+  - name: site-info
+    label: Contact & social
+    type: file
+    path: content/site-info.yaml
+    fields:
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: email, label: Email, type: string }
+          - { name: phone, label: Phone, type: string }
+      - name: social
+        label: Social links
+        component: link
+        list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+
+  - name: redirects
+    label: Redirects
+    type: file
+    path: content/redirects.yaml
+    list: true
+    fields:
+      - name: from
+        label: Old URL
+        type: string
+        required: true
+        pattern: { regex: "^/", message: "Start with /, e.g. /old-page" }
+      - name: to
+        label: New URL
+        type: string
+        required: true
+        pattern: { regex: "^(/|https?://)", message: "Start with / or https://" }
+      - name: status
+        label: Type
+        type: select
+        default: "301"
+        options:
+          values:
+            - { value: "301", label: Permanent (301) }
+            - { value: "302", label: Temporary (302) }
