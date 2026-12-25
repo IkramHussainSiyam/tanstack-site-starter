@@ -38,7 +38,7 @@
 
   /* ---------- Text Styles ---------- */
   --display-ff: var(--ff-heading);
-  --display-fw: var(--fw-medium);
+  --display-fw: var(--fw-semibold);
   --display-fs: fluid(7rem, 4rem);
   --display-lh: var(--lh-small);
   --display-ls: var(--ls-tight);
@@ -47,7 +47,7 @@
   --display-margin: var(--sp-7);
 
   --h1-ff: var(--ff-heading);
-  --h1-fw: var(--fw-medium);
+  --h1-fw: var(--fw-semibold);
   --h1-fs: fluid(5rem, 3rem);
   --h1-lh: var(--lh-small);
   --h1-ls: var(--ls-tight);
@@ -56,7 +56,7 @@
   --h1-margin: var(--sp-7);
 
   --h2-ff: var(--ff-heading);
-  --h2-fw: var(--fw-medium);
+  --h2-fw: var(--fw-semibold);
   --h2-fs: fluid(4rem, 2.5rem);
   --h2-lh: var(--lh-small);
   --h2-ls: var(--ls-tight);
@@ -65,7 +65,7 @@
   --h2-margin: var(--sp-6);
 
   --h3-ff: var(--ff-heading);
-  --h3-fw: var(--fw-medium);
+  --h3-fw: var(--fw-semibold);
   --h3-fs: fluid(3rem, 2.25rem);
   --h3-lh: var(--lh-medium);
   --h3-ls: var(--ls-tight);
@@ -74,7 +74,7 @@
   --h3-margin: var(--sp-6);
 
   --h4-ff: var(--ff-heading);
-  --h4-fw: var(--fw-medium);
+  --h4-fw: var(--fw-semibold);
   --h4-fs: fluid(2rem, 1.75rem);
   --h4-lh: var(--lh-medium);
   --h4-ls: var(--ls-tight);
@@ -83,7 +83,7 @@
   --h4-margin: var(--sp-5);
 
   --h5-ff: var(--ff-heading);
-  --h5-fw: var(--fw-medium);
+  --h5-fw: var(--fw-semibold);
   --h5-fs: fluid(1.5rem, 1.375rem);
   --h5-lh: var(--lh-medium);
   --h5-ls: var(--ls-tight);
@@ -92,7 +92,7 @@
   --h5-margin: var(--sp-5);
 
   --h6-ff: var(--ff-heading);
-  --h6-fw: var(--fw-medium);
+  --h6-fw: var(--fw-semibold);
   --h6-fs: fluid(1.125rem, 1rem);
   --h6-lh: var(--lh-medium);
   --h6-ls: var(--ls-tight);

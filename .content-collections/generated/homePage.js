@@ -1,7 +1,8 @@
 
 export default {
-  "title": "Welcome to TanStack Start",
-  "description": "Ullamco Lorem quis magna adipisicing ut sint ad labore culpa elit voluptate elit laboris minim exercitation voluptate laboris labore dolore",
+  "eyebrow": "Build Fast Marketing Websites",
+  "title": "Welcome to TanStack Site Starter",
+  "description": "A TanStack Start starter for fast marketing websites, with prerendered pages, optimized images, Markdown content, built-in SEO and plain CSS design tokens.",
   "content": "",
   "_meta": {
     "filePath": "home-page.md",

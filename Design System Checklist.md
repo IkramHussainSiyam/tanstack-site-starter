@@ -136,7 +136,7 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** a grid inside another grid keeps its own column count.
 
-### Day 13: Heading, Text, Eyebrow (§4)
+### ✅ Day 13: Heading, Text, Eyebrow (§4)
 
 - [x] Heading, with separate `tag` and `variant`
 - [x] `maxWidth` prop, setting `--_mw`
