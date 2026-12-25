@@ -32,9 +32,9 @@
   --lh-huge: 160%;
 
   /* ---------- Letter Spacing ---------- */
-  --ls-tight: -0.02em;
+  --ls-tight: -0.03em;
   --ls-normal: 0em;
-  --ls-loose: 0.02em;
+  --ls-loose: 0.03em;
 
   /* ---------- Text Styles ---------- */
   --display-ff: var(--ff-heading);
@@ -44,7 +44,7 @@
   --display-ls: var(--ls-tight);
   --display-tt: none;
   --display-tw: balance;
-  --display-margin: var(--sp-6);
+  --display-margin: var(--sp-7);
 
   --h1-ff: var(--ff-heading);
   --h1-fw: var(--fw-medium);
@@ -53,7 +53,7 @@
   --h1-ls: var(--ls-tight);
   --h1-tt: none;
   --h1-tw: balance;
-  --h1-margin: var(--sp-6);
+  --h1-margin: var(--sp-7);
 
   --h2-ff: var(--ff-heading);
   --h2-fw: var(--fw-medium);
@@ -62,7 +62,7 @@
   --h2-ls: var(--ls-tight);
   --h2-tt: none;
   --h2-tw: balance;
-  --h2-margin: var(--sp-5);
+  --h2-margin: var(--sp-6);
 
   --h3-ff: var(--ff-heading);
   --h3-fw: var(--fw-medium);
@@ -71,7 +71,7 @@
   --h3-ls: var(--ls-tight);
   --h3-tt: none;
   --h3-tw: balance;
-  --h3-margin: var(--sp-5);
+  --h3-margin: var(--sp-6);
 
   --h4-ff: var(--ff-heading);
   --h4-fw: var(--fw-medium);
@@ -80,7 +80,7 @@
   --h4-ls: var(--ls-tight);
   --h4-tt: none;
   --h4-tw: balance;
-  --h4-margin: var(--sp-4);
+  --h4-margin: var(--sp-5);
 
   --h5-ff: var(--ff-heading);
   --h5-fw: var(--fw-medium);
@@ -89,7 +89,7 @@
   --h5-ls: var(--ls-tight);
   --h5-tt: none;
   --h5-tw: balance;
-  --h5-margin: var(--sp-4);
+  --h5-margin: var(--sp-5);
 
   --h6-ff: var(--ff-heading);
   --h6-fw: var(--fw-medium);
@@ -98,7 +98,7 @@
   --h6-ls: var(--ls-tight);
   --h6-tt: none;
   --h6-tw: balance;
-  --h6-margin: var(--sp-3);
+  --h6-margin: var(--sp-5);
 
   --text-lg-ff: var(--ff-body);
   --text-lg-fw: var(--fw-regular);

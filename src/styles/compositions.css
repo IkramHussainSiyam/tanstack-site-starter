@@ -13,6 +13,20 @@
 }
 
 /* ---------- Text Styles ---------- */
+.heading,
+.text {
+  --_mw: revert;
+  --_margin: 0;
+
+  max-inline-size: var(--_mw);
+  margin-block-end: var(--_margin);
+
+  &[data-highlight-bold] strong {
+    font-weight: inherit;
+    color: var(--text-highlight);
+  }
+}
+
 .text-style-display {
   font-family: var(--display-ff);
   font-weight: var(--display-fw);
@@ -101,6 +115,7 @@
   --_margin: var(--text-lg-margin);
 }
 
+body,
 .text-style-md {
   font-family: var(--text-md-ff);
   font-weight: var(--text-md-fw);

@@ -1,5 +1,5 @@
-import type { Gap, PolymorphicProps } from "#/types";
-import { gapValue, styles } from "#/utils";
+import type { PolymorphicProps, Space } from "#/types";
+import { spaceValue, styles } from "#/utils";
 import clsx from "clsx";
 import type { ElementType } from "react";
 
@@ -26,7 +26,7 @@ export default function Container<TTag extends ElementType = "div">({
       data-type={type}
       style={styles(
         {
-          "--_row-gap": gapValue(rowGap),
+          "--_row-gap": spaceValue(rowGap),
         },
         style,
       )}
@@ -65,6 +65,6 @@ css`
 
 type Props = {
   type?: "article" | "full";
-  rowGap?: Gap;
+  rowGap?: Space;
   render?: boolean;
 };

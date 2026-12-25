@@ -5,7 +5,7 @@ export type Theme = "light" | "dark" | "brand";
 export type SectionSpace = "none" | "sitemargin" | "sm" | "md" | "lg" | "header";
 export type GeneralSpace = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
 
-export type Gap = "none" | "inherit" | GeneralSpace;
+export type Space = "none" | "inherit" | GeneralSpace;
 
 export type ScreenSizes<T> = {
   base?: T;
@@ -13,6 +13,9 @@ export type ScreenSizes<T> = {
   md?: T;
   sm?: T;
 };
+
+type TextStyle =
+  "inherit" | "display" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "lg" | "md" | "sm";
 
 /**
  * Props for a component whose HTML tag can be changed with `as`.

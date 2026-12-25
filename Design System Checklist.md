@@ -138,9 +138,9 @@ Add each component to `/style-guide` on the day you build it.
 
 ### Day 13: Heading, Text, Eyebrow (§4)
 
-- [ ] Heading, with separate `tag` and `variant`
-- [ ] `maxWidth` prop, setting `--_mw`
-- [ ] Text and Eyebrow
+- [x] Heading, with separate `tag` and `variant`
+- [x] `maxWidth` prop, setting `--_mw`
+- [x] Text and Eyebrow
 
 **Done when:** `<Heading tag="h2" variant="h4">` renders an `h2` that looks like an `h4`.
 

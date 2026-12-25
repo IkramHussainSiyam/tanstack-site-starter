@@ -1,4 +1,4 @@
-import type { Gap } from "#/types";
+import type { Space } from "#/types";
 import type { CSSProperties } from "react";
 
 /** Converts text to a URL-friendly slug. */
@@ -12,15 +12,15 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function gapValue(gap?: Gap) {
-  if (!gap) return;
+export function spaceValue(space?: Space) {
+  if (!space) return;
 
-  if (gap === "none") {
+  if (space === "none") {
     return "0";
-  } else if (gap === "inherit") {
+  } else if (space === "inherit") {
     return "inherit";
   } else {
-    return `var(--sp-${gap})`;
+    return `var(--sp-${space})`;
   }
 }
 

@@ -1,5 +1,5 @@
-import type { Gap, PolymorphicProps, ScreenSizes } from "#/types";
-import { gapValue, styles } from "#/utils";
+import type { PolymorphicProps, ScreenSizes, Space } from "#/types";
+import { spaceValue, styles } from "#/utils";
 import clsx from "clsx";
 import type { ElementType } from "react";
 
@@ -38,8 +38,8 @@ export default function Grid<TTag extends ElementType = "div">({
           "--_cols-md": colCount?.md,
           "--_cols-sm": colCount?.sm,
 
-          "--_row-gap": gapValue(rowGap),
-          "--_col-gap": gapValue(colGap),
+          "--_row-gap": spaceValue(rowGap),
+          "--_col-gap": spaceValue(colGap),
         },
         style,
       )}
@@ -109,8 +109,8 @@ css`
 
 type Props = {
   render?: boolean;
-  rowGap?: Gap;
-  colGap?: Gap;
+  rowGap?: Space;
+  colGap?: Space;
 } & (ColumnsProps | AutoFitFillProps);
 
 type AutoFitFillProps = {

@@ -6,6 +6,7 @@ export const homePageSingleton = defineSingleton({
   name: "home-page",
   filePath: "src/content/home-page.md",
   schema: z.object({
+    eyebrow: z.string(),
     title: z.string(),
     description: z.string(),
   }),
