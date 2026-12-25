@@ -19,7 +19,7 @@
 
 - [x] CSS layer order in `main.css`
 - [x] `fluid()` and `bkp()` in `postcss.config.js`
-- [x] `--view-min`, `--view-max` and `--fluid`
+- [x] `--site-viewport-min`, `--site-viewport-max` and `--site-fluid`
 - [x] `css` blocks inside components
 - [x] `Image` component (needs `ratio` and `fit`, day 22)
 
@@ -46,12 +46,12 @@
 
 ### Day 3: Tokens, layout and spacing (§2, §5)
 
-- [ ] Create `styles/tokens.css` and import it in the `base` layer
-- [ ] Move `--view-min`, `--view-max` and `--fluid` into it
-- [ ] Site: `--site-margin`, `--site-gutter`, `--site-width`
-- [ ] Max width: main, article, full
-- [ ] Space 1–10, using `fluid()`
-- [ ] Section space: small, medium, large, header
+- [x] Create `styles/tokens.css` and import it in the `base` layer
+- [x] Move `--site-viewport-min`, `--site-viewport-max` and `--site-fluid` into it
+- [x] Site: `--site-margin`, `--site-gutter`, `--site-width`
+- [x] Max width: main, article, full
+- [x] Space 1–10, using `fluid()`
+- [x] Section space: small, medium, large, header
 
 **Done when:** a test box with `padding: var(--space-6)` changes size as you resize the window.
 

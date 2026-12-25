@@ -1,16 +1,169 @@
 :root {
-  --view-min: 26.5;
-  --view-max: 90;
+  /* ---------- Site ---------- */
+  --site-viewport-min: 26.5;
+  --site-viewport-max: 90;
+  --site-fluid: calc(
+    (100vw - var(--site-viewport-min) * 1rem) /
+      (var(--site-viewport-max) - var(--site-viewport-min))
+  );
+  --site-margin: fluid(3rem, 1.25rem);
+  --site-gutter: fluid(1.5rem, 1rem);
+  --site-width: calc(100% - var(--site-margin) * 2);
 
-  /* 0rem at the smallest, 1rem at the largest screen */
-  --fluid: calc((100vw - var(--view-min) * 1rem) / (var(--view-max) - var(--view-min)));
+  /* ---------- Max Width ---------- */
+  --mw-main: calc(var(--site-viewport-max) * 1rem);
+  --mw-article: 100ch;
+  --mw-full: 100%;
+
+  /* ---------- Font Family ---------- */
+  --ff-heading: "InterTight", sans-serif;
+  --ff-body: "Manrope", sans-serif;
+
+  /* ---------- Font Weight ---------- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Line Height ---------- */
+  --lh-small: 100%;
+  --lh-medium: 120%;
+  --lh-large: 140%;
+  --lh-huge: 160%;
+
+  /* ---------- Letter Spacing ---------- */
+  --ls-tight: -0.02em;
+  --ls-normal: 0em;
+  --ls-loose: 0.02em;
+
+  /* ---------- General Space ---------- */
+  --sp-1: fluid(0.5rem, 0.375rem);
+  --sp-2: fluid(0.75rem, 0.625rem);
+  --sp-3: fluid(1rem, 0.875rem);
+  --sp-4: fluid(1.25rem, 1.125rem);
+  --sp-5: fluid(1.5rem, 1.25rem);
+  --sp-6: fluid(1.75rem, 1.5rem);
+  --sp-7: fluid(2rem, 1.75rem);
+  --sp-8: fluid(2.5rem, 2rem);
+  --sp-9: fluid(3rem, 2.5rem);
+  --sp-10: fluid(4rem, 3.5rem);
+
+  /* ---------- Section Space ---------- */
+  --sp-sec-sitemargin: var(--site-margin);
+  --sp-sec-sm: fluid(5rem, 3rem);
+  --sp-sec-md: fluid(7rem, 4rem);
+  --sp-sec-lg: fluid(10rem, 5.5rem);
+  --sp-sec-header: calc(var(--header-height-total) + 3rem);
+
+  /* ---------- Border Width ---------- */
+  --border-w-1: 0.0625rem;
+  --border-w-2: 0.125rem;
+
+  /* ---------- Border Radius ---------- */
+  --radius-sm: 0.5rem;
+  --radius-main: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-round: 100vw;
+
+  /* ---------- Focus ---------- */
+  --focus-width: 0.125rem;
+  --focus-offset: 0.25rem;
+  --focus-style: dotted;
+
+  /* ---------- Header ---------- */
+  --nav-height: 4.5rem;
+  --banner-height: 2.5rem;
+  --header-height-total: calc(var(--nav-height) + var(--banner-height));
+
+  @media (width <= bkp(sm)) {
+    --nav-height: 4rem;
+    --banner-height: 2rem;
+  }
+
+  /* ---------- Z Index ---------- */
+  --z-below: -1;
+  --z-raised: 1;
+  --z-lifted: 10;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-dropdown: 400;
+  --z-toast: 500;
+  --z-top: 999;
+
+  /* ---------- Aspect Ratio ---------- */
+  --ratio-2_39x1: 2.39 / 1;
+  --ratio-2x1: 2 / 1;
+  --ratio-16x9: 16 / 9;
+  --ratio-3x2: 3 / 2;
+  --ratio-5x4: 5 / 4;
+  --ratio-1x1: 1 / 1;
+  --ratio-4x5: 4 / 5;
+  --ratio-2x3: 2 / 3;
+
+  /* ---------- Animation Easings ---------- */
+  --power1-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --power1-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --power1-in-out: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --power2-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --power2-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --power2-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --power3-in: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+  --power3-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --power3-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --power4-in: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  --power4-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --power4-in-out: cubic-bezier(0.86, 0, 0.07, 1);
+  --sine-in: cubic-bezier(0.47, 0, 0.745, 0.715);
+  --sine-out: cubic-bezier(0.39, 0.575, 0.565, 1);
+  --sine-in-out: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  --expo-in: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+  --expo-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --expo-in-out: cubic-bezier(1, 0, 0, 1);
+  --circ-in: cubic-bezier(0.6, 0.04, 0.98, 0.335);
+  --circ-out: cubic-bezier(0.075, 0.82, 0.165, 1);
+  --circ-in-out: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --back-in: cubic-bezier(0.6, -0.28, 0.735, 0.045);
+  --back-out: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --back-in-out: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ---------- Base Stylings ---------- */
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+:target {
+  scroll-margin-block: calc(var(--header-height-total) + 2rem);
+}
+
+:focus-visible {
+  outline: var(--focus-width) var(--focus-style) var(--text-1);
+  outline-offset: var(--focus-offset);
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
 }
 
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  font-family: "InterTight", sans-serif;
-  font-weight: 400;
-  padding: 5rem;
+  background-color: var(--bg-1);
+  color: var(--text-1);
 }

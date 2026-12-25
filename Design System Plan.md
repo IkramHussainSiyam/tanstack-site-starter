@@ -57,23 +57,23 @@ Reach for a breakpoint last. Fluid tokens handle size, and auto-fit grids handle
 
 ### Token list
 
-| Group        | Tokens                                                                                  |
-| ------------ | --------------------------------------------------------------------------------------- |
-| Site         | `--view-min`, `--view-max`, `--fluid`, `--site-margin`, `--site-gutter`, `--site-width` |
-| Max width    | `--max-w-main`, `--max-w-article`, `--max-w-full`                                       |
-| Font family  | `--ff-body`, `--ff-heading`                                                             |
-| Font weight  | `--fw-regular`, `--fw-medium`, `--fw-semibold`, `--fw-bold`                             |
-| Line height  | `--lh-small`, `--lh-medium`, `--lh-large`, `--lh-huge`                                  |
-| Letter space | `--ls-tight`, `--ls-normal`, `--ls-loose`                                               |
-| Space        | `--space-1` to `--space-10`                                                             |
-| Section      | `--space-section-small`, `-medium`, `-large`, `-header`                                 |
-| Border       | `--border-w-1`, `--border-w-2`                                                          |
-| Radius       | `--radius-small`, `--radius-main`, `--radius-large`, `--radius-round`                   |
-| Focus        | `--focus-w`, `--focus-offset`, `--focus-style`                                          |
-| Header       | `--nav-height`, `--banner-height`, `--header-height-total`                              |
-| Z-index      | `--z-below`, `--z-raised`, `--z-sticky`, `--z-overlay`, `--z-dropdown`, `--z-toast`     |
-| Ratio        | `--ratio-16x9`, `--ratio-3x2`, `--ratio-1x1`, `--ratio-4x5`                             |
-| Motion       | `--hover-duration`, `--hover-ease`, `--open-duration`, `--open-ease`                    |
+| Group        | Tokens                                                                                                         |
+| ------------ | -------------------------------------------------------------------------------------------------------------- |
+| Site         | `--site-viewport-min`, `--site-viewport-max`, `--site-fluid`, `--site-margin`, `--site-gutter`, `--site-width` |
+| Max width    | `--max-w-main`, `--max-w-article`, `--max-w-full`                                                              |
+| Font family  | `--ff-body`, `--ff-heading`                                                                                    |
+| Font weight  | `--fw-regular`, `--fw-medium`, `--fw-semibold`, `--fw-bold`                                                    |
+| Line height  | `--lh-small`, `--lh-medium`, `--lh-large`, `--lh-huge`                                                         |
+| Letter space | `--ls-tight`, `--ls-normal`, `--ls-loose`                                                                      |
+| Space        | `--space-1` to `--space-10`                                                                                    |
+| Section      | `--space-section-small`, `-medium`, `-large`, `-header`                                                        |
+| Border       | `--border-w-1`, `--border-w-2`                                                                                 |
+| Radius       | `--radius-small`, `--radius-main`, `--radius-large`, `--radius-round`                                          |
+| Focus        | `--focus-w`, `--focus-offset`, `--focus-style`                                                                 |
+| Header       | `--nav-height`, `--banner-height`, `--header-height-total`                                                     |
+| Z-index      | `--z-below`, `--z-raised`, `--z-sticky`, `--z-overlay`, `--z-dropdown`, `--z-toast`                            |
+| Ratio        | `--ratio-16x9`, `--ratio-3x2`, `--ratio-1x1`, `--ratio-4x5`                                                    |
+| Motion       | `--hover-duration`, `--hover-ease`, `--open-duration`, `--open-ease`                                           |
 
 Notes:
 
@@ -86,17 +86,20 @@ Notes:
 
 ```css
 :root {
-  --view-min: 20;
-  --view-max: 85;
+  --site-viewport-min: 20;
+  --site-viewport-max: 85;
   /* 0 at the smallest screen, 1rem at the largest */
-  --fluid: calc((100vw - var(--view-min) * 1rem) / (var(--view-max) - var(--view-min)));
+  --site-fluid: calc(
+    (100vw - var(--site-viewport-min) * 1rem) /
+      (var(--site-viewport-max) - var(--site-viewport-min))
+  );
 
   /* fluid(max, min) */
   --h1-fs: fluid(5rem, 3rem);
 }
 ```
 
-- `fluid()` is our own function in `postcss.config.js`. It builds `clamp(3rem, 3rem + 2 * var(--fluid), 5rem)`, so the screen range is set in CSS only.
+- `fluid()` is our own function in `postcss.config.js`. It builds `clamp(3rem, 3rem + 2 * var(--site-fluid), 5rem)`, so the screen range is set in CSS only.
 - `fluid()` and `bkp()` work in CSS only, not in `style={{ }}` or props.
 - Not `progress()` yet: it only reached all major browsers in September 2026. In an older browser the whole font size is dropped, so headings shrink to body size. Revisit in 2028.
 - Large fluid ranges can stop text from growing when a visitor zooms. Test headings at 200% zoom.
@@ -312,7 +315,7 @@ Badge, Avatar, Alert, Breadcrumb, Separator, Marquee, Dropdown, Iframe, Range.
 ## 12. New client site checklist
 
 1. Add the fonts and set `--ff-body` and `--ff-heading`.
-2. Set `--view-max`, `--site-margin` and `--site-gutter` from Figma.
+2. Set `--site-viewport-max`, `--site-margin` and `--site-gutter` from Figma.
 3. Replace the raw colors, then map them in each theme.
 4. Set sizes and weights for each text style.
 5. Set the section spacing, radius and nav height.

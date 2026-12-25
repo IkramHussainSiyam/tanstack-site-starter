@@ -8,7 +8,7 @@ const FLUID = /(?<![\w-])fluid\(([^()]*)\)/g;
 const BKP = /(?<![\w-])bkp\(([^()]*)\)/g;
 const REM = /^(\d*\.?\d+)rem$/;
 
-// The screen range comes from --fluid in src/styles/base.css, so it is set in one place only.
+// The screen range comes from --site-fluid in src/styles/base.css, so it is set in one place only.
 function fluid(args, fail) {
   const [max, min, ...extra] = args
     .split(",")
@@ -22,7 +22,7 @@ function fluid(args, fail) {
   }
 
   const growth = Number((max - min).toFixed(4));
-  return `clamp(${min}rem, ${min}rem + ${growth} * var(--fluid), ${max}rem)`;
+  return `clamp(${min}rem, ${min}rem + ${growth} * var(--site-fluid), ${max}rem)`;
 }
 
 function bkp(arg, fail) {
