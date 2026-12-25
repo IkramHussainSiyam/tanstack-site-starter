@@ -1,5 +1,7 @@
 import Container from "#/components/structure/Container";
+import ContentWrap from "#/components/structure/ContentWrap";
 import Grid from "#/components/structure/Grid";
+import HStack from "#/components/structure/HStack";
 import Section from "#/components/structure/Section";
 import Eyebrow from "#/components/typography/Eyebrow";
 import Heading from "#/components/typography/Heading";
@@ -20,15 +22,20 @@ function Home() {
   return (
     <Section>
       <Container>
-        <hgroup>
+        <ContentWrap alignment={{ md: "center" }}>
           <Eyebrow>{homePageContent.eyebrow}</Eyebrow>
           <Heading as="h1" textStyle="display" maxWidth="16ch">
             {homePageContent.title}
           </Heading>
-          <Text as="p" textStyle="md" maxWidth="60ch" margin="none">
+          <Text as="p" textStyle="md" maxWidth="60ch">
             {homePageContent.description}
           </Text>
-        </hgroup>
+
+          <HStack variant="button-wrap">
+            <button>Button 1</button>
+            <button>Button 2</button>
+          </HStack>
+        </ContentWrap>
 
         <Grid>
           <div className="test_div"></div>

@@ -14,8 +14,10 @@ export type ScreenSizes<T> = {
   sm?: T;
 };
 
-type TextStyle =
+export type TextStyle =
   "inherit" | "display" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "lg" | "md" | "sm";
+
+export type Alignment = "inherit" | "start" | "center" | "end";
 
 /**
  * Props for a component whose HTML tag can be changed with `as`.

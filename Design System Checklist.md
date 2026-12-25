@@ -144,11 +144,11 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** `<Heading tag="h2" variant="h4">` renders an `h2` that looks like an `h4`.
 
-### 🔁 Day 14: ContentWrap and ButtonWrap (§8)
+### 🔁 Day 14: ContentWrap and HStack (§8)
 
-- [ ] ContentWrap applies `--_margin-bottom`, except on the last child
-- [ ] `align` prop moves text and buttons together
-- [ ] ButtonWrap
+- [x] ContentWrap applies `--_margin-bottom`, except on the last child
+- [x] `align` prop moves text and buttons together
+- [x] HStack With 'button-wrap' variant
 
 **Done when:** `align="center"` centers the eyebrow, heading, text and buttons at once.
 

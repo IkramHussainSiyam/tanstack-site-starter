@@ -1,0 +1,79 @@
+import type { Alignment, PolymorphicProps, ScreenSizes } from "#/types";
+import { styles } from "#/utils";
+import clsx from "clsx";
+import type { ElementType } from "react";
+
+export default function ContentWrap<TTag extends ElementType = "div">({
+  alignment,
+  as,
+  render = true,
+
+  className,
+  style,
+  children,
+  ...rest
+}: PolymorphicProps<TTag, Props>) {
+  const As: ElementType = as ?? "div";
+
+  if (!render) {
+    return null;
+  }
+
+  return (
+    <As
+      className={clsx("content-wrap", className)}
+      style={styles(
+        {
+          "--_alignment-base": alignment?.base,
+          "--_alignment-lg": alignment?.lg,
+          "--_alignment-md": alignment?.md,
+          "--_alignment-sm": alignment?.sm,
+        },
+        style,
+      )}
+      {...rest}>
+      {children}
+    </As>
+  );
+}
+
+css`
+  @layer compositions {
+    .content-wrap {
+      --_alignment-base: start;
+      --_alignment-lg: var(--_alignment-base);
+      --_alignment-md: var(--_alignment-lg);
+      --_alignment-sm: var(--_alignment-md);
+      --_alignment: var(--_alignment-base);
+
+      display: flex;
+      flex-direction: column;
+
+      align-items: var(--_alignment);
+      justify-content: var(--_alignment);
+      text-align: var(--_alignment);
+
+      @media (width <= bkp(lg)) {
+        --_alignment: var(--_alignment-lg);
+      }
+      @media (width <= bkp(md)) {
+        --_alignment: var(--_alignment-md);
+      }
+      @media (width <= bkp(sm)) {
+        --_alignment: var(--_alignment-sm);
+      }
+
+      & > :first-child {
+        margin-block-start: 0;
+      }
+      & > :last-child {
+        margin-block-end: 0;
+      }
+    }
+  }
+`;
+
+type Props = {
+  alignment?: ScreenSizes<Alignment>;
+  render?: boolean;
+};
