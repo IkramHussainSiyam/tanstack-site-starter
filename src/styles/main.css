@@ -1,6 +1,7 @@
 @layer reset, base, compositions, components, utils;
 
 @import "./reset.css" layer(reset);
+@import "../assets/fonts/font-face.css" layer(base);
 @import "./base.css" layer(base);
-/* @import "./compositions.css" layer(compositions);
-@import "./utils.css" layer(utils); */
+@import "./compositions.css" layer(compositions);
+@import "./utils.css" layer(utils);
