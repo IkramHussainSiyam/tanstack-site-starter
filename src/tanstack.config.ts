@@ -1,5 +1,5 @@
 import type { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import site from "./utils/site";
+import site from "./utils/site.ts";
 
 type TanStackConfig = NonNullable<Parameters<typeof tanstackStart>[0]>;
 

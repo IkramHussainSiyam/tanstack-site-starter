@@ -1,0 +1,128 @@
+import type { Gap, PolymorphicProps, ScreenSizes } from "#/types";
+import { gapValue, styles } from "#/utils";
+import clsx from "clsx";
+import type { ElementType } from "react";
+
+export default function Grid<TTag extends ElementType = "div">({
+  variant = "autofill",
+  colsWidth,
+  maxCols,
+  colCount,
+  rowGap,
+  colGap,
+  as,
+  render = true,
+
+  className,
+  style,
+  children,
+  ...rest
+}: PolymorphicProps<TTag, Props>) {
+  const As: ElementType = as ?? "div";
+
+  if (!render) {
+    return null;
+  }
+
+  return (
+    <As
+      className={clsx("grid", className)}
+      data-variant={variant}
+      style={styles(
+        {
+          "--_cols-width": colsWidth,
+          "--_max-cols": maxCols,
+
+          "--_cols-base": colCount?.base,
+          "--_cols-lg": colCount?.lg,
+          "--_cols-md": colCount?.md,
+          "--_cols-sm": colCount?.sm,
+
+          "--_row-gap": gapValue(rowGap),
+          "--_col-gap": gapValue(colGap),
+        },
+        style,
+      )}
+      {...rest}>
+      {children}
+    </As>
+  );
+}
+
+css`
+  @layer compositions {
+    .grid {
+      --_row-gap: var(--site-gutter);
+      --_col-gap: var(--site-gutter);
+
+      inline-size: 100%;
+      display: grid;
+      row-gap: var(--_row-gap);
+      column-gap: var(--_col-gap);
+
+      &[data-variant="columns"] {
+        --_cols-lg: var(--_cols-base);
+        --_cols-md: var(--_cols-lg);
+        --_cols-sm: var(--_cols-md);
+
+        --_cols: var(--_cols-base);
+
+        grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+
+        @media (width <= bkp(lg)) {
+          --_cols: var(--_cols-lg);
+        }
+        @media (width <= bkp(md)) {
+          --_cols: var(--_cols-md);
+        }
+        @media (width <= bkp(sm)) {
+          --_cols: var(--_cols-sm);
+        }
+      }
+
+      &[data-variant="autofit"],
+      &[data-variant="autofill"] {
+        --_max-cols: 3;
+        --_cols-width: 24rem;
+
+        --_col-size: max(
+          var(--_cols-width),
+          calc((100% - (var(--_max-cols) - 1) * var(--_col-gap)) / var(--_max-cols))
+        );
+
+        grid-template-columns: repeat(
+          var(--_repeat-mode),
+          minmax(min(var(--_col-size), 100%), 1fr)
+        );
+      }
+
+      &[data-variant="autofit"] {
+        --_repeat-mode: auto-fit;
+      }
+
+      &[data-variant="autofill"] {
+        --_repeat-mode: auto-fill;
+      }
+    }
+  }
+`;
+
+type Props = {
+  render?: boolean;
+  rowGap?: Gap;
+  colGap?: Gap;
+} & (ColumnsProps | AutoFitFillProps);
+
+type AutoFitFillProps = {
+  variant?: "autofit" | "autofill";
+  colsWidth?: string;
+  maxCols?: number;
+  colCount?: never;
+};
+
+type ColumnsProps = {
+  variant?: "columns";
+  colsWidth?: never;
+  maxCols?: never;
+  colCount?: ScreenSizes<number>;
+};

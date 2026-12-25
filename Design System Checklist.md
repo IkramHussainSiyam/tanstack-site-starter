@@ -128,11 +128,11 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** the first Tab press on a page shows the skip link, and it works.
 
-### Day 12: Grid (§8)
+### ✅ Day 12: Grid (§8)
 
-- [ ] Column props per breakpoint: base, lg, md, sm
-- [ ] `minWidth` option that wraps by itself
-- [ ] `gap` props
+- [x] Column props per breakpoint: base, lg, md, sm
+- [x] `minWidth` option that wraps by itself
+- [x] `gap` props
 
 **Done when:** a grid inside another grid keeps its own column count.
 
@@ -230,7 +230,7 @@ The most important phase. It shows what is wrong before you build more on top.
 
 - [ ] Card variants, with `data-variant`
 - [ ] Clickable card: one real link stretched over the card
-- [ ] Container query with its own value, such as `width < 22rem`
+- [ ] Container query with its own value, such as `width <= 22rem`
 - [ ] CTA, the example closed section
 
 **Done when:** three cards with three different themes sit correctly in one Grid.

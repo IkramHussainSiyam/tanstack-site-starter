@@ -1,8 +1,18 @@
 import type { ComponentPropsWithRef, ElementType } from "react";
 
 export type Theme = "light" | "dark" | "brand";
+
 export type SectionSpace = "none" | "sitemargin" | "sm" | "md" | "lg" | "header";
 export type GeneralSpace = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
+
+export type Gap = "none" | "inherit" | GeneralSpace;
+
+export type ScreenSizes<T> = {
+  base?: T;
+  lg?: T;
+  md?: T;
+  sm?: T;
+};
 
 /**
  * Props for a component whose HTML tag can be changed with `as`.

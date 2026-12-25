@@ -36,7 +36,7 @@ A later layer always wins, whatever the selector. Every rule must be inside a la
 
 ### Breakpoints
 
-Three widths, used through the `bkp()` function: `@media (width < bkp(md))`.
+Three widths, used through the `bkp()` function: `@media (width <= bkp(md))`.
 
 | Name | Value  | Pixels |
 | ---- | ------ | ------ |
@@ -44,7 +44,7 @@ Three widths, used through the `bkp()` function: `@media (width < bkp(md))`.
 | md   | `48em` | 768    |
 | lg   | `64em` | 1024   |
 
-CSS variables don't work inside media queries, so the values live in `postcss.config.js`. A misspelled name fails the build. `bkp()` is for screen breakpoints only. Container queries use their own value, chosen for that component: `@container (width < 22rem)`.
+CSS variables don't work inside media queries, so the values live in `postcss.config.js`. A misspelled name fails the build. `bkp()` is for screen breakpoints only. Container queries use their own value, chosen for that component: `@container (width <= 22rem)`.
 
 Reach for a breakpoint last. Fluid tokens handle size, and auto-fit grids handle columns. Use a container query when a component must adapt to its slot, such as a card.
 

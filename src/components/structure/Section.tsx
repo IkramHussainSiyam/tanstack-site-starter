@@ -1,5 +1,5 @@
-import type { GeneralSpace, SectionSpace, Theme } from "#/types";
-import { styles } from "#/utils";
+import type { Gap, SectionSpace, Theme } from "#/types";
+import { gapValue, styles } from "#/utils";
 import clsx from "clsx";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
@@ -29,9 +29,7 @@ export default function Section({
           "--_space-top": spaceTop && (spaceTop === "none" ? "0" : `var(--sp-sec-${spaceTop})`),
           "--_space-bottom":
             spaceBottom && (spaceBottom === "none" ? "0" : `var(--sp-sec-${spaceBottom})`),
-          "--_row-gap":
-            rowGap &&
-            `${rowGap === "inherit" ? "inherit" : rowGap === "none" ? "0" : `var(--sp-${rowGap})`}`,
+          "--_row-gap": gapValue(rowGap),
         },
         style,
       )}
@@ -88,6 +86,6 @@ type Props = ComponentPropsWithRef<"section"> & {
   spaceTop?: SectionSpace;
   spaceBottom?: SectionSpace;
   backgroundSlot?: ReactNode;
-  rowGap?: "inherit" | "none" | GeneralSpace;
+  rowGap?: Gap;
   render?: boolean;
 };

@@ -1,3 +1,4 @@
+import type { Gap } from "#/types";
 import type { CSSProperties } from "react";
 
 /** Converts text to a URL-friendly slug. */
@@ -9,6 +10,18 @@ export function slugify(text: string): string {
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+export function gapValue(gap?: Gap) {
+  if (!gap) return;
+
+  if (gap === "none") {
+    return "0";
+  } else if (gap === "inherit") {
+    return "inherit";
+  } else {
+    return `var(--sp-${gap})`;
+  }
 }
 
 type Skipped = false | null | undefined;
