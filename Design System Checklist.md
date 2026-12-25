@@ -98,7 +98,7 @@
 
 **Done when:** pressing Tab shows a clear focus outline in all three themes.
 
-### Day 9: Style guide page and token check (§11)
+### ✅ Day 9: Style guide page and token check (§11)
 
 - [ ] Create the `/style-guide` page
 - [ ] Show the tokens, themes and text styles on it
@@ -109,11 +109,11 @@
 
 ---
 
-## Phase 2: Structure
+## ✅ Phase 2: Structure
 
 Add each component to `/style-guide` on the day you build it.
 
-### Day 10: Section (§8)
+### ✅ Day 10: Section (§8)
 
 - [x] Allow `--_*` variables in React's `style` type, once for the whole project
 - [x] `theme`, `spaceTop`, `spaceBottom` props
@@ -121,11 +121,10 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** a dark section with `spaceBottom="none"` works between two light ones.
 
-### Day 11: Container and PageLayout (§8, §9)
+### ✅ Day 11: Container and PageLayout (§8, §9)
 
-- [ ] Container, with main, article and full widths
-- [ ] SkipLink
-- [ ] PageLayout, with `<main id="main">` and simple placeholders for Header and Footer
+- [x] Container, with main, article and full widths
+- [x] PageLayout, with `<main id="main">` and simple placeholders for Header and Footer
 
 **Done when:** the first Tab press on a page shows the skip link, and it works.
 
@@ -158,6 +157,7 @@ Add each component to `/style-guide` on the day you build it.
 - [ ] `to`, `href` and `<button>` outputs
 - [ ] Primary, secondary and link variants, using `data-variant`
 - [ ] Hover, focus and disabled states
+- [ ] SkipLink
 
 **Done when:** a wrong path in `to` shows a TypeScript error.
 

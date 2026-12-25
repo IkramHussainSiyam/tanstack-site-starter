@@ -3,6 +3,14 @@ import site from "./utils/site";
 
 type TanStackConfig = NonNullable<Parameters<typeof tanstackStart>[0]>;
 
+/** Reads the tags seo() wrote, to leave out noindex pages and second addresses like `/blogs` for `/blogs/`. */
+function belongsInSitemap(path: string, html: string) {
+  if (html.includes('<meta name="robots" content="noindex')) return false;
+
+  const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+  return !canonical || canonical === new URL(path, site.url).href;
+}
+
 const tanstackConfig = {
   router: {
     indexToken: /^(home|.*-home)$/,
@@ -14,6 +22,10 @@ const tanstackConfig = {
     autoSubfolderIndex: false,
     autoStaticPathsDiscovery: true,
     crawlLinks: true,
+    onSuccess: ({ page, html }) =>
+      belongsInSitemap(page.path, html)
+        ? undefined
+        : { ...page, sitemap: { ...page.sitemap, exclude: true } },
     // filter: ({ path }) => !isExcluded(path),
   },
   sitemap: {

@@ -10,6 +10,7 @@ export default function Section({
   backgroundSlot,
   rowGap,
   render = true,
+
   className,
   style,
   children,
@@ -51,6 +52,7 @@ css`
 
       display: flex;
       flex-direction: column;
+      justify-content: center;
       row-gap: var(--_row-gap);
       padding-block-start: var(--_space-top);
       padding-block-end: var(--_space-bottom);

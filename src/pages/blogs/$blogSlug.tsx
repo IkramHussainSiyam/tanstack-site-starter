@@ -5,8 +5,13 @@ import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/blogs/$blogSlug")({
   loader: ({ params: { blogSlug: slug } }) => getSingleBlog({ data: { slug } }),
-  head: ({ loaderData: blog }) =>
-    seo({ path: `/blogs/${blog?.slug}`, title: blog?.title, description: blog?.description }),
+  head: ({ match, loaderData: blog }) =>
+    seo(match, {
+      title: blog?.title,
+      description: blog?.description,
+      type: "article",
+      author: blog?.author,
+    }),
   component: RouteComponent,
 });
 

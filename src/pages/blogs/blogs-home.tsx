@@ -4,7 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/blogs/")({
   loader: () => getBlogList(),
-  head: () => seo({ path: "/blogs", title: "Blogs" }),
+  head: ({ match }) => seo(match, { title: "Blogs" }),
   component: RouteComponent,
 });
 
