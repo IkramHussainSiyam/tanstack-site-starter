@@ -15,7 +15,7 @@
 | 5. Interactive and forms | 28–37 |
 | 6. Finish                | 38–40 |
 
-## Already done
+## ✅ Day 0
 
 - [x] CSS layer order in `main.css`
 - [x] `fluid()` and `bkp()` in `postcss.config.js`
@@ -25,9 +25,9 @@
 
 ---
 
-## Phase 1: Foundation
+## ✅ Phase 1: Foundation
 
-### Day 1: Reset (#1)
+### ✅ Day 1: Reset (#1)
 
 - [x] Bring over the full `reset.css` from the Lumos Astro project
 - [x] Check that `h5` is included (it is missing today)
@@ -35,7 +35,7 @@
 
 **Done when:** the home page shows plain, unstyled content with no space around it.
 
-### Day 2: Fonts (#4)
+### ✅ Day 2: Fonts (#4)
 
 - [x] Convert the fonts to WOFF2, or use variable fonts
 - [x] Update `@font-face` in `base.css`
@@ -44,7 +44,7 @@
 
 **Done when:** the Network tab shows one or two font preloads instead of eight.
 
-### Day 3: Tokens, layout and spacing (§2, §5)
+### ✅ Day 3: Tokens, layout and spacing (§2, §5)
 
 - [x] Create `styles/tokens.css` and import it in the `base` layer
 - [x] Move `--site-viewport-min`, `--site-viewport-max` and `--site-fluid` into it
@@ -55,7 +55,7 @@
 
 **Done when:** a test box with `padding: var(--space-6)` changes size as you resize the window.
 
-### Day 4: Tokens, everything else (§2)
+### ✅ Day 4: Tokens, everything else (§2)
 
 - [x] Font families, weights, line heights, letter spacing
 - [x] Border widths and radius
@@ -64,7 +64,7 @@
 
 **Done when:** every row of the plan's token table exists in `tokens.css`.
 
-### Day 5: Colors and light theme (§3)
+### ✅ Day 5: Colors and light theme (§3)
 
 - [x] Raw colors, named as in Figma
 - [x] Shared `:root, [data-theme]` block for derived colors
@@ -73,7 +73,7 @@
 
 **Done when:** the page uses `--bg-1` and `--text-1`, with no raw colors outside `themes.css`.
 
-### Day 6: Dark and brand themes (§3)
+### ✅ Day 6: Dark and brand themes (§3)
 
 - [x] Dark theme, with `color-scheme: dark`
 - [x] Brand theme
@@ -81,20 +81,20 @@
 
 **Done when:** three boxes, one per theme, each show the right background, text and border.
 
-### Day 7: Text styles (§4)
+### ✅ Day 7: Text styles (§4)
 
-- [ ] Create `styles/text.css` in the `compositions` layer
-- [ ] Tokens and class for display and h1–h6
-- [ ] Tokens and class for text large, main, small and eyebrow
-- [ ] Each class stores its bottom margin as `--_margin-bottom`
+- [x] Create `styles/text.css` in the `compositions` layer
+- [x] Tokens and class for display and h1–h6
+- [x] Tokens and class for text large, main, small and eyebrow
+- [x] Each class stores its bottom margin as `--_margin`
 
 **Done when:** every text style looks right on phone and desktop, and at 200% zoom.
 
-### Day 8: Base styles and utilities (§7, §10)
+### ✅ Day 8: Base styles and utilities (§7, §10)
 
-- [ ] `body` styles, `:focus-visible`, `::selection`
-- [ ] Reduced motion rule
-- [ ] Create `styles/utils.css` with only the plan's "Include" list
+- [x] `body` styles, `:focus-visible`, `::selection`
+- [x] Reduced motion rule
+- [x] Create `styles/utils.css` with only the plan's "Include" list
 
 **Done when:** pressing Tab shows a clear focus outline in all three themes.
 

@@ -36,6 +36,97 @@
   --ls-normal: 0em;
   --ls-loose: 0.02em;
 
+  /* ---------- Text Styles ---------- */
+  --display-ff: var(--ff-body);
+  --display-fw: var(--fw-primary-medium);
+  --display-fs: fluid(7rem, 4rem);
+  --display-lh: var(--lh-small);
+  --display-ls: var(--ls-tight);
+  --display-tt: none;
+  --display-tw: balance;
+  --display-margin: var(--space-6);
+
+  --h1-ff: var(--ff-body);
+  --h1-fw: var(--fw-primary-medium);
+  --h1-fs: fluid(5rem, 3rem);
+  --h1-lh: var(--lh-small);
+  --h1-ls: var(--ls-tight);
+  --h1-tt: none;
+  --h1-tw: balance;
+  --h1-margin: var(--space-6);
+
+  --h2-ff: var(--ff-body);
+  --h2-fw: var(--fw-primary-medium);
+  --h2-fs: fluid(4rem, 2.5rem);
+  --h2-lh: var(--lh-small);
+  --h2-ls: var(--ls-tight);
+  --h2-tt: none;
+  --h2-tw: balance;
+  --h2-margin: var(--space-5);
+
+  --h3-ff: var(--ff-body);
+  --h3-fw: var(--fw-primary-medium);
+  --h3-fs: fluid(3rem, 2.25rem);
+  --h3-lh: var(--lh-medium);
+  --h3-ls: var(--ls-tight);
+  --h3-tt: none;
+  --h3-tw: balance;
+  --h3-margin: var(--space-5);
+
+  --h4-ff: var(--ff-body);
+  --h4-fw: var(--fw-primary-medium);
+  --h4-fs: fluid(2rem, 1.75rem);
+  --h4-lh: var(--lh-medium);
+  --h4-ls: var(--ls-tight);
+  --h4-tt: none;
+  --h4-tw: balance;
+  --h4-margin: var(--space-4);
+
+  --h5-ff: var(--ff-body);
+  --h5-fw: var(--fw-primary-medium);
+  --h5-fs: fluid(1.5rem, 1.375rem);
+  --h5-lh: var(--lh-medium);
+  --h5-ls: var(--ls-tight);
+  --h5-tt: none;
+  --h5-tw: balance;
+  --h5-margin: var(--space-4);
+
+  --h6-ff: var(--ff-body);
+  --h6-fw: var(--fw-primary-medium);
+  --h6-fs: fluid(1.125rem, 1rem);
+  --h6-lh: var(--lh-medium);
+  --h6-ls: var(--ls-tight);
+  --h6-tt: none;
+  --h6-tw: balance;
+  --h6-margin: var(--space-3);
+
+  --text-lg-ff: var(--ff-body);
+  --text-lg-fw: var(--fw-primary-regular);
+  --text-lg-fs: fluid(1.25rem, 1.125rem);
+  --text-lg-lh: var(--lh-large);
+  --text-lg-ls: var(--ls-normal);
+  --text-lg-tt: none;
+  --text-lg-tw: pretty;
+  --text-lg-margin: var(--space-4);
+
+  --text-md-ff: var(--ff-body);
+  --text-md-fw: var(--fw-primary-regular);
+  --text-md-fs: fluid(1.125rem, 1rem);
+  --text-md-lh: var(--lh-huge);
+  --text-md-ls: var(--ls-normal);
+  --text-md-tt: none;
+  --text-md-tw: pretty;
+  --text-md-margin: var(--space-4);
+
+  --text-sm-ff: var(--ff-body);
+  --text-sm-fw: var(--fw-primary-regular);
+  --text-sm-fs: fluid(1rem, 0.875rem);
+  --text-sm-lh: var(--lh-huge);
+  --text-sm-ls: var(--ls-normal);
+  --text-sm-tt: none;
+  --text-sm-tw: pretty;
+  --text-sm-margin: var(--space-4);
+
   /* ---------- General Space ---------- */
   --sp-1: fluid(0.5rem, 0.375rem);
   --sp-2: fluid(0.75rem, 0.625rem);

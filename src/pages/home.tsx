@@ -1,7 +1,3 @@
-import coupleHorizontal from "#/assets/images/couple-horizontal.png?responsive";
-import coupleVertical from "#/assets/images/couple-vertical.jpg?responsive";
-import Card from "#/components/Card";
-import Image from "#/components/Image";
 import { getHomePageContent } from "#/content/content.functions";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -18,11 +14,16 @@ function Home() {
 
   return (
     <div>
-      <h1>{homePageContent.title}</h1>
-      <p>{homePageContent.description}</p>
-      <Card />
-      <Image src={coupleHorizontal} alt="A couple, landscape photo" />
-      <Image src={coupleVertical} alt="A couple, portrait photo" />
+      <h1 className="text-style-display">Display Text Style</h1>
+      <h1 className="text-style-h1">Heading Level 1</h1>
+      <h2 className="text-style-h2">Heading Level 2</h2>
+      <h3 className="text-style-h3">Heading Level 3</h3>
+      <h4 className="text-style-h4">Heading Level 4</h4>
+      <h5 className="text-style-h5">Heading Level 5</h5>
+      <h6 className="text-style-h6">Heading Level 6</h6>
+      <p className="text-style-lg">Body Text Large</p>
+      <p className="text-style-md">Body Text Medium</p>
+      <p className="text-style-sm">Body Text Small</p>
     </div>
   );
 }
