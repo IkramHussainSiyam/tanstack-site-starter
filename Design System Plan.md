@@ -52,7 +52,7 @@ Reach for a breakpoint last. Fluid tokens handle size, and auto-fit grids handle
 
 ### Two levels
 
-1. **Raw values**: `--brand-500`, `--dark-900`. Named to match Figma. Only `themes.css` uses them.
+1. **Raw values**: `--clr-brand`, `--clr-dark-300`. Named to match Figma. Only `themes.css` uses them.
 2. **Meaning**: `--bg-1`, `--text-1`, `--button-1-bg`. Components use only these.
 
 ### Token list
@@ -144,9 +144,9 @@ Most theme colors come from a few others. Put those in one shared block, so each
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-1: var(--dark-900);
-  --text-1: var(--light-100);
-  --button-1-bg: var(--brand-500);
+  --bg-1: var(--clr-dark-300);
+  --text-1: var(--clr-white-100);
+  --button-1-bg: var(--clr-brand);
 }
 ```
 

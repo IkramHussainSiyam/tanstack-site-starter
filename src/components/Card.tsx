@@ -16,11 +16,11 @@ css`
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
+      gap: var(--sp-5);
 
       :is(h2, h3, h4) {
-        font-size: 2rem;
-        font-family: "Manrope";
+        font-size: var(--site-margin);
+        font-family: var(--ff-heading);
       }
 
       p {

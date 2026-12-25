@@ -126,6 +126,155 @@
   --back-in: cubic-bezier(0.6, -0.28, 0.735, 0.045);
   --back-out: cubic-bezier(0.175, 0.885, 0.32, 1.275);
   --back-in-out: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ---------- Color Swatches ---------- */
+  --clr-white-100: #ffffff;
+  --clr-white-200: #ebebeb;
+  --clr-white-300: #d9d9d9;
+  --clr-dark-100: #453e42;
+  --clr-dark-200: #2f2b2d;
+  --clr-dark-300: #1f1d1e;
+  --clr-brand: #c6fb50;
+}
+
+/* ---------- Theme ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* General */
+  --bg-1: var(--clr-white-100);
+  --bg-2: var(--clr-white-200);
+  --bg-3: var(--clr-white-300);
+  --bg-skeleton: color-mix(in srgb, var(--text-1) 10%, transparent);
+
+  --text-1: var(--clr-dark-300);
+  --text-2: color-mix(in srgb, var(--text-1) 66%, transparent);
+  --text-highlight: color-mix(in srgb, var(--clr-brand), black 20%);
+
+  --border-1: color-mix(in srgb, var(--text-1) 20%, transparent);
+
+  --selection-bg: var(--text-1);
+  --selection-text: var(--bg-1);
+
+  /* Button Primary */
+  --button-1-bg: var(--clr-brand);
+  --button-1-bg-hover: var(--text-1);
+
+  --button-1-text: var(--clr-dark-300);
+  --button-1-text-hover: var(--bg-1);
+
+  --button-1-border: var(--button-1-bg);
+  --button-1-border-hover: var(--button-1-bg-hover);
+
+  /* Button Secondary */
+  --button-2-bg: transparent;
+  --button-2-bg-hover: var(--text-1);
+
+  --button-2-text: var(--text-1);
+  --button-2-text-hover: var(--bg-1);
+
+  --button-2-border: var(--border-1);
+  --button-2-border-hover: var(--button-2-bg-hover);
+
+  /* Button Link */
+  --link-text: var(--text-1);
+  --link-text-hover: var(--text-1);
+
+  --link-border: var(--border-1);
+  --link-border-hover: var(--clr-brand);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* General */
+  --bg-1: var(--clr-dark-300);
+  --bg-2: var(--clr-dark-100);
+  --bg-3: var(--clr-dark-200);
+  --bg-skeleton: color-mix(in srgb, var(--text-1) 10%, transparent);
+
+  --text-1: var(--clr-white-100);
+  --text-2: color-mix(in srgb, var(--text-1) 60%, transparent);
+  --text-highlight: var(--clr-brand);
+
+  --border-1: color-mix(in srgb, var(--text-1) 20%, transparent);
+
+  --selection-bg: var(--text-1);
+  --selection-text: var(--bg-1);
+
+  /* Button Primary */
+  --button-1-bg: var(--clr-brand);
+  --button-1-bg-hover: var(--text-1);
+
+  --button-1-text: var(--clr-dark-300);
+  --button-1-text-hover: var(--bg-1);
+
+  --button-1-border: var(--button-1-bg);
+  --button-1-border-hover: var(--button-1-bg-hover);
+
+  /* Button Secondary */
+  --button-2-bg: transparent;
+  --button-2-bg-hover: var(--text-1);
+
+  --button-2-text: var(--text-1);
+  --button-2-text-hover: var(--bg-1);
+
+  --button-2-border: var(--border-1);
+  --button-2-border-hover: var(--button-2-bg-hover);
+
+  /* Button Link */
+  --link-text: var(--text-1);
+  --link-text-hover: var(--text-1);
+
+  --link-border: var(--border-1);
+  --link-border-hover: var(--text-1);
+}
+
+[data-theme="brand"] {
+  color-scheme: dark;
+
+  /* General */
+  --bg-1: var(--clr-brand);
+  --bg-2: color-mix(in srgb, var(--bg-1) 90%, var(--text-1));
+  --bg-3: color-mix(in srgb, var(--bg-1) 80%, var(--text-1));
+  --bg-skeleton: color-mix(in srgb, var(--text-1) 10%, transparent);
+
+  --text-1: var(--clr-dark-300);
+  --text-2: color-mix(in srgb, var(--text-1) 66%, transparent);
+  --text-highlight: color-mix(in srgb, var(--text-1), var(--clr-white-100) 20%);
+
+  --border-1: color-mix(in srgb, var(--text-1) 20%, transparent);
+
+  --selection-bg: var(--text-1);
+  --selection-text: var(--bg-1);
+
+  /* Button Primary */
+  --button-1-bg: var(--clr-dark-300);
+  --button-1-bg-hover: var(--clr-white-100);
+
+  --button-1-text: var(--bg-1);
+  --button-1-text-hover: var(--clr-dark-300);
+
+  --button-1-border: var(--button-1-bg);
+  --button-1-border-hover: var(--button-1-bg-hover);
+
+  /* Button Secondary */
+  --button-2-bg: transparent;
+  --button-2-bg-hover: var(--clr-white-100);
+
+  --button-2-text: var(--text-1);
+  --button-2-text-hover: var(--clr-dark-300);
+
+  --button-2-border: var(--border-1);
+  --button-2-border-hover: var(--button-2-bg-hover);
+
+  /* Button Link */
+  --link-text: var(--text-1);
+  --link-text-hover: var(--text-1);
+
+  --link-border: var(--border-1);
+  --link-border-hover: var(--text-1);
 }
 
 /* ---------- Base Stylings ---------- */

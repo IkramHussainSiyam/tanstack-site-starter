@@ -57,28 +57,27 @@
 
 ### Day 4: Tokens, everything else (§2)
 
-- [ ] Font families, weights, line heights, letter spacing
-- [ ] Border widths and radius
-- [ ] Focus, header heights, z-index, ratios
-- [ ] Motion: hover and open, duration and ease
+- [x] Font families, weights, line heights, letter spacing
+- [x] Border widths and radius
+- [x] Focus, header heights, z-index, ratios
+- [x] Motion: hover and open, duration and ease
 
 **Done when:** every row of the plan's token table exists in `tokens.css`.
 
 ### Day 5: Colors and light theme (§3)
 
-- [ ] Create `styles/themes.css`
-- [ ] Raw colors, named as in Figma
-- [ ] Shared `:root, [data-theme]` block for derived colors
-- [ ] Light theme
-- [ ] Mix from `var(--text-1)`, never `currentcolor`
+- [x] Raw colors, named as in Figma
+- [x] Shared `:root, [data-theme]` block for derived colors
+- [x] Light theme
+- [x] Mix from `var(--text-1)`, never `currentcolor`
 
 **Done when:** the page uses `--bg-1` and `--text-1`, with no raw colors outside `themes.css`.
 
 ### Day 6: Dark and brand themes (§3)
 
-- [ ] Dark theme, with `color-scheme: dark`
-- [ ] Brand theme
-- [ ] Check contrast in all three: 4.5:1 for text, 3:1 for large headings, borders and focus
+- [x] Dark theme, with `color-scheme: dark`
+- [x] Brand theme
+- [x] Check contrast in all three: 4.5:1 for text, 3:1 for large headings, borders and focus
 
 **Done when:** three boxes, one per theme, each show the right background, text and border.
 
