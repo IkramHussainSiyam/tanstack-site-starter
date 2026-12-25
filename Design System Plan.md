@@ -65,8 +65,8 @@ Reach for a breakpoint last. Fluid tokens handle size, and auto-fit grids handle
 | Font weight  | `--fw-regular`, `--fw-medium`, `--fw-semibold`, `--fw-bold`                                                    |
 | Line height  | `--lh-small`, `--lh-medium`, `--lh-large`, `--lh-huge`                                                         |
 | Letter space | `--ls-tight`, `--ls-normal`, `--ls-loose`                                                                      |
-| Space        | `--space-1` to `--space-10`                                                                                    |
-| Section      | `--space-section-small`, `-medium`, `-large`, `-header`                                                        |
+| Space        | `--sp-1` to `--sp-10`                                                                                          |
+| Section      | `--sp-section-small`, `-medium`, `-large`, `-header`                                                           |
 | Border       | `--border-w-1`, `--border-w-2`                                                                                 |
 | Radius       | `--radius-small`, `--radius-main`, `--radius-large`, `--radius-round`                                          |
 | Focus        | `--focus-w`, `--focus-offset`, `--focus-style`                                                                 |
@@ -179,8 +179,8 @@ Each sets: family, weight, size, line height, letter spacing, transform, wrap an
 
 ## 5. Spacing
 
-- **Inside components and between items:** `--space-1` to `--space-10`.
-- **Top and bottom of sections:** `--space-section-*`. This is usually the only part to change to match Figma.
+- **Inside components and between items:** `--sp-1` to `--sp-10`.
+- **Top and bottom of sections:** `--sp-section-*`. This is usually the only part to change to match Figma.
 - **Gaps** are props on layout components (`rowGap="6"`), not a separate token collection.
 
 ## 6. Class naming

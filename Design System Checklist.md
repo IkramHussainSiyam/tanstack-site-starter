@@ -53,7 +53,7 @@
 - [x] Space 1–10, using `fluid()`
 - [x] Section space: small, medium, large, header
 
-**Done when:** a test box with `padding: var(--space-6)` changes size as you resize the window.
+**Done when:** a test box with `padding: var(--sp-6)` changes size as you resize the window.
 
 ### ✅ Day 4: Tokens, everything else (§2)
 
@@ -115,9 +115,9 @@ Add each component to `/style-guide` on the day you build it.
 
 ### Day 10: Section (§8)
 
-- [ ] Allow `--_*` variables in React's `style` type, once for the whole project
-- [ ] `theme`, `spaceTop`, `spaceBottom` props
-- [ ] Declare every local variable's default in the `.section` class
+- [x] Allow `--_*` variables in React's `style` type, once for the whole project
+- [x] `theme`, `spaceTop`, `spaceBottom` props
+- [x] Declare every local variable's default in the `.section` class
 
 **Done when:** a dark section with `spaceBottom="none"` works between two light ones.
 

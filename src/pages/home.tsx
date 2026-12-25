@@ -1,3 +1,4 @@
+import Section from "#/components/Section";
 import { getHomePageContent } from "#/content/content.functions";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -13,7 +14,7 @@ function Home() {
   const homePageContent = Route.useLoaderData();
 
   return (
-    <div>
+    <Section>
       <h1 className="text-style-display">Display Text Style</h1>
       <h1 className="text-style-h1">Heading Level 1</h1>
       <h2 className="text-style-h2">Heading Level 2</h2>
@@ -24,6 +25,6 @@ function Home() {
       <p className="text-style-lg">Body Text Large</p>
       <p className="text-style-md">Body Text Medium</p>
       <p className="text-style-sm">Body Text Small</p>
-    </div>
+    </Section>
   );
 }

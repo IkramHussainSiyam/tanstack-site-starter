@@ -1,0 +1,91 @@
+import type { GeneralSpace, SectionSpace, Theme } from "#/types";
+import { styles } from "#/utils";
+import clsx from "clsx";
+import type { ComponentPropsWithRef, ReactNode } from "react";
+
+export default function Section({
+  theme,
+  spaceTop,
+  spaceBottom,
+  backgroundSlot,
+  rowGap,
+  render = true,
+  className,
+  style,
+  children,
+  ...rest
+}: Props) {
+  if (!render) {
+    return null;
+  }
+
+  return (
+    <section
+      className={clsx("section", className)}
+      data-theme={theme}
+      style={styles(
+        {
+          "--_space-top": spaceTop && (spaceTop === "none" ? "0" : `var(--sp-sec-${spaceTop})`),
+          "--_space-bottom":
+            spaceBottom && (spaceBottom === "none" ? "0" : `var(--sp-sec-${spaceBottom})`),
+          "--_row-gap":
+            rowGap &&
+            `${rowGap === "inherit" ? "inherit" : rowGap === "none" ? "0" : `var(--sp-${rowGap})`}`,
+        },
+        style,
+      )}
+      {...rest}>
+      {backgroundSlot && <div className="background-slot">{backgroundSlot}</div>}
+
+      {children}
+    </section>
+  );
+}
+
+css`
+  @layer compositions {
+    .section {
+      --_space-top: var(--sp-sec-md);
+      --_space-bottom: var(--sp-sec-md);
+      --_row-gap: var(--sp-10);
+
+      display: flex;
+      flex-direction: column;
+      row-gap: var(--_row-gap);
+      padding-block-start: var(--_space-top);
+      padding-block-end: var(--_space-bottom);
+      background-color: var(--bg-1);
+      color: var(--text-1);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .background-slot {
+      position: absolute;
+      inset: 0;
+      z-index: var(--z-below);
+
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .background-slot > *,
+    .background-slot :is(img, video) {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+`;
+
+type Props = ComponentPropsWithRef<"section"> & {
+  theme?: Theme;
+  spaceTop?: SectionSpace;
+  spaceBottom?: SectionSpace;
+  backgroundSlot?: ReactNode;
+  rowGap?: "inherit" | "none" | GeneralSpace;
+  render?: boolean;
+};
