@@ -27,20 +27,20 @@
 
 ## Phase 1: Foundation
 
-### Day 1: Reset (§1)
+### Day 1: Reset (#1)
 
-- [ ] Bring over the full `reset.css` from the Lumos Astro project
-- [ ] Check that `h5` is included (it is missing today)
-- [ ] Remove `padding: 5rem` from `body`
+- [x] Bring over the full `reset.css` from the Lumos Astro project
+- [x] Check that `h5` is included (it is missing today)
+- [x] Remove `padding: 5rem` from `body`
 
 **Done when:** the home page shows plain, unstyled content with no space around it.
 
-### Day 2: Fonts (§4)
+### Day 2: Fonts (#4)
 
-- [ ] Convert the fonts to WOFF2, or use variable fonts
-- [ ] Update `@font-face` in `base.css`
-- [ ] Preload only the one or two files used at the top of the page, in `fonts/index.ts`
-- [ ] Delete the old TTF files
+- [x] Convert the fonts to WOFF2, or use variable fonts
+- [x] Update `@font-face` in `base.css`
+- [x] Preload only the one or two files used at the top of the page, in `fonts/index.ts`
+- [x] Delete the old TTF files
 
 **Done when:** the Network tab shows one or two font preloads instead of eight.
 
