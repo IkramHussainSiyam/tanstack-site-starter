@@ -144,7 +144,7 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** `<Heading tag="h2" variant="h4">` renders an `h2` that looks like an `h4`.
 
-### Day 14: ContentWrap and ButtonWrap (§8)
+### 🔁 Day 14: ContentWrap and ButtonWrap (§8)
 
 - [ ] ContentWrap applies `--_margin-bottom`, except on the last child
 - [ ] `align` prop moves text and buttons together

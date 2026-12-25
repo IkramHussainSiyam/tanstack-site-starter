@@ -1,4 +1,4 @@
-import type { Space } from "#/types";
+import type { Space, TextStyle } from "#/types";
 import type { CSSProperties } from "react";
 
 /** Converts text to a URL-friendly slug. */
@@ -21,6 +21,35 @@ export function spaceValue(space?: Space) {
     return "inherit";
   } else {
     return `var(--sp-${space})`;
+  }
+}
+
+export function textStyleClass(ts: TextStyle) {
+  switch (ts) {
+    case "inherit":
+      return "";
+    case "display":
+      return "text-style-display";
+    case "h1":
+      return "text-style-h1";
+    case "h2":
+      return "text-style-h2";
+    case "h3":
+      return "text-style-h3";
+    case "h4":
+      return "text-style-h4";
+    case "h5":
+      return "text-style-h5";
+    case "h6":
+      return "text-style-h6";
+    case "lg":
+      return "text-style-lg";
+    case "md":
+      return "text-style-md";
+    case "sm":
+      return "text-style-sm";
+    default:
+      return undefined;
   }
 }
 
