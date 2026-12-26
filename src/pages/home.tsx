@@ -6,6 +6,7 @@ import Section from "#/components/structure/Section";
 import Eyebrow from "#/components/typography/Eyebrow";
 import Heading from "#/components/typography/Heading";
 import Text from "#/components/typography/Text";
+import { ButtonLink } from "#/components/ui/Button";
 import { getHomePageContent } from "#/content/content.functions";
 import { seo } from "#/utils/seo";
 import { createFileRoute } from "@tanstack/react-router";
@@ -32,8 +33,12 @@ function Home() {
           </Text>
 
           <HStack variant="button-wrap">
-            <button>Button 1</button>
-            <button>Button 2</button>
+            <ButtonLink to="/about" variant="primary">
+              Learn More
+            </ButtonLink>
+            <ButtonLink to="/blogs" variant="secondary">
+              Explore My Articles
+            </ButtonLink>
           </HStack>
         </ContentWrap>
 

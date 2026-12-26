@@ -53,7 +53,7 @@ Reach for a breakpoint last. Fluid tokens handle size, and auto-fit grids handle
 ### Two levels
 
 1. **Raw values**: `--clr-brand`, `--clr-dark-300`. Named to match Figma. Only `themes.css` uses them.
-2. **Meaning**: `--bg-1`, `--text-1`, `--button-1-bg`. Components use only these.
+2. **Meaning**: `--bg-1`, `--text-1`, `--btn-1-bg`. Components use only these.
 
 ### Token list
 
@@ -63,7 +63,7 @@ Reach for a breakpoint last. Fluid tokens handle size, and auto-fit grids handle
 | Max width    | `--max-w-main`, `--max-w-article`, `--max-w-full`                                                              |
 | Font family  | `--ff-body`, `--ff-heading`                                                                                    |
 | Font weight  | `--fw-regular`, `--fw-medium`, `--fw-semibold`, `--fw-bold`                                                    |
-| Line height  | `--lh-small`, `--lh-medium`, `--lh-large`, `--lh-huge`                                                         |
+| Line height  | `--lh-sm`, `--lh-md`, `--lh-lg`, `--lh-xl`                                                                     |
 | Letter space | `--ls-tight`, `--ls-normal`, `--ls-loose`                                                                      |
 | Space        | `--sp-1` to `--sp-10`                                                                                          |
 | Section      | `--sp-section-small`, `-medium`, `-large`, `-header`                                                           |
@@ -116,16 +116,16 @@ Themes are chosen by the designer per section. This is not a visitor light/dark 
 
 ### Theme tokens
 
-| Group      | Tokens                                                            |
-| ---------- | ----------------------------------------------------------------- |
-| Background | `--bg-1`, `--bg-2`, `--bg-3`, `--bg-skeleton`                     |
-| Text       | `--text-1`, `--text-2`, `--text-highlight`                        |
-| Border     | `--border-1`                                                      |
-| Selection  | `--selection-bg`, `--selection-text`                              |
-| Button 1–2 | `--button-1-bg`, `-text`, `-border`, each with a `-hover` version |
-| Link       | `--link-text`, `--link-border`, each with a `-hover` version      |
-| Header     | `--header-bg`                                                     |
-| Form state | `--error`, `--success`                                            |
+| Group      | Tokens                                                         |
+| ---------- | -------------------------------------------------------------- |
+| Background | `--bg-1`, `--bg-2`, `--bg-3`, `--bg-skeleton`                  |
+| Text       | `--text-1`, `--text-2`, `--text-highlight`                     |
+| Border     | `--border-1`                                                   |
+| Selection  | `--selection-bg`, `--selection-text`                           |
+| Button 1–2 | `--btn-1-bg`, `-text`, `-border`, each with a `-hover` version |
+| Link       | `--link-text`, `--link-border`, each with a `-hover` version   |
+| Header     | `--header-bg`                                                  |
+| Form state | `--error`, `--success`                                         |
 
 ### Write derived colors once
 
@@ -136,7 +136,7 @@ Most theme colors come from a few others. Put those in one shared block, so each
 [data-theme] {
   --text-2: color-mix(in oklab, var(--text-1) 66%, transparent);
   --border-1: color-mix(in oklab, var(--text-1) 20%, transparent);
-  --button-1-border: var(--button-1-bg);
+  --btn-1-border: var(--btn-1-bg);
 
   background-color: var(--bg-1);
   color: var(--text-1);
@@ -146,7 +146,7 @@ Most theme colors come from a few others. Put those in one shared block, so each
   color-scheme: dark;
   --bg-1: var(--clr-dark-300);
   --text-1: var(--clr-white-100);
-  --button-1-bg: var(--clr-brand);
+  --btn-1-bg: var(--clr-brand);
 }
 ```
 
