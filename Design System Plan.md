@@ -18,7 +18,7 @@ Based on Lumos (Webflow and Astro), adapted to React and TanStack Start.
 
 ### Layers
 
-The order is already set in `src/styles/main.css`:
+The order is already set in `src/styles/_style.css`:
 
 ```css
 @layer reset, base, compositions, components, utils;

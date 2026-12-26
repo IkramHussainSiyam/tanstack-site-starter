@@ -3,6 +3,9 @@ import { styles } from "#/utils";
 import clsx from "clsx";
 import type { ComponentPropsWithRef } from "react";
 
+/**
+ * @props `size`, `ratio`, `render`,
+ */
 export default function Icon({
   size,
   ratio,
@@ -53,7 +56,7 @@ css`
 
 export type IconProps = ComponentPropsWithRef<"div"> & {
   /**
-   * Space 1 - 10 or any number (rem)
+   * Space `1 - 10` or any `number` (rem)
    * @example
    * size='4' | size={2} // 2rem
    */

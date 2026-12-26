@@ -5,6 +5,10 @@ import { ChevronRight } from "lucide-react";
 import type { ElementType } from "react";
 import Icon, { type IconProps } from "./Icon";
 
+/**
+ * For extranal links, buttons and form submission
+ * @props `variant`, `as`, `render`
+ */
 export function Button<TTag extends ButtonTag = "a">({
   variant,
   as,
@@ -28,6 +32,7 @@ export function Button<TTag extends ButtonTag = "a">({
 }
 
 /**
+ * For internal page links
  * @props `variant`, `as`, `render`
  */
 export const ButtonLink = createLink(Button);
@@ -44,6 +49,8 @@ css`
     .button {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      text-align: center;
       column-gap: var(--sp-1);
 
       font-size: var(--text-md-fs);

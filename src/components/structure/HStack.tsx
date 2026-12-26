@@ -3,6 +3,9 @@ import { spaceValue, styles } from "#/utils";
 import clsx from "clsx";
 import type { ElementType } from "react";
 
+/**
+ * @props `variant`, `rowGap`, `colGap`, `margin`, `as`, `render`
+ */
 export default function HStack<TTag extends ElementType = "div">({
   variant,
   rowGap,
@@ -25,7 +28,7 @@ export default function HStack<TTag extends ElementType = "div">({
   return (
     <As
       className={clsx("h-stack", className)}
-      data-variant={variant}
+      data-variant={variant !== "default" ? variant : undefined}
       style={styles(
         {
           "--_row-gap": spaceValue(margin),
@@ -73,7 +76,7 @@ css`
 `;
 
 type Props = {
-  variant?: "button-wrap" | "button-wrap-full-sm";
+  variant: "default" | "button-wrap" | "button-wrap-full-sm";
   rowGap?: Space;
   colGap?: Space;
   margin?: Space;

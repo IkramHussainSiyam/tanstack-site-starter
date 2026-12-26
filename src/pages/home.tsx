@@ -22,7 +22,7 @@ function Home() {
 
   return (
     <Section>
-      <Container>
+      <Container type="main">
         <ContentWrap alignment={{ md: "center" }}>
           <Eyebrow>{homePageContent.eyebrow}</Eyebrow>
           <Heading as="h1" textStyle="display" maxWidth="16ch">
@@ -42,7 +42,7 @@ function Home() {
           </HStack>
         </ContentWrap>
 
-        <Grid>
+        <Grid variant="autofill" colsWidth="24rem" maxCols={3}>
           <div className="test_div"></div>
           <div className="test_div"></div>
           <div className="test_div"></div>

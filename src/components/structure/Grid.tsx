@@ -3,6 +3,9 @@ import { spaceValue, styles } from "#/utils";
 import clsx from "clsx";
 import type { ElementType } from "react";
 
+/**
+ * @props `variant`, `colsWidth`, `maxCols`, `colCount`, `rowGap`, `colGap`, `as`, `render`
+ */
 export default function Grid<TTag extends ElementType = "div">({
   variant = "autofill",
   colsWidth,
@@ -82,9 +85,6 @@ css`
 
       &[data-variant="autofit"],
       &[data-variant="autofill"] {
-        --_max-cols: 3;
-        --_cols-width: 24rem;
-
         --_col-size: max(
           var(--_cols-width),
           calc((100% - (var(--_max-cols) - 1) * var(--_col-gap)) / var(--_max-cols))
@@ -114,15 +114,15 @@ type Props = {
 } & (ColumnsProps | AutoFitFillProps);
 
 type AutoFitFillProps = {
-  variant?: "autofit" | "autofill";
-  colsWidth?: string;
-  maxCols?: number;
+  variant: "autofit" | "autofill";
+  colsWidth: string;
+  maxCols: number;
   colCount?: never;
 };
 
 type ColumnsProps = {
-  variant?: "columns";
+  variant: "columns";
   colsWidth?: never;
   maxCols?: never;
-  colCount?: ScreenSizes<number>;
+  colCount: ScreenSizes<number>;
 };

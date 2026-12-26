@@ -3,6 +3,9 @@ import { spaceValue, styles } from "#/utils";
 import clsx from "clsx";
 import type { ElementType } from "react";
 
+/**
+ * @props `margin`, `as`, `render`
+ */
 export default function Eyebrow<TTag extends EyebrowTag>({
   margin,
   as,

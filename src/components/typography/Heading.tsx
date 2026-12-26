@@ -3,12 +3,15 @@ import { spaceValue, styles, textStyleClass } from "#/utils";
 import clsx from "clsx";
 import type { ElementType } from "react";
 
+/**
+ * @props `as`, `textStyle`, `maxWidth`, `margin`, `highlightBold`, `render`
+ */
 export default function Heading<TTag extends HeadingTag>({
+  as,
   textStyle,
   maxWidth,
   margin,
   highlightBold,
-  as,
   render = true,
 
   className,
@@ -42,6 +45,7 @@ export default function Heading<TTag extends HeadingTag>({
 type Props = {
   textStyle: TextStyle;
   maxWidth: string;
+
   margin?: Space;
   highlightBold?: boolean;
   render?: boolean;

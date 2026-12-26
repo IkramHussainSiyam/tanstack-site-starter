@@ -3,6 +3,9 @@ import { spaceValue, styles } from "#/utils";
 import clsx from "clsx";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
+/**
+ * @props `theme`, `spaceTop`, `spaceBottom`, `backgroundSlot`, `rowGap`, `render`
+ */
 export default function Section({
   theme,
   spaceTop,

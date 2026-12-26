@@ -3,6 +3,9 @@ import { spaceValue, styles } from "#/utils";
 import clsx from "clsx";
 import type { ElementType } from "react";
 
+/**
+ * @props `type`, `rowGap`, `as`, `render`
+ */
 export default function Container<TTag extends ElementType = "div">({
   type,
   rowGap,
@@ -23,7 +26,7 @@ export default function Container<TTag extends ElementType = "div">({
   return (
     <As
       className={clsx("container", className)}
-      data-type={type}
+      data-type={type !== "main" ? type : undefined}
       style={styles(
         {
           "--_row-gap": spaceValue(rowGap),
@@ -64,7 +67,7 @@ css`
 `;
 
 type Props = {
-  type?: "article" | "full";
+  type: "main" | "article" | "full";
   rowGap?: Space;
   render?: boolean;
 };

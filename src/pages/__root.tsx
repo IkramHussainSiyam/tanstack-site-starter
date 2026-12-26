@@ -6,7 +6,7 @@ import site from "#/utils/site";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import appCss from "../styles/main.css?url";
+import appCss from "../styles/_style.css?url";
 
 export const Route = createRootRoute({
   head: () => ({

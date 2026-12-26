@@ -17,7 +17,7 @@
 
 ## ✅ Day 0
 
-- [x] CSS layer order in `main.css`
+- [x] CSS layer order in `_style.css`
 - [x] `fluid()` and `bkp()` in `postcss.config.js`
 - [x] `--site-viewport-min`, `--site-viewport-max` and `--site-fluid`
 - [x] `css` blocks inside components

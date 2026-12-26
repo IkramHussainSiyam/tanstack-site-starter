@@ -9,7 +9,7 @@
     "**/routeTree.gen.ts": true
   },
 
-  "css.styleSheets": ["../src/styles/main.css"],
-  "cssvar.files": ["../src/styles/main.css"],
+  "css.styleSheets": ["../src/styles/_style.css"],
+  "cssvar.files": ["../src/styles/_style.css"],
   "cssvar.ignore": ["**/node_modules/**", "**/dist/**"]
 }

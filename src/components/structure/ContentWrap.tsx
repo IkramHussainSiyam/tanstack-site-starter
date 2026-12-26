@@ -3,6 +3,9 @@ import { styles } from "#/utils";
 import clsx from "clsx";
 import type { ElementType } from "react";
 
+/**
+ * @props `alignment`, `as`, `render`
+ */
 export default function ContentWrap<TTag extends ElementType = "div">({
   alignment,
   as,
