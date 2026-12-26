@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `alignment`, `as`, `render`
  */
-export default function ContentWrap<TTag extends ElementType = "div">({
+export default function ContentWrap<TTag extends ElementType>({
   alignment,
   as,
   render = true,

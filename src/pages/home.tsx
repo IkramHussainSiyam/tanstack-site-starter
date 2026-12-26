@@ -25,10 +25,10 @@ function Home() {
       <Container type="main">
         <ContentWrap alignment={{ md: "center" }}>
           <Eyebrow>{homePageContent.eyebrow}</Eyebrow>
-          <Heading as="h1" textStyle="display" maxWidth="16ch">
+          <Heading as="h1" textStyle="display" maxWidth="15ch">
             {homePageContent.title}
           </Heading>
-          <Text as="p" textStyle="md" maxWidth="60ch">
+          <Text as="p" textStyle="md" maxWidth="65ch">
             {homePageContent.description}
           </Text>
 

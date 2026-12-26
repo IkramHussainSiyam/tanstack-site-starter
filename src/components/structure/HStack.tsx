@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `variant`, `rowGap`, `colGap`, `margin`, `as`, `render`
  */
-export default function HStack<TTag extends ElementType = "div">({
+export default function HStack<TTag extends ElementType>({
   variant,
   rowGap,
   colGap,
@@ -60,6 +60,7 @@ css`
 
       &[data-variant="button-wrap"],
       &[data-variant="button-wrap-full-sm"] {
+        --_col-gap: var(--sp-1);
         --_margin: var(--sp-4);
         margin-block-start: var(--_margin);
       }

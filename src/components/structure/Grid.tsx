@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `variant`, `colsWidth`, `maxCols`, `colCount`, `rowGap`, `colGap`, `as`, `render`
  */
-export default function Grid<TTag extends ElementType = "div">({
+export default function Grid<TTag extends ElementType>({
   variant = "autofill",
   colsWidth,
   maxCols,

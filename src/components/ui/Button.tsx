@@ -9,7 +9,7 @@ import Icon, { type IconProps } from "./Icon";
  * For extranal links, buttons and form submission
  * @props `variant`, `as`, `render`
  */
-export function Button<TTag extends ButtonTag = "a">({
+export function Button<TTag extends ButtonTag>({
   variant,
   as,
   render = true,

@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `type`, `rowGap`, `as`, `render`
  */
-export default function Container<TTag extends ElementType = "div">({
+export default function Container<TTag extends ElementType>({
   type,
   rowGap,
   as,

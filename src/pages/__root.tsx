@@ -58,11 +58,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <div className="page-layout">
           <SkipLink />
           <Nav />
-
           <main className="page-main" id="main" tabIndex={-1}>
             {children}
           </main>
-
           <Footer />
         </div>
 

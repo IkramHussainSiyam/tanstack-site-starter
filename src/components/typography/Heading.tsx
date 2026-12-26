@@ -31,7 +31,7 @@ export default function Heading<TTag extends HeadingTag>({
       data-highlight-bold={highlightBold ? "" : undefined}
       style={styles(
         {
-          "--_mw": maxWidth,
+          "--_mw": maxWidth !== "none" ? maxWidth : undefined,
           "--_margin": spaceValue(margin),
         },
         style,

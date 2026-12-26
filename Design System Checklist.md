@@ -154,10 +154,10 @@ Add each component to `/style-guide` on the day you build it.
 
 ### 🔁 Day 15: Button (§8)
 
-- [ ] `to`, `href` and `<button>` outputs
-- [ ] Primary, secondary and link variants, using `data-variant`
-- [ ] Hover, focus and disabled states
-- [ ] SkipLink
+- [x] `to`, `href` and `<button>` outputs
+- [x] Primary, secondary and link variants, using `data-variant`
+- [x] Hover, focus and disabled states
+- [x] SkipLink
 
 **Done when:** a wrong path in `to` shows a TypeScript error.
 
