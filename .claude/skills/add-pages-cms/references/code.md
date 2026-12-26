@@ -229,7 +229,7 @@ type ContentLinkProps = {
 };
 
 /** A link whose URL comes from content, so it is only known at runtime. */
-export default function ContentLink({ label, href, className }: ContentLinkProps) {
+export function ContentLink({ label, href, className }: ContentLinkProps) {
   if (href.startsWith("/")) {
     return (
       <Link to={href} className={className}>
@@ -311,8 +311,8 @@ with one harmless entry or `[]`.
 Single page with images (`src/pages/home.tsx`):
 
 ```tsx
-import ContentLink from "#/components/ContentLink";
-import Image from "#/components/Image";
+import { ContentLink } from "#/components/ContentLink";
+import { Image } from "#/components/Image";
 import { getHomePage } from "#/content/content.functions";
 import { withImages } from "#/content/images";
 import { seo } from "#/utils/seo";
@@ -330,7 +330,7 @@ export const Route = createFileRoute("/")({
 Collection item (`src/pages/blogs/$blogSlug.tsx`):
 
 ```tsx
-import Image from "#/components/Image";
+import { Image } from "#/components/Image";
 import { getBlog } from "#/content/content.functions";
 import { withImages } from "#/content/images";
 import { formatDate } from "#/utils/date";

@@ -1,15 +1,19 @@
-import Container from "#/components/structure/Container";
-import ContentWrap from "#/components/structure/ContentWrap";
-import Grid from "#/components/structure/Grid";
-import HStack from "#/components/structure/HStack";
-import Section from "#/components/structure/Section";
-import Eyebrow from "#/components/typography/Eyebrow";
-import Heading from "#/components/typography/Heading";
-import Text from "#/components/typography/Text";
-import { ButtonLink } from "#/components/ui/Button";
+import romanticCoupleImage from "#/assets/images/couple-horizontal.png?responsive";
+import { Image } from "#/components/Image";
+import { Container } from "#/components/structure/Container";
+import { ContentWrap } from "#/components/structure/ContentWrap";
+import { HStack } from "#/components/structure/HStack";
+import { Layout, LayoutColumn } from "#/components/structure/Layout";
+import { Section } from "#/components/structure/Section";
+import { Eyebrow } from "#/components/typography/Eyebrow";
+import { Heading } from "#/components/typography/Heading";
+import { Text } from "#/components/typography/Text";
+import { Button, ButtonIcon, ButtonLink } from "#/components/ui/Button";
+import { Icon } from "#/components/ui/Icon";
 import { getHomePageContent } from "#/content/content.functions";
 import { seo } from "#/utils/seo";
 import { createFileRoute } from "@tanstack/react-router";
+import { VscTwitter } from "react-icons/vsc";
 
 export const Route = createFileRoute("/")({
   loader: () => getHomePageContent(),
@@ -22,49 +26,38 @@ function Home() {
 
   return (
     <Section>
-      <Container type="main">
-        <ContentWrap alignment={{ md: "center" }}>
-          <Eyebrow>{homePageContent.eyebrow}</Eyebrow>
-          <Heading as="h1" textStyle="display" maxWidth="15ch">
-            {homePageContent.title}
-          </Heading>
-          <Text as="p" textStyle="md" maxWidth="65ch">
-            {homePageContent.description}
-          </Text>
+      <Container variant="main">
+        <Layout variant="apart">
+          <LayoutColumn>
+            <ContentWrap>
+              <Eyebrow>{homePageContent.eyebrow}</Eyebrow>
+              <Heading as="h1" textStyle="h1" maxWidth="15ch">
+                {homePageContent.title}
+              </Heading>
+            </ContentWrap>
+          </LayoutColumn>
 
-          <HStack variant="button-wrap">
-            <ButtonLink to="/about" variant="primary">
-              Learn More
-            </ButtonLink>
-            <ButtonLink to="/blogs" variant="secondary">
-              Explore My Articles
-            </ButtonLink>
-          </HStack>
-        </ContentWrap>
+          <LayoutColumn>
+            <Text as="p" textStyle="md" maxWidth="45ch">
+              {homePageContent.description}
+            </Text>
 
-        <Grid variant="autofill" colsWidth="24rem" maxCols={3}>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-          <div className="test_div"></div>
-        </Grid>
+            <HStack variant="button-wrap" margin="2">
+              <ButtonLink to="/blogs" variant="secondary">
+                Explore My Articles <ButtonIcon />
+              </ButtonLink>
+              <Button as="a" href="https://x.com/IkramHussain30" target="_blank" variant="primary">
+                My Twitter{" "}
+                <Icon>
+                  <VscTwitter />
+                </Icon>
+              </Button>
+            </HStack>
+          </LayoutColumn>
+        </Layout>
+
+        <Image src={romanticCoupleImage} alt="Romantic couple in beach" />
       </Container>
     </Section>
   );
 }
-
-css`
-  @layer components {
-    .test_div {
-      inline-size: 100%;
-      block-size: 5rem;
-      background-color: var(--clr-brand);
-    }
-  }
-`;

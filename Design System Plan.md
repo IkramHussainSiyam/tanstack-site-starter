@@ -238,6 +238,7 @@ Two kinds:
 ### Rules for every component
 
 - One file, holding its markup, types and `css` block.
+- Named exports only. Parts live in the same file and start with its name: `Layout`, `LayoutColumn`. No dot notation.
 - Accepts `className` and the element's normal HTML props.
 - Variant-only props are typed so a wrong combination is an error.
 - To hide something, use React: `{showCta && <Cta />}`. No `render` prop is needed.

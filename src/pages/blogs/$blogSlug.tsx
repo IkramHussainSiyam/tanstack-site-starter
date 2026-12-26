@@ -19,7 +19,7 @@ function RouteComponent() {
   const singleBlog = Route.useLoaderData();
 
   return (
-    <main>
+    <>
       <h1>{singleBlog.title}</h1>
       <p>{singleBlog.description}</p>
       <p>Author: {singleBlog.author}</p>
@@ -27,6 +27,6 @@ function RouteComponent() {
       <hr style={{ marginBlock: "2rem" }} />
 
       <article dangerouslySetInnerHTML={{ __html: singleBlog.html }}></article>
-    </main>
+    </>
   );
 }

@@ -1,7 +1,7 @@
-export default function Nav() {
+export function Nav() {
   return (
-    <>
-      <div>Nav</div>
-    </>
+    <header>
+      <nav aria-label="Main">Nav</nav>
+    </header>
   );
-};
+}

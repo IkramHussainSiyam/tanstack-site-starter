@@ -1,15 +1,28 @@
 import type { PolymorphicProps } from "#/types";
 import { createLink } from "@tanstack/react-router";
 import clsx from "clsx";
-import { ChevronRight } from "lucide-react";
+
 import type { ElementType } from "react";
-import Icon, { type IconProps } from "./Icon";
+import { GoChevronRight } from "react-icons/go";
+import { Icon, type IconProps } from "./Icon";
 
 /**
- * For extranal links, buttons and form submission
+ * For external links, `mailto:`, `tel:`, and real buttons (forms, actions).
+ * For pages on this site use `ButtonLink`.
+ *
  * @props `variant`, `as`, `render`
+ *
+ * @example
+ * // --- Anatomy ---
+ * <Button as="a" href="..." variant="primary">
+ *   Get Started <ButtonIcon />
+ * </Button>
+ *
+ * <Button as="button" type="button" variant="primary">
+ *   Get Started <ButtonIcon />
+ * </Button>
  */
-export function Button<TTag extends ButtonTag>({
+export function Button<TTag extends ButtonTag = "a">({
   variant,
   as,
   render = true,
@@ -31,31 +44,19 @@ export function Button<TTag extends ButtonTag>({
   );
 }
 
-/**
- * For internal page links
- * @props `variant`, `as`, `render`
- */
-export const ButtonLink = createLink(Button);
-
-/**
- * @props `size`, `ratio`, `render`,
- */
-Button.Icon = function ButtonIcon({ children, ...props }: IconProps) {
-  return <Icon {...props}>{children || <ChevronRight />}</Icon>;
-};
-
 css`
   @layer components {
     .button {
+      --_col-gap: var(--sp-1);
+
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      column-gap: var(--sp-1);
+      column-gap: var(--_col-gap);
 
       font-size: var(--text-md-fs);
       line-height: var(--lh-sm);
-      text-box: var(--text-trim);
       text-decoration: none;
 
       padding-block: 1rem;
@@ -98,17 +99,15 @@ css`
       }
 
       &[data-variant="link"] {
-        --_col-gap: var(--sp-1);
-
         background-color: transparent;
         color: var(--link-text);
         border-color: var(--link-border);
 
-        padding-inline: 0;
-        padding-block-start: 0;
+        padding-inline: 0rem;
+        padding-block-start: 0rem;
         padding-block-end: 0.5rem;
 
-        border-radius: 0;
+        border-radius: 0rem;
         border-inline: none;
         border-block-start: none;
 
@@ -129,3 +128,38 @@ type Props = {
 };
 
 export type ButtonTag = "a" | "button";
+
+// -----------------------------
+//  Button Icon
+// -----------------------------
+
+/**
+ * The arrow used in all buttons. Works in `Button` and `ButtonLink`.
+ * For a different icon, use `Icon`.
+ *
+ * @props `size`, `ratio`, `render`
+ */
+export function ButtonIcon(props: Omit<IconProps, "children">) {
+  return (
+    <Icon {...props}>
+      <GoChevronRight />
+    </Icon>
+  );
+}
+
+// -----------------------------
+//  Button Link
+// -----------------------------
+
+/**
+ * For pages on this site. `to` and `params` are type-checked.
+ *
+ * @props `variant`, `render`, and all `Link` props
+ *
+ * @example
+ * // --- Anatomy ---
+ * <ButtonLink to="/blogs" variant="primary">
+ *   Get Started <ButtonIcon />
+ * </ButtonLink>
+ */
+export const ButtonLink = createLink(Button);

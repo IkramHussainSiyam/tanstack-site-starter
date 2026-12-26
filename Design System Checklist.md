@@ -152,7 +152,7 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** `align="center"` centers the eyebrow, heading, text and buttons at once.
 
-### 🔁 Day 15: Button (§8)
+### ✅ Day 15: Button (§8)
 
 - [x] `to`, `href` and `<button>` outputs
 - [x] Primary, secondary and link variants, using `data-variant`
@@ -161,48 +161,11 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** a wrong path in `to` shows a TypeScript error.
 
-### Day 16: Review
-
-- [ ] Look at everything in `/style-guide`, in all three themes
-- [ ] Test phone width, keyboard and 200% zoom
-- [ ] Fix what you find
-
-**Done when:** you would be happy to use these on a client site.
-
 ---
 
-## Phase 3: Trial homepage
+## Phase 3: Content and forms components
 
-The most important phase. It shows what is wrong before you build more on top.
-
-### Day 17: Setup and hero (§12)
-
-- [ ] Pick a real Figma homepage
-- [ ] Set the tokens to match it, following the new client checklist
-- [ ] Build the hero
-
-### Day 18: First half of the page
-
-- [ ] Build the next two or three sections
-- [ ] Write down every moment that feels awkward
-
-### Day 19: Second half of the page
-
-- [ ] Build the remaining sections
-- [ ] Keep adding to your notes
-
-### Day 20: Fix the system
-
-- [ ] Fix the awkward parts in the components, not on the page
-- [ ] Update the plan if a decision changed
-
-**Done when:** the homepage matches Figma and has no CSS in the page file.
-
----
-
-## Phase 4: Content components
-
-### Day 21: RichText (§8)
+### Day 21: Other Typography & RichText (§8)
 
 - [ ] Headings, paragraphs, links, lists
 - [ ] Quotes, images, code, tables
@@ -256,9 +219,71 @@ The most important phase. It shows what is wrong before you build more on top.
 
 **Done when:** the trial homepage uses the real Header and Footer.
 
+### Day 34: Field and Input
+
+- [ ] Field connects the label, hint and error to its input
+- [ ] Input, with focus, error and disabled states
+
+### Day 35: Textarea and Select
+
+- [ ] Textarea
+- [ ] Select, using the native element
+
+### Day 36: Checkbox and Radio
+
+- [ ] Checkbox
+- [ ] Radio group with `<fieldset>` and `<legend>`
+
+**Done when:** clicking any label selects its input.
+
+### Day 37: Form
+
+- [ ] Sending, success and error states
+- [ ] Spam protection
+- [ ] A working contact form on the trial site
+
+**Done when:** a failed submit explains the problem and keeps what the visitor typed.
+
+### Day 16: Review
+
+- [ ] Look at everything review thoroughly with AI assistant
+- [ ] Test phone width, keyboard and 200% zoom
+- [ ] Fix what you find
+
+**Done when:** you would be happy to use these on a client site.
+
 ---
 
-## Phase 5: Interactive and forms
+## Phase 4: Trial homepage
+
+The most important phase. It shows what is wrong before you build more on top.
+
+### Day 17: Setup and hero (§12)
+
+- [ ] Pick a real Figma homepage
+- [ ] Set the tokens to match it, following the new client checklist
+- [ ] Build the hero
+
+### Day 18: First half of the page
+
+- [ ] Build the next two or three sections
+- [ ] Write down every moment that feels awkward
+
+### Day 19: Second half of the page
+
+- [ ] Build the remaining sections
+- [ ] Keep adding to your notes
+
+### Day 20: Fix the system
+
+- [ ] Fix the awkward parts in the components, not on the page
+- [ ] Update the plan if a decision changed
+
+**Done when:** the homepage matches Figma and has no CSS in the page file.
+
+---
+
+## Phase 5: Interactive components
 
 For each one: native HTML first, then React. Load the JavaScript only when needed.
 
@@ -299,31 +324,6 @@ For each one: native HTML first, then React. Load the JavaScript only when neede
 - [ ] Arrows disabled at each end
 
 **Done when:** it still swipes with JavaScript turned off.
-
-### Day 34: Field and Input
-
-- [ ] Field connects the label, hint and error to its input
-- [ ] Input, with focus, error and disabled states
-
-### Day 35: Textarea and Select
-
-- [ ] Textarea
-- [ ] Select, using the native element
-
-### Day 36: Checkbox and Radio
-
-- [ ] Checkbox
-- [ ] Radio group with `<fieldset>` and `<legend>`
-
-**Done when:** clicking any label selects its input.
-
-### Day 37: Form
-
-- [ ] Sending, success and error states
-- [ ] Spam protection
-- [ ] A working contact form on the trial site
-
-**Done when:** a failed submit explains the problem and keeps what the visitor typed.
 
 ---
 

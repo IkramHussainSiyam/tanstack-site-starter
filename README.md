@@ -46,7 +46,7 @@ Put source images in `src/assets/images/` (not in `public/`, which is never proc
 
 ```tsx
 import hero from "#/assets/images/hero.jpg?responsive";
-import Image from "#/components/Image";
+import { Image } from "#/components/Image";
 
 <Image src={hero} alt="Two people walking on a beach at sunset" />;
 ```

@@ -15,8 +15,8 @@
 /* ---------- Text Styles ---------- */
 .heading,
 .text {
-  --_mw: revert;
-  --_margin: 0;
+  --_mw: none;
+  --_margin: 0rem;
 
   max-inline-size: var(--_mw);
   margin-block-end: var(--_margin);

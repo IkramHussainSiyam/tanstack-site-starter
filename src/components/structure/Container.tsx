@@ -4,10 +4,10 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
- * @props `type`, `rowGap`, `as`, `render`
+ * @props `variant`, `rowGap`, `as`, `render`
  */
-export default function Container<TTag extends ElementType>({
-  type,
+export function Container<TTag extends ElementType = "div">({
+  variant,
   rowGap,
   as,
   render = true,
@@ -26,7 +26,7 @@ export default function Container<TTag extends ElementType>({
   return (
     <As
       className={clsx("container", className)}
-      data-type={type !== "main" ? type : undefined}
+      data-variant={variant}
       style={styles(
         {
           "--_row-gap": spaceValue(rowGap),
@@ -55,11 +55,11 @@ css`
 
       position: relative;
 
-      &[data-type="article"] {
+      &[data-variant="article"] {
         max-inline-size: var(--mw-article);
       }
 
-      &[data-type="full"] {
+      &[data-variant="full"] {
         max-inline-size: var(--mw-full);
       }
     }
@@ -67,7 +67,7 @@ css`
 `;
 
 type Props = {
-  type: "main" | "article" | "full";
+  variant: "main" | "article" | "full";
   rowGap?: Space;
   render?: boolean;
 };

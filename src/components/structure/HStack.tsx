@@ -5,8 +5,15 @@ import type { ElementType } from "react";
 
 /**
  * @props `variant`, `rowGap`, `colGap`, `margin`, `as`, `render`
+ *
+ * @example
+ * // --- Anatomy ---
+ * <HStack variant="button-wrap">
+ *   <ButtonLink>...</ButtonLink>
+ *   <Button>...</Button>
+ * </HStack>
  */
-export default function HStack<TTag extends ElementType>({
+export function HStack<TTag extends ElementType = "div">({
   variant,
   rowGap,
   colGap,
@@ -28,11 +35,11 @@ export default function HStack<TTag extends ElementType>({
   return (
     <As
       className={clsx("h-stack", className)}
-      data-variant={variant !== "default" ? variant : undefined}
+      data-variant={variant}
       style={styles(
         {
-          "--_row-gap": spaceValue(margin),
-          "--_col-gap": spaceValue(margin),
+          "--_row-gap": spaceValue(rowGap),
+          "--_col-gap": spaceValue(colGap),
           "--_margin": spaceValue(margin),
         },
         style,
@@ -48,21 +55,20 @@ css`
     .h-stack {
       --_row-gap: var(--sp-2);
       --_col-gap: var(--sp-2);
-      --_alignment: inherit;
+      --_margin: 0rem;
 
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: var(--_alignment);
 
       row-gap: var(--_row-gap);
       column-gap: var(--_col-gap);
+      margin-block-start: var(--_margin);
 
       &[data-variant="button-wrap"],
       &[data-variant="button-wrap-full-sm"] {
         --_col-gap: var(--sp-1);
         --_margin: var(--sp-4);
-        margin-block-start: var(--_margin);
       }
 
       &[data-variant="button-wrap-full-sm"] {
@@ -77,9 +83,17 @@ css`
 `;
 
 type Props = {
-  variant: "default" | "button-wrap" | "button-wrap-full-sm";
   rowGap?: Space;
   colGap?: Space;
-  margin?: Space;
   render?: boolean;
+} & (ButtonWrapProps | DefaultVariantProps);
+
+type ButtonWrapProps = {
+  variant: "button-wrap" | "button-wrap-full-sm";
+  margin?: Space;
+};
+
+type DefaultVariantProps = {
+  variant: "default";
+  margin?: never;
 };

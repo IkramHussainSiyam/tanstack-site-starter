@@ -5,8 +5,15 @@ import type { ElementType } from "react";
 
 /**
  * @props `alignment`, `as`, `render`
+ *
+ * @example
+ * // --- Anatomy ---
+ * <ContentWrap>
+ *   <Heading>...</Heading>
+ *   <Text>...</Text>
+ * </ContentWrap>
  */
-export default function ContentWrap<TTag extends ElementType>({
+export function ContentWrap<TTag extends ElementType = "div">({
   alignment,
   as,
   render = true,
@@ -53,7 +60,6 @@ css`
       flex-direction: column;
 
       align-items: var(--_alignment);
-      justify-content: var(--_alignment);
       text-align: var(--_alignment);
 
       @media (width <= bkp(lg)) {
@@ -67,10 +73,10 @@ css`
       }
 
       & > :first-child {
-        margin-block-start: 0;
+        margin-block-start: 0rem;
       }
       & > :last-child {
-        margin-block-end: 0;
+        margin-block-end: 0rem;
       }
     }
   }

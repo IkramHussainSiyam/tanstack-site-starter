@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `margin`, `as`, `render`
  */
-export default function Eyebrow<TTag extends EyebrowTag>({
+export function Eyebrow<TTag extends EyebrowTag = "p">({
   margin,
   as,
   render = true,

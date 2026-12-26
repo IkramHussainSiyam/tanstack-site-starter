@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `as`, `textStyle`, `maxWidth`, `margin`, `highlightBold`, `render`
  */
-export default function Text<TTag extends TextTag>({
+export function Text<TTag extends TextTag>({
   as,
   textStyle,
   maxWidth,
@@ -31,7 +31,7 @@ export default function Text<TTag extends TextTag>({
       data-highlight-bold={highlightBold ? "" : undefined}
       style={styles(
         {
-          "--_mw": maxWidth !== "none" ? maxWidth : undefined,
+          "--_mw": maxWidth,
           "--_margin": spaceValue(margin),
         },
         style,
@@ -44,6 +44,7 @@ export default function Text<TTag extends TextTag>({
 
 type Props = {
   textStyle: TextStyle;
+  /** Any CSS length, for example `"15ch"`, or `"none"`. */
   maxWidth: string;
 
   margin?: Space;

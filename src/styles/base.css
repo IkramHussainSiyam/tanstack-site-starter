@@ -8,8 +8,8 @@
   );
   --site-margin: fluid(3rem, 1.25rem);
   --site-gutter: fluid(1.5rem, 1rem);
+  --site-col-count: 12;
   --site-width: calc(100% - var(--site-margin) * 2);
-  --text-trim: trim-both cap alphabetic;
 
   /* ---------- Max Width ---------- */
   --mw-main: calc(var(--site-viewport-max) * 1rem);
@@ -37,7 +37,53 @@
   --ls-normal: 0em;
   --ls-loose: 0.03em;
 
+  /* ---------- General Space ---------- */
+  --sp-1: fluid(0.5rem, 0.375rem);
+  --sp-2: fluid(0.75rem, 0.625rem);
+  --sp-3: fluid(1rem, 0.875rem);
+  --sp-4: fluid(1.25rem, 1.125rem);
+  --sp-5: fluid(1.5rem, 1.25rem);
+  --sp-6: fluid(1.75rem, 1.5rem);
+  --sp-7: fluid(2rem, 1.75rem);
+  --sp-8: fluid(2.5rem, 2rem);
+  --sp-9: fluid(3rem, 2.5rem);
+  --sp-10: fluid(4rem, 3.5rem);
+
+  /* ---------- Section Space ---------- */
+  --sp-sec-sitemargin: var(--site-margin);
+  --sp-sec-sm: fluid(5rem, 3rem);
+  --sp-sec-md: fluid(7rem, 4rem);
+  --sp-sec-lg: fluid(10rem, 5.5rem);
+  --sp-sec-header: calc(var(--header-height-total) + 3rem);
+
+  /* ---------- Border Width ---------- */
+  --border-w-1: 0.0625rem;
+  --border-w-2: 0.125rem;
+
+  /* ---------- Border Radius ---------- */
+  --radius-sm: 0.5rem;
+  --radius-main: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-round: 100vw;
+
+  /* ---------- Focus ---------- */
+  --focus-width: 0.125rem;
+  --focus-offset: 0.25rem;
+  --focus-style: dotted;
+
+  /* ---------- Header ---------- */
+  --nav-height: 4.5rem;
+  --banner-height: 2.5rem;
+  --header-height-total: calc(var(--nav-height) + var(--banner-height));
+
+  @media (width <= bkp(sm)) {
+    --nav-height: 4rem;
+    --banner-height: 2rem;
+  }
+
   /* ---------- Text Styles ---------- */
+  --text-trim: trim-both cap alphabetic;
+
   --display-ff: var(--ff-heading);
   --display-fw: var(--fw-semibold);
   --display-fs: fluid(7rem, 4rem);
@@ -128,50 +174,6 @@
   --text-sm-tw: pretty;
   --text-sm-margin: var(--sp-4);
 
-  /* ---------- General Space ---------- */
-  --sp-1: fluid(0.5rem, 0.375rem);
-  --sp-2: fluid(0.75rem, 0.625rem);
-  --sp-3: fluid(1rem, 0.875rem);
-  --sp-4: fluid(1.25rem, 1.125rem);
-  --sp-5: fluid(1.5rem, 1.25rem);
-  --sp-6: fluid(1.75rem, 1.5rem);
-  --sp-7: fluid(2rem, 1.75rem);
-  --sp-8: fluid(2.5rem, 2rem);
-  --sp-9: fluid(3rem, 2.5rem);
-  --sp-10: fluid(4rem, 3.5rem);
-
-  /* ---------- Section Space ---------- */
-  --sp-sec-sitemargin: var(--site-margin);
-  --sp-sec-sm: fluid(5rem, 3rem);
-  --sp-sec-md: fluid(7rem, 4rem);
-  --sp-sec-lg: fluid(10rem, 5.5rem);
-  --sp-sec-header: calc(var(--header-height-total) + 3rem);
-
-  /* ---------- Border Width ---------- */
-  --border-w-1: 0.0625rem;
-  --border-w-2: 0.125rem;
-
-  /* ---------- Border Radius ---------- */
-  --radius-sm: 0.5rem;
-  --radius-main: 1rem;
-  --radius-lg: 1.25rem;
-  --radius-round: 100vw;
-
-  /* ---------- Focus ---------- */
-  --focus-width: 0.125rem;
-  --focus-offset: 0.25rem;
-  --focus-style: dotted;
-
-  /* ---------- Header ---------- */
-  --nav-height: 4.5rem;
-  --banner-height: 2.5rem;
-  --header-height-total: calc(var(--nav-height) + var(--banner-height));
-
-  @media (width <= bkp(sm)) {
-    --nav-height: 4rem;
-    --banner-height: 2rem;
-  }
-
   /* ---------- Z Index ---------- */
   --z-below: -1;
   --z-raised: 1;
@@ -249,6 +251,8 @@
   --selection-bg: color-mix(in srgb, var(--text-1) 20%, transparent);
   --selection-text: var(--text-1);
 
+  --nav-bg: var(--bg-1);
+
   /* Button Primary */
   --btn-1-bg: var(--clr-brand);
   --btn-1-bg-hover: var(--text-1);
@@ -295,6 +299,8 @@
   --selection-bg: color-mix(in srgb, var(--text-1) 20%, transparent);
   --selection-text: var(--text-1);
 
+  --nav-bg: var(--bg-1);
+
   /* Button Primary */
   --btn-1-bg: var(--clr-brand);
   --btn-1-bg-hover: var(--text-1);
@@ -340,6 +346,8 @@
 
   --selection-bg: color-mix(in srgb, var(--text-1) 20%, transparent);
   --selection-text: var(--text-1);
+
+  --nav-bg: var(--bg-1);
 
   /* Button Primary */
   --btn-1-bg: var(--clr-dark-300);

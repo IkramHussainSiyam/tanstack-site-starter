@@ -12,7 +12,7 @@ function RouteComponent() {
   const blogs = Route.useLoaderData();
 
   return (
-    <main>
+    <>
       <h1>Blog</h1>
       <ul>
         {blogs.map((blog) => (
@@ -23,6 +23,6 @@ function RouteComponent() {
           </li>
         ))}
       </ul>
-    </main>
+    </>
   );
 }

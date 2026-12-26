@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { ComponentProps } from "react";
 import { preload } from "react-dom";
 import type { ResponsiveImage } from "../vite.plugins";
@@ -29,7 +30,7 @@ type ImageProps = Omit<ComponentProps<"img">, "src" | "srcSet" | "width" | "heig
   placeholder?: boolean;
 };
 
-export default function Image({
+export function Image({
   src,
   alt,
   sizes = "100vw",
@@ -59,7 +60,7 @@ export default function Image({
 
   const img = (
     <img
-      className={className ? `image ${className}` : "image"}
+      className={clsx("image", className)}
       src={src.src}
       alt={alt}
       srcSet={own?.srcset}

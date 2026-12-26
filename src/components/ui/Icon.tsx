@@ -4,9 +4,11 @@ import clsx from "clsx";
 import type { ComponentPropsWithRef } from "react";
 
 /**
- * @props `size`, `ratio`, `render`,
+ * Hidden from screen readers. For an icon-only button or link, add `aria-label` to that button or link.
+ *
+ * @props `size`, `ratio`, `render`
  */
-export default function Icon({
+export function Icon({
   size,
   ratio,
   render = true,
@@ -21,8 +23,9 @@ export default function Icon({
   }
 
   return (
-    <div
+    <span
       className={clsx("icon", className)}
+      aria-hidden="true"
       style={styles(
         {
           "--_size": size && (typeof size === "number" ? `${size}rem` : `var(--sp-${size})`),
@@ -32,7 +35,7 @@ export default function Icon({
       )}
       {...rest}>
       {children}
-    </div>
+    </span>
   );
 }
 
@@ -54,7 +57,7 @@ css`
   }
 `;
 
-export type IconProps = ComponentPropsWithRef<"div"> & {
+export type IconProps = ComponentPropsWithRef<"span"> & {
   /**
    * Space `1 - 10` or any `number` (rem)
    * @example

@@ -16,7 +16,8 @@ export function spaceValue(space?: Space) {
   if (!space) return;
 
   if (space === "none") {
-    return "0";
+    // "0px" and not "0", because calc() needs a unit
+    return "0px";
   } else if (space === "inherit") {
     return "inherit";
   } else {

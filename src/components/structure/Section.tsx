@@ -6,7 +6,7 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 /**
  * @props `theme`, `spaceTop`, `spaceBottom`, `backgroundSlot`, `rowGap`, `render`
  */
-export default function Section({
+export function Section({
   theme,
   spaceTop,
   spaceBottom,
@@ -62,10 +62,13 @@ css`
       position: relative;
       isolation: isolate;
     }
+  }
 
+  /* In components, because .image is there too and would win over compositions */
+  @layer components {
     .background-slot {
       position: absolute;
-      inset: 0;
+      inset: 0%;
       z-index: var(--z-below);
 
       pointer-events: none;
@@ -76,7 +79,7 @@ css`
     .background-slot > *,
     .background-slot :is(img, video) {
       position: absolute;
-      inset: 0;
+      inset: 0%;
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;

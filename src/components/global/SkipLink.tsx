@@ -1,7 +1,9 @@
 /**
- * @props `render`, `target`, `label`
+ * The first Tab stop on every page. Hidden until it has keyboard focus.
+ *
+ * @props `render`
  */
-export default function SkipLink({ render = true }: Props) {
+export function SkipLink({ render = true }: Props) {
   if (!render) {
     return null;
   }
@@ -17,12 +19,21 @@ css`
   @layer compositions {
     .skip-link {
       position: fixed;
-      inset-block-start: 0;
-      inset-inline-start: 0;
-      z-index: var(--z-sticky);
+      inset-block-start: var(--sp-2);
+      inset-inline-start: var(--sp-2);
+      z-index: var(--z-top);
 
-      translate: 0 calc(-100% - var(--space-2) * 2);
-      opacity: 0;
+      padding-block: var(--sp-2);
+      padding-inline: var(--sp-4);
+      border-radius: var(--radius-sm);
+      background-color: var(--text-1);
+      color: var(--bg-1);
+
+      translate: 0 calc(-100% - var(--sp-2) * 2);
+
+      &:focus {
+        translate: 0 0;
+      }
     }
   }
 `;

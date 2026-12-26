@@ -6,8 +6,8 @@ import type { ElementType } from "react";
 /**
  * @props `variant`, `colsWidth`, `maxCols`, `colCount`, `rowGap`, `colGap`, `as`, `render`
  */
-export default function Grid<TTag extends ElementType>({
-  variant = "autofill",
+export function Grid<TTag extends ElementType = "div">({
+  variant,
   colsWidth,
   maxCols,
   colCount,
@@ -124,5 +124,5 @@ type ColumnsProps = {
   variant: "columns";
   colsWidth?: never;
   maxCols?: never;
-  colCount: ScreenSizes<number>;
+  colCount: ScreenSizes<number> & { base: number };
 };

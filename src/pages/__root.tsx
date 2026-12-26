@@ -1,7 +1,7 @@
 import siteFonts from "#/assets/fonts";
-import Footer from "#/components/global/Footer";
-import Nav from "#/components/global/Nav";
-import SkipLink from "#/components/global/SkipLink";
+import { Footer } from "#/components/global/Footer";
+import { Nav } from "#/components/global/Nav";
+import { SkipLink } from "#/components/global/SkipLink";
 import site from "#/utils/site";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
