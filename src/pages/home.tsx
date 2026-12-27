@@ -38,9 +38,12 @@ function Home() {
           </LayoutColumn>
 
           <LayoutColumn>
-            <Text as="p" textStyle="md" maxWidth="45ch">
-              {homePageContent.description}
-            </Text>
+            <Text
+              as="p"
+              textStyle="md"
+              maxWidth="45ch"
+              dangerouslySetInnerHTML={{ __html: homePageContent.description }}
+            />
 
             <HStack variant="button-wrap" margin="2">
               <ButtonLink to="/blogs" variant="secondary">

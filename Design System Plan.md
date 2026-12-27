@@ -68,7 +68,7 @@ Reach for a breakpoint last. Fluid tokens handle size, and auto-fit grids handle
 | Space        | `--sp-1` to `--sp-10`                                                                                          |
 | Section      | `--sp-section-small`, `-medium`, `-large`, `-header`                                                           |
 | Border       | `--border-w-1`, `--border-w-2`                                                                                 |
-| Radius       | `--radius-small`, `--radius-main`, `--radius-large`, `--radius-round`                                          |
+| Radius       | `--radius-small`, `--radius-md`, `--radius-large`, `--radius-round`                                            |
 | Focus        | `--focus-w`, `--focus-offset`, `--focus-style`                                                                 |
 | Header       | `--nav-height`, `--banner-height`, `--header-height-total`                                                     |
 | Z-index      | `--z-below`, `--z-raised`, `--z-sticky`, `--z-overlay`, `--z-dropdown`, `--z-toast`                            |
@@ -120,7 +120,7 @@ Themes are chosen by the designer per section. This is not a visitor light/dark 
 | ---------- | -------------------------------------------------------------- |
 | Background | `--bg-1`, `--bg-2`, `--bg-3`, `--bg-skeleton`                  |
 | Text       | `--text-1`, `--text-2`, `--text-highlight`                     |
-| Border     | `--border-1`                                                   |
+| Border     | `--border-c-1`                                                 |
 | Selection  | `--selection-bg`, `--selection-text`                           |
 | Button 1–2 | `--btn-1-bg`, `-text`, `-border`, each with a `-hover` version |
 | Link       | `--link-text`, `--link-border`, each with a `-hover` version   |
@@ -135,7 +135,7 @@ Most theme colors come from a few others. Put those in one shared block, so each
 :root,
 [data-theme] {
   --text-2: color-mix(in oklab, var(--text-1) 66%, transparent);
-  --border-1: color-mix(in oklab, var(--text-1) 20%, transparent);
+  --border-c-1: color-mix(in oklab, var(--text-1) 20%, transparent);
   --btn-1-border: var(--btn-1-bg);
 
   background-color: var(--bg-1);

@@ -167,15 +167,16 @@ Add each component to `/style-guide` on the day you build it.
 
 ### Day 21: Other Typography & RichText (§8)
 
-- [ ] Headings, paragraphs, links, lists
-- [ ] Quotes, images, code, tables
-- [ ] Use it on the blog post page
+- [x] List, ListItem, ListIcon / Icon
+- [x] ArticleHeadings, paragraphs, links, lists
+  - [x] Quotes, images, code, tables
+  - [x] Use it on the blog post page
 
 **Done when:** a long Markdown post reads well on a phone, and wide tables scroll.
 
 ### Day 22: Icon, Image and Overlay
 
-- [ ] Icon, hidden from screen readers unless it has a label
+- [x] Icon, hidden from screen readers unless it has a label
 - [ ] `ratio` and `fit` props on Image
 - [ ] Overlay
 

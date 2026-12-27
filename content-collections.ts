@@ -1,5 +1,7 @@
 import { defineCollection, defineConfig, defineSingleton } from "@content-collections/core";
 import { compileMarkdown } from "@content-collections/markdown";
+import { marked } from "marked";
+import remarkGfm from "remark-gfm";
 import z from "zod";
 
 export const homePageSingleton = defineSingleton({
@@ -8,7 +10,7 @@ export const homePageSingleton = defineSingleton({
   schema: z.object({
     eyebrow: z.string(),
     title: z.string(),
-    description: z.string(),
+    description: z.string().transform((v) => marked.parseInline(v, { async: false })),
   }),
 });
 
@@ -24,7 +26,10 @@ export const blogsCollection = defineCollection({
   }),
 
   transform: async (doc, ctx) => {
-    const html = await compileMarkdown(ctx, doc);
+    const html = await compileMarkdown(ctx, doc, {
+      // GitHub Markdown: tables, task lists, strikethrough, footnotes and plain links
+      remarkPlugins: [remarkGfm],
+    });
 
     return {
       ...doc,

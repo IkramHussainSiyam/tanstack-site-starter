@@ -1,3 +1,10 @@
+import { Container } from "#/components/structure/Container";
+import { ContentWrap } from "#/components/structure/ContentWrap";
+import { Section } from "#/components/structure/Section";
+import { Article } from "#/components/typography/Article";
+import { Eyebrow } from "#/components/typography/Eyebrow";
+import { Heading } from "#/components/typography/Heading";
+import { Text } from "#/components/typography/Text";
 import { getSingleBlog } from "#/content/content.functions";
 import { seo } from "#/utils/seo";
 
@@ -20,13 +27,25 @@ function RouteComponent() {
 
   return (
     <>
-      <h1>{singleBlog.title}</h1>
-      <p>{singleBlog.description}</p>
-      <p>Author: {singleBlog.author}</p>
+      <Section>
+        <Container variant="main">
+          <ContentWrap alignment={{ base: "center" }}>
+            <Eyebrow>Author: {singleBlog.author}</Eyebrow>
+            <Heading as="h1" textStyle="h1" maxWidth="16ch">
+              {singleBlog.title}
+            </Heading>
+            <Text as="p" textStyle="md" maxWidth="65ch">
+              {singleBlog.description}
+            </Text>
+          </ContentWrap>
+        </Container>
+      </Section>
 
-      <hr style={{ marginBlock: "2rem" }} />
-
-      <article dangerouslySetInnerHTML={{ __html: singleBlog.html }}></article>
+      <Section spaceTop="sitemargin">
+        <Container variant="article">
+          <Article as="article" dangerouslySetInnerHTML={{ __html: singleBlog.html }} />
+        </Container>
+      </Section>
     </>
   );
 }
