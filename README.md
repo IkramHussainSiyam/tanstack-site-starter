@@ -37,7 +37,7 @@ Images are optimized at build time with [vite-imagetools](https://github.com/Jon
 - converts it to WebP (optionally AVIF) at several widths, never larger than the original
 - writes a `srcset`, so each device downloads only the size it needs
 - sets `width` and `height`, so the page does not shift while the image loads
-- lazy-loads it, and shows a blurred placeholder until it appears
+- lazy-loads it, and shows a blurred placeholder if it takes longer than 200ms
 - strips private metadata (EXIF, GPS) from the files
 
 ### Usage
@@ -46,7 +46,7 @@ Put source images in `src/assets/images/` (not in `public/`, which is never proc
 
 ```tsx
 import hero from "#/assets/images/hero.jpg?responsive";
-import { Image } from "#/components/Image";
+import { Image } from "#/components/media/Image";
 
 <Image src={hero} alt="Two people walking on a beach at sunset" />;
 ```
@@ -55,12 +55,12 @@ import { Image } from "#/components/Image";
 
 ### Which props to use
 
-| Image                                    | What to write                                             |
-| ---------------------------------------- | --------------------------------------------------------- |
-| Main image at the top of the page (hero) | `priority`                                                |
-| Full-width image further down            | nothing extra                                             |
-| Image in a column, card or grid          | `sizes`, e.g. `sizes="(min-width: 48rem) 50vw, 100vw"`    |
-| Logo, icon or other transparent PNG      | nothing extra (WebP keeps transparency; no blur is added) |
+| Image                                    | What to write                                                                   |
+| ---------------------------------------- | ------------------------------------------------------------------------------- |
+| Main image at the top of the page (hero) | `priority`                                                                      |
+| Full-width image further down            | nothing extra                                                                   |
+| Image in a column, card or grid          | `sizes`, e.g. `sizes="(min-width: 48rem) 50vw, 100vw"`                          |
+| Logo, icon or other transparent PNG      | `ratio="auto" radius="none"` (WebP keeps transparency; no placeholder is added) |
 
 **`priority`**: use it on the one image that is visible as soon as the page opens, usually the largest image above the fold. It loads that image immediately at high priority and preloads it in `<head>`. Do not put it on every image: it switches off lazy loading.
 
@@ -74,9 +74,21 @@ import { Image } from "#/components/Image";
 <Image src={avatar} alt="..." sizes="24rem" />
 ```
 
-**`placeholder={false}`**: turns off the blurred preview for one image.
+**`placeholder`**: what a slow image shows while it loads: `"color"` (default), `"blur"` or `"none"`.
 
-Any other `<img>` prop (`className`, `style`, `loading`, `onClick`, ...) is passed to the `<img>` element. Style the image with `className` as you would a plain `<img>`; for cropping, use `object-fit: cover` together with a fixed `aspect-ratio` or height.
+### Shape and cropping
+
+The image sits in a wrapper (a `<picture>`) that sets its shape:
+
+| Prop       | What it does                                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `ratio`    | The shape: `"16x9"` (default), `"1x1"`, `"4x5"`, ... or `"auto"` for the image's own shape, without cropping |
+| `fill`     | Covers the whole parent, for backgrounds and cards. The parent needs `position: relative`                    |
+| `fit`      | `"cover"` crops (default), `"contain"` shows the whole image                                                 |
+| `position` | The part to keep when cropped, in percent: `{ y: 0 }` keeps the top                                          |
+| `radius`   | `"none"`, `"sm"`, `"md"` (default), `"lg"` or `"round"`                                                      |
+
+`className` and `style` go to the wrapper. Any other `<img>` prop (`loading`, `onClick`, ...) goes to the `<img>`.
 
 ### Import options
 
@@ -110,16 +122,16 @@ responsiveImages({
 - **Images that do not use `?responsive`** are copied to the build unchanged. That is what you want for CSS `background-image: url(...)` and for files that must keep their exact format.
 - **In `pnpm dev`** each image is generated the first time it is requested, so images appear slowly the first time. Judge loading and the blur effect with `pnpm build && pnpm preview`.
 - **Build cache**: processed images are cached in `node_modules/.cache/imagetools`, so only new or changed images slow the build. Delete that folder if output ever looks stale.
-- **The placeholder** is a tiny inline image (about 0.5 KB) in the HTML. It is the `<img>`'s background, so it works before any JavaScript runs.
+- **The placeholder** is a tiny inline image (about 0.5 KB) in the HTML. It is plain CSS on the wrapper, so it works before any JavaScript runs.
 - **SVG** is not processed: import it normally and render it with a plain `<img>`, or inline. **Animated GIFs** should be imported without `?responsive`, which would turn them into a still image (better: convert them to a muted, looping `<video>`).
 
 ### Where the code lives
 
-| File                       | What it does                                                            |
-| -------------------------- | ----------------------------------------------------------------------- |
-| `src/vite.plugins.ts`      | `responsiveImages()`: the `?responsive` preset and the blur placeholder |
-| `src/components/Image.tsx` | `<Image>` component                                                     |
-| `src/images.d.ts`          | TypeScript types for `?responsive` imports                              |
+| File                             | What it does                                                            |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| `src/vite.plugins.ts`            | `responsiveImages()`: the `?responsive` preset and the blur placeholder |
+| `src/components/media/Image.tsx` | `<Image>` component                                                     |
+| `src/images.d.ts`                | TypeScript types for `?responsive` imports                              |
 
 ## Linting & Formatting
 

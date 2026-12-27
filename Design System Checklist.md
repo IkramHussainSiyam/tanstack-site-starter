@@ -165,7 +165,7 @@ Add each component to `/style-guide` on the day you build it.
 
 ## Phase 3: Content and forms components
 
-### Day 21: Other Typography & RichText (§8)
+### ✅ Day 21: Other Typography & RichText (§8)
 
 - [x] List, ListItem, ListIcon / Icon
 - [x] ArticleHeadings, paragraphs, links, lists
@@ -177,7 +177,7 @@ Add each component to `/style-guide` on the day you build it.
 ### Day 22: Icon, Image and Overlay
 
 - [x] Icon, hidden from screen readers unless it has a label
-- [ ] `ratio` and `fit` props on Image
+- [x] `ratio` and `fit` props on Image
 - [ ] Overlay
 
 **Done when:** white text over a bright photo is easy to read.

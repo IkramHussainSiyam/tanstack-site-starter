@@ -1,5 +1,5 @@
-import romanticCoupleImage from "#/assets/images/couple-horizontal.png?responsive";
-import { Image } from "#/components/Image";
+import tssStarterImage from "#/assets/images/tss-starter-image.jpg?responsive";
+import { Image } from "#/components/media/Image";
 import { Container } from "#/components/structure/Container";
 import { ContentWrap } from "#/components/structure/ContentWrap";
 import { HStack } from "#/components/structure/HStack";
@@ -59,7 +59,7 @@ function Home() {
           </LayoutColumn>
         </Layout>
 
-        <Image src={romanticCoupleImage} alt="Romantic couple in beach" />
+        <Image src={tssStarterImage} alt="TanStack Site Starter Hero Image" priority />
       </Container>
     </Section>
   );

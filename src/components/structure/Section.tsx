@@ -64,7 +64,7 @@ css`
     }
   }
 
-  /* In components, because .image is there too and would win over compositions */
+  /* In components, so these rules win over the ones of the image or video inside */
   @layer components {
     .background-slot {
       position: absolute;
@@ -83,6 +83,7 @@ css`
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
+      border-radius: 0;
     }
   }
 `;

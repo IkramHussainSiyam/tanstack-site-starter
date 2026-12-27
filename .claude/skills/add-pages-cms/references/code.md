@@ -312,7 +312,7 @@ Single page with images (`src/pages/home.tsx`):
 
 ```tsx
 import { ContentLink } from "#/components/ContentLink";
-import { Image } from "#/components/Image";
+import { Image } from "#/components/media/Image";
 import { getHomePage } from "#/content/content.functions";
 import { withImages } from "#/content/images";
 import { seo } from "#/utils/seo";
@@ -330,7 +330,7 @@ export const Route = createFileRoute("/")({
 Collection item (`src/pages/blogs/$blogSlug.tsx`):
 
 ```tsx
-import { Image } from "#/components/Image";
+import { Image } from "#/components/media/Image";
 import { getBlog } from "#/content/content.functions";
 import { withImages } from "#/content/images";
 import { formatDate } from "#/utils/date";
