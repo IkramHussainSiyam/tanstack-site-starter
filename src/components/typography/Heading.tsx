@@ -8,8 +8,8 @@ import type { ElementType } from "react";
  */
 export function Heading<TTag extends HeadingTag>({
   as,
-  textStyle,
-  maxWidth,
+  textStyle = "h2",
+  maxWidth = "16ch",
   margin,
   highlightBold,
   render = true,
@@ -31,7 +31,7 @@ export function Heading<TTag extends HeadingTag>({
       data-highlight-bold={highlightBold ? "" : undefined}
       style={styles(
         {
-          "--_mw": maxWidth,
+          "--_mw": maxWidth !== "none" ? maxWidth : undefined,
           "--_margin": spaceValue(margin),
         },
         style,
@@ -43,10 +43,9 @@ export function Heading<TTag extends HeadingTag>({
 }
 
 type Props = {
-  textStyle: TextStyle;
+  textStyle?: TextStyle;
   /** Any CSS length, for example `"15ch"`, or `"none"`. */
-  maxWidth: string;
-
+  maxWidth?: string;
   margin?: Space;
   highlightBold?: boolean;
   render?: boolean;

@@ -125,7 +125,7 @@ Themes are chosen by the designer per section. This is not a visitor light/dark 
 | Button 1–2 | `--btn-1-bg`, `-text`, `-border`, each with a `-hover` version |
 | Link       | `--link-text`, `--link-border`, each with a `-hover` version   |
 | Header     | `--header-bg`                                                  |
-| Form state | `--error`, `--success`                                         |
+| Form state | `--destructive`, `--success`                                   |
 
 ### Write derived colors once
 

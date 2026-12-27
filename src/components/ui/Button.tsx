@@ -139,9 +139,9 @@ export type ButtonTag = "a" | "button";
  *
  * @props `size`, `ratio`, `render`
  */
-export function ButtonIcon(props: Omit<IconProps, "children">) {
+export function ButtonIcon({ ...rest }: Omit<IconProps, "children">) {
   return (
-    <Icon {...props}>
+    <Icon {...rest}>
       <GoChevronRight />
     </Icon>
   );

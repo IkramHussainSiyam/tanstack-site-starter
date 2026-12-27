@@ -3,13 +3,13 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 import { IoCheckmarkOutline } from "react-icons/io5";
 import { Icon } from "../ui/Icon";
 
-export function List({ className, ...props }: ListProps) {
-  return <ul className={clsx("list", className)} {...props} />;
+export function List({ className, ...rest }: ListProps) {
+  return <ul className={clsx("list", className)} {...rest} />;
 }
 
-export function ListItem({ className, children, icon, ...props }: ListItemProps) {
+export function ListItem({ className, children, icon, ...rest }: ListItemProps) {
   return (
-    <li className={clsx("list-item", className)} {...props}>
+    <li className={clsx("list-item", className)} {...rest}>
       <Icon>{icon || <IoCheckmarkOutline />}</Icon>
       {children}
     </li>

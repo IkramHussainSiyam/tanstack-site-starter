@@ -8,8 +8,8 @@ import type { ElementType } from "react";
  */
 export function Text<TTag extends TextTag>({
   as,
-  textStyle,
-  maxWidth,
+  textStyle = "md",
+  maxWidth = "65ch",
   margin,
   highlightBold,
   render = true,
@@ -18,7 +18,7 @@ export function Text<TTag extends TextTag>({
   style,
   children,
   ...rest
-}: PolymorphicProps<TTag, Props, "required">) {
+}: PolymorphicProps<TTag, TextProps, "required">) {
   const As = as as ElementType;
 
   if (!render) {
@@ -31,7 +31,7 @@ export function Text<TTag extends TextTag>({
       data-highlight-bold={highlightBold ? "" : undefined}
       style={styles(
         {
-          "--_mw": maxWidth,
+          "--_mw": maxWidth !== "none" ? maxWidth : undefined,
           "--_margin": spaceValue(margin),
         },
         style,
@@ -42,14 +42,13 @@ export function Text<TTag extends TextTag>({
   );
 }
 
-type Props = {
-  textStyle: TextStyle;
+export type TextProps = {
+  textStyle?: TextStyle;
   /** Any CSS length, for example `"15ch"`, or `"none"`. */
-  maxWidth: string;
-
+  maxWidth?: string;
   margin?: Space;
   highlightBold?: boolean;
   render?: boolean;
 };
 
-export type TextTag = "p" | "span" | "div";
+export type TextTag = "p" | "span" | "label" | "legend" | "div";

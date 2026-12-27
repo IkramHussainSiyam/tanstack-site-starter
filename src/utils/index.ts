@@ -49,8 +49,6 @@ export function textStyleClass(ts: TextStyle) {
       return "text-style-md";
     case "sm":
       return "text-style-sm";
-    default:
-      return undefined;
   }
 }
 

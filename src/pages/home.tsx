@@ -25,42 +25,48 @@ function Home() {
   const homePageContent = Route.useLoaderData();
 
   return (
-    <Section>
-      <Container variant="main">
-        <Layout variant="apart">
-          <LayoutColumn>
-            <ContentWrap>
-              <Eyebrow>{homePageContent.eyebrow}</Eyebrow>
-              <Heading as="h1" textStyle="h1" maxWidth="15ch">
-                {homePageContent.title}
-              </Heading>
-            </ContentWrap>
-          </LayoutColumn>
+    <>
+      <Section>
+        <Container variant="main">
+          <Layout variant="apart">
+            <LayoutColumn>
+              <ContentWrap>
+                <Eyebrow>{homePageContent.eyebrow}</Eyebrow>
+                <Heading as="h1" textStyle="h1" maxWidth="15ch">
+                  {homePageContent.title}
+                </Heading>
+              </ContentWrap>
+            </LayoutColumn>
 
-          <LayoutColumn>
-            <Text
-              as="p"
-              textStyle="md"
-              maxWidth="45ch"
-              dangerouslySetInnerHTML={{ __html: homePageContent.description }}
-            />
+            <LayoutColumn>
+              <Text
+                as="p"
+                textStyle="md"
+                maxWidth="45ch"
+                dangerouslySetInnerHTML={{ __html: homePageContent.description }}
+              />
 
-            <HStack variant="button-wrap" margin="2">
-              <ButtonLink to="/blogs" variant="secondary">
-                Explore My Articles <ButtonIcon />
-              </ButtonLink>
-              <Button as="a" href="https://x.com/IkramHussain30" target="_blank" variant="primary">
-                My Twitter{" "}
-                <Icon>
-                  <VscTwitter />
-                </Icon>
-              </Button>
-            </HStack>
-          </LayoutColumn>
-        </Layout>
+              <HStack variant="button-wrap" margin="2">
+                <ButtonLink to="/blogs" variant="secondary">
+                  Explore My Articles <ButtonIcon />
+                </ButtonLink>
+                <Button
+                  as="a"
+                  href="https://x.com/IkramHussain30"
+                  target="_blank"
+                  variant="primary">
+                  My Twitter{" "}
+                  <Icon>
+                    <VscTwitter />
+                  </Icon>
+                </Button>
+              </HStack>
+            </LayoutColumn>
+          </Layout>
 
-        <Image src={tssStarterImage} alt="TanStack Site Starter Hero Image" priority />
-      </Container>
-    </Section>
+          <Image src={tssStarterImage} alt="TanStack Site Starter Hero Image" priority />
+        </Container>
+      </Section>
+    </>
   );
 }
