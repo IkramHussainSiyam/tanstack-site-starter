@@ -3,7 +3,7 @@
  *
  * @props `render`
  */
-export function SkipLink({ render = true }: Props) {
+export function SkipLink({ render = true }: SkipLinkProps) {
   if (!render) {
     return null;
   }
@@ -38,6 +38,6 @@ css`
   }
 `;
 
-type Props = {
+export type SkipLinkProps = {
   render?: boolean;
 };

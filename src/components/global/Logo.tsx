@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { ComponentPropsWithRef } from "react";
 
-export function Logo({ className, variant, ...props }: Props) {
+export function Logo({ className, variant, ...props }: LogoProps) {
   return (
     <span className={clsx("logo", className)} data-variant={variant} {...props}>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212.66 83.84">
@@ -58,6 +58,6 @@ css`
   }
 `;
 
-type Props = Omit<ComponentPropsWithRef<"span">, "children"> & {
+export type LogoProps = Omit<ComponentPropsWithRef<"span">, "children"> & {
   variant: "base";
 };

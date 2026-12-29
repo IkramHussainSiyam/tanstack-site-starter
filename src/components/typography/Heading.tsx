@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `as`, `textStyle`, `maxWidth`, `margin`, `highlightBold`, `render`
  */
-export function Heading<TTag extends HeadingTag>({
+export function Heading<Tag extends HeadingTag = "h2">({
   as,
   textStyle = "h2",
   maxWidth = "16ch",
@@ -18,7 +18,7 @@ export function Heading<TTag extends HeadingTag>({
   style,
   children,
   ...rest
-}: PolymorphicProps<TTag, Props, "required">) {
+}: HeadingProps<Tag>) {
   const As: ElementType = as;
 
   if (!render) {
@@ -42,13 +42,17 @@ export function Heading<TTag extends HeadingTag>({
   );
 }
 
-type Props = {
-  textStyle?: TextStyle;
-  /** Any CSS length, for example `"15ch"`, or `"none"`. */
-  maxWidth?: string;
-  margin?: Space;
-  highlightBold?: boolean;
-  render?: boolean;
-};
+export type HeadingProps<Tag extends HeadingTag = "h2"> = PolymorphicProps<
+  Tag,
+  {
+    textStyle?: TextStyle;
+    /** Any CSS length, for example `"15ch"`, or `"none"`. */
+    maxWidth?: string;
+    margin?: Space;
+    highlightBold?: boolean;
+    render?: boolean;
+  },
+  "required"
+>;
 
 export type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";

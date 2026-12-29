@@ -13,7 +13,7 @@ import type { ElementType } from "react";
  *   <Button>...</Button>
  * </HStack>
  */
-export function HStack<TTag extends ElementType = "div">({
+export function HStack<Tag extends ElementType = "div">({
   variant,
   rowGap,
   colGap,
@@ -25,7 +25,7 @@ export function HStack<TTag extends ElementType = "div">({
   style,
   children,
   ...rest
-}: PolymorphicProps<TTag, Props>) {
+}: HStackProps<Tag>) {
   const As: ElementType = as ?? "div";
 
   if (!render) {
@@ -82,11 +82,14 @@ css`
   }
 `;
 
-type Props = {
-  rowGap?: Space;
-  colGap?: Space;
-  render?: boolean;
-} & (ButtonWrapProps | DefaultVariantProps);
+export type HStackProps<Tag extends ElementType = "div"> = PolymorphicProps<
+  Tag,
+  {
+    rowGap?: Space;
+    colGap?: Space;
+    render?: boolean;
+  } & (ButtonWrapProps | DefaultVariantProps)
+>;
 
 type ButtonWrapProps = {
   variant: "button-wrap" | "button-wrap-full-sm";
@@ -94,6 +97,6 @@ type ButtonWrapProps = {
 };
 
 type DefaultVariantProps = {
-  variant: "default";
+  variant: "base";
   margin?: never;
 };

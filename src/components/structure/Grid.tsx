@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `variant`, `colsWidth`, `maxCols`, `colCount`, `rowGap`, `colGap`, `as`, `render`
  */
-export function Grid<TTag extends ElementType = "div">({
+export function Grid<Tag extends ElementType = "div">({
   variant,
   colsWidth,
   maxCols,
@@ -20,7 +20,7 @@ export function Grid<TTag extends ElementType = "div">({
   style,
   children,
   ...rest
-}: PolymorphicProps<TTag, Props>) {
+}: GridProps<Tag>) {
   const As: ElementType = as ?? "div";
 
   if (!render) {
@@ -107,11 +107,14 @@ css`
   }
 `;
 
-type Props = {
-  render?: boolean;
-  rowGap?: Space;
-  colGap?: Space;
-} & (ColumnsProps | AutoFitFillProps);
+export type GridProps<Tag extends ElementType = "div"> = PolymorphicProps<
+  Tag,
+  {
+    render?: boolean;
+    rowGap?: Space;
+    colGap?: Space;
+  } & (ColumnsProps | AutoFitFillProps)
+>;
 
 type AutoFitFillProps = {
   variant: "autofit" | "autofill";

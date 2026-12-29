@@ -47,7 +47,7 @@ export function Image({
   className,
   style,
   ...rest
-}: Props) {
+}: ImageProps) {
   if (!render) {
     return null;
   }
@@ -179,7 +179,7 @@ css`
   }
 `;
 
-type Props = Omit<
+export type ImageProps = Omit<
   ComponentPropsWithRef<"img">,
   "src" | "srcSet" | "width" | "height" | "alt" | "placeholder"
 > & {

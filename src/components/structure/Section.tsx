@@ -18,7 +18,7 @@ export function Section({
   style,
   children,
   ...rest
-}: Props) {
+}: SectionProps) {
   if (!render) {
     return null;
   }
@@ -88,7 +88,7 @@ css`
   }
 `;
 
-type Props = ComponentPropsWithRef<"section"> & {
+export type SectionProps = ComponentPropsWithRef<"section"> & {
   theme?: Theme;
   spaceTop?: SectionSpace;
   spaceBottom?: SectionSpace;

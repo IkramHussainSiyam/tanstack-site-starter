@@ -22,7 +22,7 @@ import { Icon, type IconProps } from "./Icon";
  *   Get Started <ButtonIcon />
  * </Button>
  */
-export function Button<TTag extends ButtonTag = "a">({
+export function Button<Tag extends ButtonTag = "a">({
   variant,
   as,
   render = true,
@@ -30,7 +30,7 @@ export function Button<TTag extends ButtonTag = "a">({
   className,
   children,
   ...rest
-}: PolymorphicProps<TTag, Props>) {
+}: ButtonProps<Tag>) {
   const As = (as ?? "a") as ElementType;
 
   if (!render) {
@@ -122,10 +122,13 @@ css`
   }
 `;
 
-type Props = {
-  variant: "primary" | "secondary" | "link";
-  render?: boolean;
-};
+export type ButtonProps<Tag extends ButtonTag = "a"> = PolymorphicProps<
+  Tag,
+  {
+    variant: "primary" | "secondary" | "link";
+    render?: boolean;
+  }
+>;
 
 export type ButtonTag = "a" | "button";
 

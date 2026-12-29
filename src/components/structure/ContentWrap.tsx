@@ -13,7 +13,7 @@ import type { ElementType } from "react";
  *   <Text>...</Text>
  * </ContentWrap>
  */
-export function ContentWrap<TTag extends ElementType = "div">({
+export function ContentWrap<Tag extends ElementType = "div">({
   alignment,
   as,
   render = true,
@@ -22,7 +22,7 @@ export function ContentWrap<TTag extends ElementType = "div">({
   style,
   children,
   ...rest
-}: PolymorphicProps<TTag, Props>) {
+}: ContentWrapProps<Tag>) {
   const As: ElementType = as ?? "div";
 
   if (!render) {
@@ -82,7 +82,10 @@ css`
   }
 `;
 
-type Props = {
-  alignment?: ScreenSizes<Alignment>;
-  render?: boolean;
-};
+export type ContentWrapProps<Tag extends ElementType = "div"> = PolymorphicProps<
+  Tag,
+  {
+    alignment?: ScreenSizes<Alignment>;
+    render?: boolean;
+  }
+>;

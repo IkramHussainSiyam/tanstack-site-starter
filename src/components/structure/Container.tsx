@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `variant`, `rowGap`, `as`, `render`
  */
-export function Container<TTag extends ElementType = "div">({
+export function Container<Tag extends ElementType = "div">({
   variant,
   rowGap,
   as,
@@ -16,7 +16,7 @@ export function Container<TTag extends ElementType = "div">({
   style,
   children,
   ...rest
-}: PolymorphicProps<TTag, Props>) {
+}: ContainerProps<Tag>) {
   const As: ElementType = as ?? "div";
 
   if (!render) {
@@ -66,8 +66,11 @@ css`
   }
 `;
 
-type Props = {
-  variant: "main" | "article" | "full";
-  rowGap?: Space;
-  render?: boolean;
-};
+export type ContainerProps<Tag extends ElementType = "div"> = PolymorphicProps<
+  Tag,
+  {
+    variant: "main" | "article" | "full";
+    rowGap?: Space;
+    render?: boolean;
+  }
+>;

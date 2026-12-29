@@ -5,14 +5,14 @@ import type { ElementType } from "react";
 /**
  * @props `as`, `render`
  */
-export function Article<TTag extends ArticleTag>({
+export function Article<Tag extends ArticleTag = "article">({
   as,
   render = true,
 
   className,
   ...rest
-}: PolymorphicProps<TTag, Props, "required">) {
-  const As = as as ElementType;
+}: ArticleProps<Tag>) {
+  const As = (as ?? "article") as ElementType;
 
   if (!render) {
     return null;
@@ -21,9 +21,12 @@ export function Article<TTag extends ArticleTag>({
   return <As className={clsx("article", className)} {...rest} />;
 }
 
-type Props = {
-  render?: boolean;
-};
+export type ArticleProps<Tag extends ArticleTag = "article"> = PolymorphicProps<
+  Tag,
+  {
+    render?: boolean;
+  }
+>;
 
 export type ArticleTag = "article" | "div";
 

@@ -28,7 +28,7 @@ export function Layout({
   style,
   children,
   ...rest
-}: Props) {
+}: LayoutProps) {
   if (!render) {
     return null;
   }
@@ -117,7 +117,7 @@ css`
   }
 `;
 
-type Props = Omit<ComponentPropsWithRef<"div">, "children"> & {
+export type LayoutProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
   align?: "start" | "center" | "end" | "stretch";
   rowGap?: Space;
   colGap?: Space;

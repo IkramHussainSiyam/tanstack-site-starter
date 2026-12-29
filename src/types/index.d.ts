@@ -30,9 +30,9 @@ export type Alignment = "inherit" | "start" | "center" | "end";
  * PolymorphicProps<Tag, { theme?: Theme }, "required">
  */
 export type PolymorphicProps<
-  TTag extends ElementType,
+  Tag extends ElementType,
   TOwnProps extends object = object,
   TAs extends "optional" | "required" = "optional",
 > = TOwnProps &
-  (TAs extends "required" ? { as: TTag } : { as?: TTag }) &
-  Omit<ComponentPropsWithRef<TTag>, keyof TOwnProps | "as">;
+  (TAs extends "required" ? { as: Tag } : { as?: Tag }) &
+  Omit<ComponentPropsWithRef<Tag>, keyof TOwnProps | "as">;

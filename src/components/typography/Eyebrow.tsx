@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `margin`, `as`, `render`
  */
-export function Eyebrow<TTag extends EyebrowTag = "p">({
+export function Eyebrow<Tag extends EyebrowTag = "p">({
   margin,
   as,
   render = true,
@@ -15,7 +15,7 @@ export function Eyebrow<TTag extends EyebrowTag = "p">({
   style,
   children,
   ...rest
-}: PolymorphicProps<TTag, Props>) {
+}: EyebrowProps<Tag>) {
   const As = (as ?? "p") as ElementType;
 
   if (!render) {
@@ -48,9 +48,12 @@ css`
   }
 `;
 
-type Props = {
-  margin?: Space;
-  render?: boolean;
-};
+export type EyebrowProps<Tag extends EyebrowTag = "p"> = PolymorphicProps<
+  Tag,
+  {
+    margin?: Space;
+    render?: boolean;
+  }
+>;
 
 export type EyebrowTag = "p" | "span" | "div";

@@ -6,7 +6,7 @@ import type { ElementType } from "react";
 /**
  * @props `as`, `textStyle`, `maxWidth`, `margin`, `highlightBold`, `render`
  */
-export function Text<TTag extends TextTag>({
+export function Text<Tag extends TextTag = "p">({
   as,
   textStyle = "md",
   maxWidth = "65ch",
@@ -18,7 +18,7 @@ export function Text<TTag extends TextTag>({
   style,
   children,
   ...rest
-}: PolymorphicProps<TTag, TextProps, "required">) {
+}: TextProps<Tag>) {
   const As = as as ElementType;
 
   if (!render) {
@@ -42,13 +42,17 @@ export function Text<TTag extends TextTag>({
   );
 }
 
-export type TextProps = {
-  textStyle?: TextStyle;
-  /** Any CSS length, for example `"15ch"`, or `"none"`. */
-  maxWidth?: string;
-  margin?: Space;
-  highlightBold?: boolean;
-  render?: boolean;
-};
-
 export type TextTag = "p" | "span" | "label" | "legend" | "div";
+
+export type TextProps<Tag extends TextTag = "p"> = PolymorphicProps<
+  Tag,
+  {
+    textStyle?: TextStyle;
+    /** Any CSS length, for example `"15ch"`, or `"none"`. */
+    maxWidth?: string;
+    margin?: Space;
+    highlightBold?: boolean;
+    render?: boolean;
+  },
+  "required"
+>;
