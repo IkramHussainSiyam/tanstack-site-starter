@@ -72,11 +72,11 @@ css`
         --_alignment: var(--_alignment-sm);
       }
 
-      & > :first-child {
-        margin-block-start: 0rem;
+      > :first-child {
+        margin-block-start: 0;
       }
-      & > :last-child {
-        margin-block-end: 0rem;
+      > :last-child {
+        margin-block-end: 0;
       }
     }
   }

@@ -15,7 +15,7 @@
 | 5. Interactive and forms | 28–37 |
 | 6. Finish                | 38–40 |
 
-## First of all ✅
+## ✅ First of all
 
 - [x] CSS layer order in `_style.css`
 - [x] `fluid()` and `bkp()` in `postcss.config.js`
@@ -163,7 +163,7 @@ Add each component to `/style-guide` on the day you build it.
 
 ---
 
-## Phase 3: Content and forms components
+## ✅ Content and forms components
 
 ### ✅: Other Typography & RichText (§8)
 
@@ -181,7 +181,32 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** white text over a bright photo is easy to read.
 
-### Header, desktop and mobile
+### ✅ Field and Input
+
+- [x] Field connects the label, hint and error to its input
+- [x] Input, with focus, error and disabled states
+
+### ✅ Textarea and Select
+
+- [x] Textarea
+- [x] Select, using the native element
+
+### ✅ Checkbox and Radio
+
+- [x] Checkbox
+- [x] Radio group with `<fieldset>` and `<legend>`
+
+**Done when:** clicking any label selects its input.
+
+### ✅ Form
+
+- [x] Sending, success and error states
+- [x] Spam protection
+- [x] A working contact form on the trial site
+
+**Done when:** a failed submit explains the problem and keeps what the visitor typed.
+
+### Header and Footer, desktop and mobile
 
 - [ ] Logo, links and button
 - [ ] Current page marked with `aria-current`
@@ -190,58 +215,15 @@ Add each component to `/style-guide` on the day you build it.
 - [ ] Closes after going to another page
 - [ ] Page behind it does not scroll
 
-**Done when:** you can use the whole menu with only the keyboard.
-
-### Footer
-
 - [ ] Columns, legal links, social icons
 - [ ] Replace the placeholders in PageLayout
 
-**Done when:** the trial homepage uses the real Header and Footer.
+**Done when:** you can use the whole menu with only the keyboard and the trial homepage uses the real Header and Footer.
 
-### Field and Input
+### Card, Exmaple Card and Example section
 
-- [ ] Field connects the label, hint and error to its input
-- [ ] Input, with focus, error and disabled states
-
-### Textarea and Select
-
-- [ ] Textarea
-- [ ] Select, using the native element
-
-### Checkbox and Radio
-
-- [ ] Checkbox
-- [ ] Radio group with `<fieldset>` and `<legend>`
-
-**Done when:** clicking any label selects its input.
-
-### Form
-
-- [ ] Sending, success and error states
-- [ ] Spam protection
-- [ ] A working contact form on the trial site
-
-**Done when:** a failed submit explains the problem and keeps what the visitor typed.
-
-### Review
-
-- [ ] Look at everything review thoroughly with AI assistant
-- [ ] Test phone width, keyboard and 200% zoom
-- [ ] Fix what you find
-
-**Done when:** you would be happy to use these on a client site.
-
-### Video
-
-- [ ] Poster image, and loads only when needed
-- [ ] Pause button for autoplaying background video
-- [ ] No autoplay under reduced motion
-- [ ] Overlay
-
-**Done when:** a page with a video loads no video file until it is needed.
-
-### Card and CTA section
+> Cards live in src/components/cards
+> Sections live in src/components/sections
 
 - [ ] Card variants, with `data-variant`
 - [ ] Clickable card: one real link stretched over the card
@@ -250,38 +232,18 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** three cards with three different themes sit correctly in one Grid.
 
----
+### Video
 
-## Phase 4: Trial homepage
+- [ ] Poster image, and loads only when needed
+- [ ] Pause button for autoplaying background video
+- [ ] No autoplay under reduced motion
+- [ ] <Overlay />
 
-The most important phase. It shows what is wrong before you build more on top.
-
-### Setup and hero (§12)
-
-- [ ] Pick a real Figma homepage
-- [ ] Set the tokens to match it, following the new client checklist
-- [ ] Build the hero
-
-### First half of the page
-
-- [ ] Build the next two or three sections
-- [ ] Write down every moment that feels awkward
-
-### Second half of the page
-
-- [ ] Build the remaining sections
-- [ ] Keep adding to your notes
-
-### Fix the system
-
-- [ ] Fix the awkward parts in the components, not on the page
-- [ ] Update the plan if a decision changed
-
-**Done when:** the homepage matches Figma and has no CSS in the page file.
+**Done when:** a page with a video loads no video file until it is needed.
 
 ---
 
-## Phase 5: Interactive components
+## Interactive components
 
 For each one: native HTML first, then React. Load the JavaScript only when needed.
 
@@ -325,10 +287,13 @@ For each one: native HTML first, then React. Load the JavaScript only when neede
 
 ---
 
-## Phase 6: Finish
+## Initial Finalization
 
 ### Full check
 
+- [ ] Look at everything review thoroughly with AI assistant
+- [ ] Test phone width, keyboard and 200% zoom
+- [ ] Fix what you find
 - [ ] Every component in all three themes on `/style-guide`
 - [ ] Keyboard, 200% zoom, reduced motion
 - [ ] Chrome, Safari, Firefox and a real phone
@@ -347,3 +312,33 @@ For each one: native HTML first, then React. Load the JavaScript only when neede
 - [ ] Follow the new client checklist from the start, as if it were a new project
 
 **Done when:** the starter is ready for the next client site.
+
+## Trial Website Project
+
+Make a 20 Page site with all you made
+
+> First Make: https://adhdsync-template.design.webflow.com/?legacyEditorMigrated=true
+> Then add more pages & collections: https://rosora-temp.design.webflow.com/?legacyEditorMigrated=true
+
+### Setup and hero (§12)
+
+- [ ] Pick a real Figma homepage
+- [ ] Set the tokens to match it, following the new client checklist
+- [ ] Build the hero
+
+### First half of the page
+
+- [ ] Build the next two or three sections
+- [ ] Write down every moment that feels awkward
+
+### Second half of the page
+
+- [ ] Build the remaining sections
+- [ ] Keep adding to your notes
+
+### Fix the system
+
+- [ ] Fix the awkward parts in the components, not on the page
+- [ ] Update the plan if a decision changed
+
+**Done when:** the homepage matches Figma and has no CSS in the page file.

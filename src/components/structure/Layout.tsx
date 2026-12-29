@@ -106,10 +106,10 @@ css`
         display: flex;
         flex-direction: column;
 
-        & > :first-child {
+        > :first-child {
           margin-block-start: 0;
         }
-        & > :last-child {
+        > :last-child {
           margin-block-end: 0;
         }
       }
