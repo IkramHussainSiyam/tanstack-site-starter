@@ -281,8 +281,8 @@
   --link-text: var(--text-1);
   --link-text-hover: var(--text-1);
 
-  --link-border: var(--border-c-1);
-  --link-border-hover: var(--clr-brand);
+  --link-border: transparent;
+  --link-border-hover: var(--text-1);
 }
 
 [data-theme="dark"] {
@@ -333,7 +333,7 @@
   --link-text: var(--text-1);
   --link-text-hover: var(--text-1);
 
-  --link-border: var(--border-c-1);
+  --link-border: transparent;
   --link-border-hover: var(--text-1);
 }
 
@@ -385,7 +385,7 @@
   --link-text: var(--text-1);
   --link-text-hover: var(--text-1);
 
-  --link-border: var(--border-c-1);
+  --link-border: transparent;
   --link-border-hover: var(--text-1);
 }
 

@@ -105,7 +105,7 @@ css`
 
         padding-inline: 0rem;
         padding-block-start: 0rem;
-        padding-block-end: 0.5rem;
+        padding-block-end: 0.25rem;
 
         border-radius: 0rem;
         border-inline: none;

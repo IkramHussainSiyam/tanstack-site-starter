@@ -75,7 +75,7 @@ css`
       align-items: center;
       block-size: var(--nav-height);
 
-      background-color: color-mix(in srgb, var(--nav-bg) 90%, transparent);
+      background-color: var(--nav-bg);
       backdrop-filter: blur(12px);
       color: var(--text-1);
       border-block-end: var(--border-w-1) solid var(--border-c-1);
