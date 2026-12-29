@@ -32,7 +32,7 @@ function Home() {
             <LayoutColumn>
               <ContentWrap>
                 <Eyebrow>{homePageContent.eyebrow}</Eyebrow>
-                <Heading as="h1" textStyle="h1" maxWidth="15ch">
+                <Heading as="h1" textStyle="h1" maxWidth="10em">
                   {homePageContent.title}
                 </Heading>
               </ContentWrap>

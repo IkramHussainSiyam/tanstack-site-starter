@@ -133,6 +133,91 @@ responsiveImages({
 | `src/components/media/Image.tsx` | `<Image>` component                                                     |
 | `src/images.d.ts`                | TypeScript types for `?responsive` imports                              |
 
+## Fonts
+
+You touch two files: `src/fonts.config.ts` for the font, and `src/styles/base.css` for its name. You never write `@font-face` or preload links. [fontless](https://github.com/made-in-common/fontaine/tree/main/packages/fontless) creates them, and resizes the fallback font so the layout does not move while fonts load.
+
+### Add a local font
+
+**1.** Put the `.woff2` files in `src/assets/fonts`.
+
+**2.** Add them to `families` in `src/fonts.config.ts`, as weight and file name:
+
+```ts
+families: [
+  // Variable font: one file, from the lightest to the boldest weight it has
+  ...localFont("Satoshi", { "300 900": "Satoshi-Variable.woff2" }),
+
+  // Or
+  ...localFont("Inter", {
+    "100 900": "Inter-Variable.woff2",
+    "100 900 italic": "Inter-Variable-Italic.woff2",
+  }),
+
+  // Or separate files
+  ...localFont("Satoshi", {
+    400: "Satoshi-Regular.woff2",
+    "400 italic": "Satoshi-Italic.woff2",
+    700: "Satoshi-Bold.woff2",
+  }),
+];
+```
+
+**3.** Use the same name in `src/styles/base.css`:
+
+```css
+--ff-heading: "Satoshi", sans-serif;
+--ff-body: "Satoshi", sans-serif;
+```
+
+- Use a variable font if the family has one. It is one download, and its fallback matches every weight.
+- List only the weights the site uses, because every file except italics is preloaded.
+- To replace a font file, give the new one a different name. Browsers keep the old one for a year.
+- Only have `.ttf` or `.otf`? Convert it to `.woff2` first. It is much smaller.
+
+### Add a Google font
+
+**1.** Add it to `families` in `src/fonts.config.ts`. There is nothing to download yourself:
+
+```ts
+families: [{ name: "Manrope", provider: "google", global: true }];
+```
+
+**2.** Use the same name in `src/styles/base.css`:
+
+```css
+--ff-heading: "Manrope", sans-serif;
+```
+
+- You get weights 400 to 700. For others, change `weights` in `defaults`.
+
+```ts
+ defaults: {
+    // For Google fonts. A range gives one variable font file with every weight in it
+    weights: ["400 700"],
+    styles: ["normal"],
+    subsets: ["latin"],
+    preload: true,
+
+    // Resized to match the real font, so nothing moves when it loads.
+    // Arial is on Mac, Windows and iPhone, Roboto is on Android.
+    fallbacks: { "sans-serif": ["Arial", "Roboto"] },
+    fallbackInstances: [{ weight: 500 }, { weight: 600 }, { weight: 700 }],
+  },
+```
+
+- Only Latin letters are included. For languages such as Polish or Turkish, add `"latin-ext"` to `subsets`.
+- The first build needs internet. After that the font comes from a cache.
+
+### Remove a font
+
+Delete it from `families`, then delete its files from `src/assets/fonts` if it was a local font.
+
+### Good to know
+
+- A wrong Google font name or a missing file stops the build.
+- Limit the width of big headings with `em`, such as `maxWidth="10em"`, and not `ch`. `ch` depends on the font, so lines can break differently until it loads.
+
 ## Linting & Formatting
 
 This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:

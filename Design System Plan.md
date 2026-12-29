@@ -175,7 +175,8 @@ Each sets: family, weight, size, line height, letter spacing, transform, wrap an
 
 - Use WOFF2, and a variable font where one exists.
 - Preload only the one or two files visible at the top of the page.
-- Add a font by placing the file, adding `@font-face`, then updating `--ff-body` or `--ff-heading`.
+- Add a font in `src/fonts.config.ts`, then use the same name in `--ff-body` or `--ff-heading`.
+- Limit the width of big headings with `em`, not `ch`. `ch` depends on the font, so lines can break differently until it loads.
 
 ## 5. Spacing
 

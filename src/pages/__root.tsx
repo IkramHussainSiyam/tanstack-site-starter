@@ -1,4 +1,3 @@
-import siteFonts from "#/assets/fonts";
 import { Footer } from "#/components/global/Footer";
 import { Nav } from "#/components/global/Nav";
 import { SkipLink } from "#/components/global/SkipLink";
@@ -6,6 +5,7 @@ import site from "#/utils/site";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { globalFontFaces, preloads } from "fontless/runtime";
 import appCss from "../styles/_style.css?url";
 
 export const Route = createRootRoute({
@@ -42,8 +42,9 @@ export const Route = createRootRoute({
         href: appCss,
       },
       // fonts
-      ...siteFonts,
+      ...preloads.map(({ crossorigin, ...link }) => ({ ...link, crossOrigin: crossorigin })),
     ],
+    styles: [{ children: globalFontFaces }],
   }),
   shellComponent: RootDocument,
 });
