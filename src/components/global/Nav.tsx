@@ -22,7 +22,7 @@ export function Nav() {
   const menuRef = useRef<HTMLElement>(null);
 
   return (
-    <header className="nav" data-theme="brand">
+    <header className="nav">
       <Container variant="main" className="nav-container">
         <Link to="/" className="nav-logo" aria-label="Home">
           <Logo variant="base" />
@@ -75,7 +75,8 @@ css`
       align-items: center;
       block-size: var(--nav-height);
 
-      background-color: var(--nav-bg);
+      background-color: color-mix(in srgb, var(--nav-bg) 90%, transparent);
+      backdrop-filter: blur(12px);
       color: var(--text-1);
       border-block-end: var(--border-w-1) solid var(--border-c-1);
     }
@@ -99,7 +100,7 @@ css`
     }
 
     .nav-menu {
-      background-color: transparent;
+      background-color: var(--nav-bg);
       color: inherit;
 
       @media (width > bkp(md)) {
