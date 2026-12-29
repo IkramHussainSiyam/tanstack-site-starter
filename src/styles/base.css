@@ -54,7 +54,7 @@
   --sp-sec-sm: fluid(5rem, 3rem);
   --sp-sec-md: fluid(7rem, 4rem);
   --sp-sec-lg: fluid(10rem, 5.5rem);
-  --sp-sec-header: calc(var(--header-height-total) + 3rem);
+  --sp-sec-header: calc(var(--header-height-total) + var(--sp-sec-md));
 
   /* ---------- Border Width ---------- */
   --border-w-1: 0.0625rem;
@@ -72,12 +72,12 @@
   --focus-style: dotted;
 
   /* ---------- Header ---------- */
-  --nav-height: 4.5rem;
+  --nav-height: 4.75rem;
   --banner-height: 2.5rem;
   --header-height-total: calc(var(--nav-height) + var(--banner-height));
 
   @media (width <= bkp(sm)) {
-    --nav-height: 4rem;
+    --nav-height: 4.25rem;
     --banner-height: 2rem;
   }
 
