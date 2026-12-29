@@ -3,13 +3,12 @@ import { useId, useRef } from "react";
 import { IoClose, IoMenu } from "react-icons/io5";
 import { Container } from "../structure/Container";
 import { HStack } from "../structure/HStack";
-import { ButtonLink } from "../ui/Button";
+import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { Logo } from "./Logo";
 
 const links = [
   { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
   { label: "Blogs", to: "/blogs" },
 ] as const;
 
@@ -46,9 +45,9 @@ export function Nav() {
         </nav>
 
         <HStack variant="button-wrap" margin="none" className="nav-actions">
-          <ButtonLink to="/" variant="primary">
-            Contact Us
-          </ButtonLink>
+          <Button href="https://x.com/IkramHussain30" target="_blank" variant="secondary">
+            Get in Touch
+          </Button>
 
           <button type="button" className="nav-toggle" aria-label="Menu" popoverTarget={menuId}>
             <Icon size={1.5} className="nav-toggle-open">

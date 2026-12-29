@@ -8,12 +8,10 @@ import { Section } from "#/components/structure/Section";
 import { Eyebrow } from "#/components/typography/Eyebrow";
 import { Heading } from "#/components/typography/Heading";
 import { Text } from "#/components/typography/Text";
-import { Button, ButtonIcon, ButtonLink } from "#/components/ui/Button";
-import { Icon } from "#/components/ui/Icon";
+import { ButtonIcon, ButtonLink } from "#/components/ui/Button";
 import { getHomePageContent } from "#/content/content.functions";
 import { seo } from "#/utils/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { VscTwitter } from "react-icons/vsc";
 
 export const Route = createFileRoute("/")({
   loader: () => getHomePageContent(),
@@ -47,19 +45,9 @@ function Home() {
               />
 
               <HStack variant="button-wrap" margin="2">
-                <ButtonLink to="/blogs" variant="secondary">
-                  Explore My Articles <ButtonIcon />
+                <ButtonLink to="/blogs" variant="primary">
+                  Explore Articles <ButtonIcon />
                 </ButtonLink>
-                <Button
-                  as="a"
-                  href="https://x.com/IkramHussain30"
-                  target="_blank"
-                  variant="primary">
-                  My Twitter{" "}
-                  <Icon>
-                    <VscTwitter />
-                  </Icon>
-                </Button>
               </HStack>
             </LayoutColumn>
           </Layout>

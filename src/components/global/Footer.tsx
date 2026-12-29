@@ -11,7 +11,6 @@ const columns = [
     title: "Pages",
     links: [
       { label: "Home", to: "/" },
-      { label: "About", to: "/about" },
       { label: "Blogs", to: "/blogs" },
     ],
   },
@@ -78,7 +77,7 @@ export function Footer() {
                         {link.label}
                       </ButtonLink>
                     ) : (
-                      <Button as="a" variant="link" href={link.href} target="_blank">
+                      <Button variant="link" href={link.href} target="_blank">
                         {link.label}
                       </Button>
                     )}
