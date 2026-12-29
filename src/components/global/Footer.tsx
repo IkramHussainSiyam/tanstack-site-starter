@@ -92,17 +92,16 @@ export function Footer() {
           {/* The page is made at build time, so in January the browser's year can differ from the HTML */}
           <Text
             as="p"
-            textStyle="sm"
+            textStyle="md"
             margin="none"
-            className="footer-copyright"
+            className="text-color-2"
             suppressHydrationWarning>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </Text>
-          <Text as="p" textStyle="sm" margin="none">
-            <a href="https://x.com/IkramHussain30" className="footer-link">
-              Made by Ikram Hussain Siyam
-            </a>
-          </Text>
+
+          <Button variant="link" href="https://x.com/IkramHussain30" target="_blank">
+            Made by Ikram Hussain Siyam
+          </Button>
         </div>
 
         <svg className="footer-wordmark" viewBox="0 0 1000 170" aria-hidden="true">
@@ -131,31 +130,14 @@ css`
       color: var(--text-1);
     }
 
-    .footer-link {
-      display: inline-block;
-      text-decoration: underline transparent;
-      text-underline-offset: 0.25em;
-      transition: text-decoration-color 200ms ease;
-
-      @media (hover: hover) {
-        &:hover {
-          text-decoration-color: currentcolor;
-        }
-      }
-    }
-
     .footer-bottom {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       row-gap: var(--sp-1);
       column-gap: var(--sp-5);
-      padding-block-start: var(--sp-3);
+      padding-block-start: var(--sp-4);
       border-block-start: var(--border-w-1) solid var(--border-c-1);
-    }
-
-    .footer-copyright {
-      color: var(--text-2);
     }
 
     .footer-wordmark {

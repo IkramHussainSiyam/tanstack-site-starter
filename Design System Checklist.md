@@ -208,15 +208,14 @@ Add each component to `/style-guide` on the day you build it.
 
 ### Header and Footer, desktop and mobile
 
-- [ ] Logo, links and button
-- [ ] Current page marked with `aria-current`
-- [ ] Sticky, using `--header-height-total`
-- [ ] Opens, closes, and closes with Escape
-- [ ] Closes after going to another page
-- [ ] Page behind it does not scroll
-
-- [ ] Columns, legal links, social icons
-- [ ] Replace the placeholders in PageLayout
+- [x] Logo, links and button
+- [x] Current page marked with `aria-current`
+- [x] Sticky, using `--header-height-total`
+- [x] Opens, closes, and closes with Escape
+- [x] Closes after going to another page
+- [x] Page behind it does not scroll
+- [x] Columns, legal links, social icons
+- [x] Replace the placeholders in PageLayout
 
 **Done when:** you can use the whole menu with only the keyboard and the trial homepage uses the real Header and Footer.
 
@@ -301,15 +300,19 @@ For each one: native HTML first, then React. Load the JavaScript only when neede
 
 ### Documentation (§11)
 
+- Core Docs in README
 - [ ] Short design system rules in `AGENTS.md`
-- [ ] Remove the Tailwind section and old `src/routes` paths from the README
-- [ ] Add how to use the design system to the README
+  - [ ] Add how to use the design system to the README
+- [ ] Agent skills
 
-### Clean up
+### Adding 6 Example Blogs and other example pages
+
+### Clean up & Publish
 
 - [ ] Remove the trial client's content and set neutral token values
 - [ ] Run `pnpm lint`, `pnpm check` and `pnpm build`
 - [ ] Follow the new client checklist from the start, as if it were a new project
+- [ ] (Optional) if possible make pnpm / npm command to create new project
 
 **Done when:** the starter is ready for the next client site.
 
