@@ -5,6 +5,12 @@ import type { ElementType } from "react";
 
 /**
  * @props `variant`, `colsWidth`, `maxCols`, `colCount`, `rowGap`, `colGap`, `as`, `render`
+ *
+ * @example
+ * // --- Anatomy ---
+ * <Grid variant="autofill"  colsWidth="24rem" maxCols={3}>...</Grid>
+ * <Grid variant="autofit"  colsWidth="24rem" maxCols={3}>...</Grid>
+ * <Grid variant="columns"  colCount={{ base: 2, lg: 1 }}>...</Grid>
  */
 export function Grid<Tag extends ElementType = "div">({
   variant,

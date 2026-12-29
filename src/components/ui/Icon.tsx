@@ -1,29 +1,32 @@
-import type { GeneralSpace } from "#/types";
+import type { GeneralSpace, PolymorphicProps } from "#/types";
 import { styles } from "#/utils";
 import clsx from "clsx";
-import type { ComponentPropsWithRef } from "react";
+import type { ElementType } from "react";
 
 /**
  * Hidden from screen readers. For an icon-only button or link, add `aria-label` to that button or link.
  *
  * @props `size`, `ratio`, `render`
  */
-export function Icon({
+export function Icon<Tag extends IconTag = "div">({
   size,
   ratio,
+  as,
   render = true,
 
   className,
   style,
   children,
   ...rest
-}: IconProps) {
+}: IconProps<Tag>) {
+  const As = (as ?? "div") as ElementType;
+
   if (!render) {
     return null;
   }
 
   return (
-    <span
+    <As
       className={clsx("icon", className)}
       aria-hidden="true"
       style={styles(
@@ -35,7 +38,7 @@ export function Icon({
       )}
       {...rest}>
       {children}
-    </span>
+    </As>
   );
 }
 
@@ -57,13 +60,18 @@ css`
   }
 `;
 
-export type IconProps = ComponentPropsWithRef<"span"> & {
-  /**
-   * Space `1 - 10` or any `number` (rem)
-   * @example
-   * size='4' | size={2} // 2rem
-   */
-  size?: GeneralSpace | number;
-  ratio?: "auto" | "square";
-  render?: boolean;
-};
+export type IconProps<Tag extends IconTag = "div"> = PolymorphicProps<
+  Tag,
+  {
+    /**
+     * Space `1 - 10` or any `number` (rem)
+     * @example
+     * size='4' | size={2} // 2rem
+     */
+    size?: GeneralSpace | number;
+    ratio?: "auto" | "square";
+    render?: boolean;
+  }
+>;
+
+type IconTag = "div" | "span";

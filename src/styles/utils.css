@@ -347,10 +347,6 @@
   }
 }
 
-.text-trim {
-  text-box: var(--text-trim);
-}
-
 /* ---------- Gap ---------- */
 
 .gap-inherit {

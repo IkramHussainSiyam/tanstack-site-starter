@@ -82,7 +82,6 @@
   }
 
   /* ---------- Text Styles ---------- */
-  --text-trim: trim-both cap alphabetic;
 
   --display-ff: var(--ff-heading);
   --display-fw: var(--fw-semibold);

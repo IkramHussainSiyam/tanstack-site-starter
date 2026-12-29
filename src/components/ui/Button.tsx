@@ -3,7 +3,7 @@ import { createLink } from "@tanstack/react-router";
 import clsx from "clsx";
 
 import type { ElementType } from "react";
-import { GoChevronRight } from "react-icons/go";
+import { LuArrowUpRight } from "react-icons/lu";
 import { Icon, type IconProps } from "./Icon";
 
 /**
@@ -47,13 +47,11 @@ export function Button<Tag extends ButtonTag = "a">({
 css`
   @layer components {
     .button {
-      --_col-gap: var(--sp-1);
-
       display: inline-flex;
-      align-items: center;
+      align-items: start;
       justify-content: center;
       text-align: center;
-      column-gap: var(--_col-gap);
+      column-gap: 0.35rem;
 
       font-size: var(--text-md-fs);
       line-height: var(--lh-sm);
@@ -144,8 +142,8 @@ export type ButtonTag = "a" | "button";
  */
 export function ButtonIcon({ ...rest }: Omit<IconProps, "children">) {
   return (
-    <Icon {...rest}>
-      <GoChevronRight />
+    <Icon as="span" {...rest}>
+      <LuArrowUpRight />
     </Icon>
   );
 }

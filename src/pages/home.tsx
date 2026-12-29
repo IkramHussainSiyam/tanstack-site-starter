@@ -1,7 +1,9 @@
 import tssStarterImage from "#/assets/images/tss-starter-image.jpg?responsive";
+import CardExample from "#/components/cards/CardExample";
 import { Image } from "#/components/media/Image";
 import { Container } from "#/components/structure/Container";
 import { ContentWrap } from "#/components/structure/ContentWrap";
+import { Grid } from "#/components/structure/Grid";
 import { HStack } from "#/components/structure/HStack";
 import { Layout, LayoutColumn } from "#/components/structure/Layout";
 import { Section } from "#/components/structure/Section";
@@ -53,6 +55,30 @@ function Home() {
           </Layout>
 
           <Image src={tssStarterImage} alt="TanStack Site Starter Hero Image" priority />
+
+          <Grid variant="autofill" colsWidth="24rem" maxCols={3}>
+            <CardExample
+              title="Card Title 1"
+              description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
+              imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
+              buttonText="Leran More"
+              buttonLink="/blogs"
+            />
+            <CardExample
+              title="Card Title 2"
+              description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
+              imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
+              buttonText="Leran More"
+              buttonLink="/blogs"
+            />
+            <CardExample
+              title="Card Title 2"
+              description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
+              imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
+              buttonText="Leran More"
+              buttonLink="/blogs"
+            />
+          </Grid>
         </Container>
       </Section>
     </>

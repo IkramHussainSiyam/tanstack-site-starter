@@ -231,12 +231,23 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** three cards with three different themes sit correctly in one Grid.
 
-### Video
+### UI Compnents
 
-- [ ] Poster image, and loads only when needed
-- [ ] Pause button for autoplaying background video
-- [ ] No autoplay under reduced motion
-- [ ] <Overlay />
+- [ ] Badge
+- [ ] Avatar
+- [ ] Alert
+- [ ] Breadcrumb
+- [ ] Breadcrumb Item
+- [ ] Separator
+- [ ] Table
+  - [ ] Head
+  - [ ] Body
+  - [ ] Footer
+  - [ ] Row
+  - [ ] Head
+  - [ ] Cell
+  - [ ] Caption
+- [ ] Overlay
 
 **Done when:** a page with a video loads no video file until it is needed.
 
