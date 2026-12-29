@@ -206,7 +206,7 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** a failed submit explains the problem and keeps what the visitor typed.
 
-### Header and Footer, desktop and mobile
+### ✅ Header and Footer, desktop and mobile
 
 - [x] Logo, links and button
 - [x] Current page marked with `aria-current`
@@ -219,15 +219,15 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** you can use the whole menu with only the keyboard and the trial homepage uses the real Header and Footer.
 
-### Card, Exmaple Card and Example section
+### ✅ Card, Exmaple Card and Example section
 
 > Cards live in src/components/cards
 > Sections live in src/components/sections
 
-- [ ] Card variants, with `data-variant`
-- [ ] Clickable card: one real link stretched over the card
-- [ ] Container query with its own value, such as `width <= 22rem`
-- [ ] CTA, the example closed section
+- [x] Card variants, with `data-variant`
+- [x] Clickable card: one real link stretched over the card
+- [x] Container query with its own value, such as `width <= 22rem`
+- [x] CTA, the example closed section
 
 **Done when:** three cards with three different themes sit correctly in one Grid.
 
