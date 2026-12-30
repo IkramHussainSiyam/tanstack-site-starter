@@ -22,7 +22,7 @@ export function Nav() {
   const menuRef = useRef<HTMLElement>(null);
 
   return (
-    <header className="nav">
+    <header className="nav-component">
       <Container variant="main" className="nav-container">
         <Link to="/" className="nav-logo" aria-label="Home">
           <Logo variant="base" />
@@ -66,7 +66,7 @@ export function Nav() {
 
 css`
   @layer components {
-    .nav {
+    .nav-component {
       position: sticky;
       inset-block-start: 0;
       z-index: var(--z-sticky);
@@ -198,11 +198,11 @@ css`
     }
 
     .nav-toggle-close,
-    .nav:has(.nav-menu:popover-open) .nav-toggle-open {
+    .nav-component:has(.nav-menu:popover-open) .nav-toggle-open {
       display: none;
     }
 
-    .nav:has(.nav-menu:popover-open) .nav-toggle-close {
+    .nav-component:has(.nav-menu:popover-open) .nav-toggle-close {
       display: flex;
     }
 
