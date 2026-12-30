@@ -3,8 +3,8 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 import { Image, type ImageProps } from "../media/Image";
 import { Heading, type HeadingProps } from "../typography/Heading";
-import { Text, type TextProps } from "../typography/Text";
-import { Icon, type IconProps } from "../ui/Icon";
+import { Text, type TextProps, type TextTag } from "../typography/Text";
+import { Icon, type IconProps, type IconTag } from "../ui/Icon";
 import { ContentWrap, type ContentWrapProps } from "./ContentWrap";
 import { HStack, type HStackProps } from "./HStack";
 
@@ -37,7 +37,7 @@ export function Card<Tag extends ElementType = "article">({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: CardProps<Tag>) {
   const As: ElementType = as ?? "article";
 
@@ -46,7 +46,7 @@ export function Card<Tag extends ElementType = "article">({
   }
 
   return (
-    <As className={clsx("card-component", className)} data-variant={variant} {...rest}>
+    <As className={clsx("card-component", className)} data-variant={variant} {...props}>
       {children}
     </As>
   );
@@ -100,37 +100,42 @@ type CardProps<Tag extends ElementType = "article"> = PolymorphicProps<
   }
 >;
 
-export function CardIcon({ withWrap, className, ...rest }: IconProps & { withWrap?: boolean }) {
+export function CardIcon({
+  withWrap,
+  className,
+  ...props
+}: IconProps<IconTag> & { withWrap?: boolean }) {
   if (withWrap) {
     return (
       <div className="card-icon-wrap">
-        <Icon as="span" className={clsx("card-icon", className)} {...rest} />
+        <Icon as="span" className={clsx("card-icon", className)} {...props} />
       </div>
     );
   }
 
-  return <Icon className={clsx("card-icon", className)} {...rest} />;
-}
-export function CardImage({ className, ...rest }: ImageProps) {
-  return <Image className={clsx("card-image", className)} {...rest} />;
+  return <Icon className={clsx("card-icon", className)} {...props} />;
 }
 
-export function CardContent({ as, className, ...rest }: ContentWrapProps) {
-  return <ContentWrap as={as} className={clsx("card-content", className)} {...rest} />;
+export function CardImage(props: ImageProps) {
+  return <Image {...props} className={clsx("card-image", props.className)} />;
 }
 
-export function CardTitle({ as, className, ...rest }: HeadingProps) {
-  return <Heading as={as} className={clsx("card-title", className)} {...rest} />;
+export function CardContent<Tag extends ElementType = "div">(props: ContentWrapProps<Tag>) {
+  return <ContentWrap {...props} className={clsx("card-content", props.className)} />;
 }
 
-export function CardDescription({ className, ...rest }: Omit<TextProps, "as">) {
-  return <Text as={"p"} className={clsx("card-description", className)} {...rest} />;
+export function CardTitle(props: HeadingProps) {
+  return <Heading {...props} className={clsx("card-title", props.className)} />;
 }
 
-export function CardText({ as, className, ...rest }: TextProps) {
-  return <Text as={as} {...rest} />;
+export function CardDescription(props: Omit<TextProps, "as">) {
+  return <Text as="p" {...props} className={clsx("card-description", props.className)} />;
 }
 
-export function CardActions({ as, className, ...rest }: HStackProps) {
-  return <HStack as={as} className={clsx("card-actions", className)} {...rest} />;
+export function CardText<Tag extends TextTag = "p">(props: TextProps<Tag>) {
+  return <Text {...props} className={clsx("card-text", props.className)} />;
+}
+
+export function CardActions<Tag extends ElementType = "div">(props: HStackProps<Tag>) {
+  return <HStack {...props} className={clsx("card-actions", props.className)} />;
 }

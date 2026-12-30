@@ -17,7 +17,7 @@ export function Text<Tag extends TextTag = "p">({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: TextProps<Tag>) {
   const As = as as ElementType;
 
@@ -36,7 +36,7 @@ export function Text<Tag extends TextTag = "p">({
         },
         style,
       )}
-      {...rest}>
+      {...props}>
       {children}
     </As>
   );

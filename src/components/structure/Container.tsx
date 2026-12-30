@@ -15,7 +15,7 @@ export function Container<Tag extends ElementType = "div">({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: ContainerProps<Tag>) {
   const As: ElementType = as ?? "div";
 
@@ -33,7 +33,7 @@ export function Container<Tag extends ElementType = "div">({
         },
         style,
       )}
-      {...rest}>
+      {...props}>
       {children}
     </As>
   );

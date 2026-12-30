@@ -1,9 +1,9 @@
 import clsx from "clsx";
 import type { ComponentPropsWithRef } from "react";
 
-export function Logo({ className, variant, ...rest }: LogoProps) {
+export function Logo({ className, variant, ...props }: LogoProps) {
   return (
-    <span className={clsx("logo", className)} data-variant={variant} {...rest}>
+    <span className={clsx("logo", className)} data-variant={variant} {...props}>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212.66 83.84">
         <path
           fill="#121212"

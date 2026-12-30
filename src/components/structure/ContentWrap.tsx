@@ -21,7 +21,7 @@ export function ContentWrap<Tag extends ElementType = "div">({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: ContentWrapProps<Tag>) {
   const As: ElementType = as ?? "div";
 
@@ -41,7 +41,7 @@ export function ContentWrap<Tag extends ElementType = "div">({
         },
         style,
       )}
-      {...rest}>
+      {...props}>
       {children}
     </As>
   );

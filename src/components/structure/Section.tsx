@@ -17,7 +17,7 @@ export function Section({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: SectionProps) {
   if (!render) {
     return null;
@@ -36,7 +36,7 @@ export function Section({
         },
         style,
       )}
-      {...rest}>
+      {...props}>
       {backgroundSlot && <div className="background-slot">{backgroundSlot}</div>}
 
       {children}

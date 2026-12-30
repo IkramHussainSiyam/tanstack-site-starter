@@ -14,7 +14,7 @@ export function Eyebrow<Tag extends EyebrowTag = "p">({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: EyebrowProps<Tag>) {
   const As = (as ?? "p") as ElementType;
 
@@ -31,7 +31,7 @@ export function Eyebrow<Tag extends EyebrowTag = "p">({
         },
         style,
       )}
-      {...rest}>
+      {...props}>
       {children}
     </As>
   );

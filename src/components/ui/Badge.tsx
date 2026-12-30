@@ -13,7 +13,7 @@ export function Badge<Tag extends BadgeTag = "p">({
 
   className,
   children,
-  ...rest
+  ...props
 }: BadgeProps<Tag>) {
   const As = (as ?? "p") as ElementType;
 
@@ -22,7 +22,7 @@ export function Badge<Tag extends BadgeTag = "p">({
   }
 
   return (
-    <As className={clsx("badge-component", className)} data-variant={variant} {...rest}>
+    <As className={clsx("badge-component", className)} data-variant={variant} {...props}>
       {children}
     </As>
   );

@@ -46,7 +46,7 @@ export function Image({
 
   className,
   style,
-  ...rest
+  ...props
 }: ImageProps) {
   if (!render) {
     return null;
@@ -99,7 +99,7 @@ export function Image({
         loading={loading ?? (priority ? "eager" : "lazy")}
         decoding={decoding ?? (priority ? "auto" : "async")}
         fetchPriority={fetchPriority ?? (priority ? "high" : undefined)}
-        {...rest}
+        {...props}
       />
     </picture>
   );

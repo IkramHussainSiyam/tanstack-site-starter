@@ -25,7 +25,7 @@ export function Grid<Tag extends ElementType = "div">({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: GridProps<Tag>) {
   const As: ElementType = as ?? "div";
 
@@ -52,7 +52,7 @@ export function Grid<Tag extends ElementType = "div">({
         },
         style,
       )}
-      {...rest}>
+      {...props}>
       {children}
     </As>
   );

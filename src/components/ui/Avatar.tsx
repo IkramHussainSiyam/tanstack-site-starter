@@ -2,7 +2,7 @@ import type { PolymorphicProps } from "#/types";
 import clsx from "clsx";
 import type { ComponentPropsWithRef, ElementType } from "react";
 import { Image, type ImageProps } from "../media/Image";
-import { type HeadingProps, type HeadingTag } from "../typography/Heading";
+import type { HeadingTag } from "../typography/Heading";
 
 /**
  * @props `variant`, `as`, `render`
@@ -24,7 +24,7 @@ export function Avatar<Tag extends ElementType = "div">({
 
   className,
   children,
-  ...rest
+  ...props
 }: AvatarProps<Tag>) {
   const As = as ?? "div";
 
@@ -33,7 +33,7 @@ export function Avatar<Tag extends ElementType = "div">({
   }
 
   return (
-    <As className={clsx("avatar-component", className)} data-variant={variant} {...rest}>
+    <As className={clsx("avatar-component", className)} data-variant={variant} {...props}>
       {children}
     </As>
   );
@@ -66,11 +66,11 @@ css`
         max-inline-size: 24ch;
 
         .avatar-title {
-          font-weight: var(--fw-primary-semibold);
+          font-weight: var(--fw-semibold);
           line-height: 100%;
         }
         .avatar-description {
-          font-size: var(--ts-sm-fs);
+          font-size: var(--text-sm-fs);
           line-height: 100%;
           color: var(--text-2);
         }
@@ -84,7 +84,7 @@ css`
         }
 
         .avatar-title {
-          font-size: var(--ts-sm-fs);
+          font-size: var(--text-sm-fs);
         }
       }
 
@@ -108,24 +108,22 @@ export type AvatarProps<Tag extends ElementType = "div"> = PolymorphicProps<
   }
 >;
 
-export function AvatarImage({ className, ...rest }: ImageProps) {
-  return <Image className={clsx("avatar-image", className)} {...rest} />;
+export function AvatarImage(props: ImageProps) {
+  return <Image {...props} className={clsx("avatar-image", props.className)} />;
 }
 
-export function AvatarContent({ className, ...rest }: ComponentPropsWithRef<"hgroup">) {
-  return <hgroup className={clsx("avatar-content", className)} {...rest} />;
+export function AvatarContent(props: ComponentPropsWithRef<"hgroup">) {
+  return <hgroup {...props} className={clsx("avatar-content", props.className)} />;
 }
 
-export function AvatarTitle<Tag extends HeadingTag>({
-  as,
+export function AvatarTitle({
+  as: As,
   className,
-  ...rest
-}: Omit<HeadingProps<Tag>, "textStyle" | "maxWidth" | "margin" | "highlightBold">) {
-  const As: ElementType = as;
-
-  return <As className={clsx("avatar-title", className)} {...rest} />;
+  ...props
+}: ComponentPropsWithRef<"h2"> & { as: HeadingTag }) {
+  return <As className={clsx("avatar-title", className)} {...props} />;
 }
 
-export function AvatarDescription({ className, ...rest }: ComponentPropsWithRef<"p">) {
-  return <p className={clsx("avatar-description", className)} {...rest} />;
+export function AvatarDescription(props: ComponentPropsWithRef<"p">) {
+  return <p {...props} className={clsx("avatar-description", props.className)} />;
 }

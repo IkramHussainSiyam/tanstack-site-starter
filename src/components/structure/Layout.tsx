@@ -27,7 +27,7 @@ export function Layout({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: LayoutProps) {
   if (!render) {
     return null;
@@ -48,14 +48,14 @@ export function Layout({
         },
         style,
       )}
-      {...rest}>
+      {...props}>
       {children}
     </div>
   );
 }
 
-export function LayoutColumn({ className, ...rest }: ComponentPropsWithRef<"div">) {
-  return <div className={clsx("layout-column", className)} {...rest} />;
+export function LayoutColumn(props: ComponentPropsWithRef<"div">) {
+  return <div {...props} className={clsx("layout-column", props.className)} />;
 }
 
 css`

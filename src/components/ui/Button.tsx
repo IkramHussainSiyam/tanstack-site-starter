@@ -29,7 +29,7 @@ export function Button<Tag extends ButtonTag = "a">({
 
   className,
   children,
-  ...rest
+  ...props
 }: ButtonProps<Tag>) {
   const As = (as ?? "a") as ElementType;
 
@@ -38,7 +38,7 @@ export function Button<Tag extends ButtonTag = "a">({
   }
 
   return (
-    <As className={clsx("button", className)} data-variant={variant} {...rest}>
+    <As className={clsx("button", className)} data-variant={variant} {...props}>
       {children}
     </As>
   );
@@ -140,9 +140,9 @@ export type ButtonTag = "a" | "button";
  *
  * @props `size`, `ratio`, `render`
  */
-export function ButtonIcon({ ...rest }: Omit<IconProps, "children">) {
+export function ButtonIcon(props: Omit<IconProps, "children">) {
   return (
-    <Icon as="span" {...rest}>
+    <Icon as="span" {...props}>
       <LuArrowUpRight />
     </Icon>
   );

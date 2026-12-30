@@ -30,12 +30,12 @@ import { Icon } from "./Icon";
  *   <Button as="button" type="submit" variant="primary">Send</Button>
  * </Form>
  */
-export function Form({ rowGap, className, style, ...rest }: FormProps) {
+export function Form({ rowGap, className, style, ...props }: FormProps) {
   return (
     <form
       className={clsx("form", className)}
       style={styles({ "--_row-gap": spaceValue(rowGap) }, style)}
-      {...rest}
+      {...props}
     />
   );
 }
@@ -63,7 +63,7 @@ export function FormFieldset({
   style,
   children,
   "aria-describedby": describedBy,
-  ...rest
+  ...props
 }: FormFieldsetProps) {
   const messageId = useId();
 
@@ -73,7 +73,7 @@ export function FormFieldset({
       data-variant={variant}
       aria-describedby={describedByIds(messageId, hint, error, describedBy)}
       style={styles({ "--_row-gap": spaceValue(rowGap), "--_col-gap": spaceValue(colGap) }, style)}
-      {...rest}>
+      {...props}>
       <Text
         as="legend"
         textStyle={variant === "section" ? "h5" : "inherit"}
@@ -99,12 +99,12 @@ export function FormFieldset({
  *
  * @props `label`, `labelVariant`, `hint`, `error`, and all `input` props
  */
-export function FormInput({ type = "text", children, ...rest }: FormInputProps) {
+export function FormInput({ type = "text", children, ...props }: FormInputProps) {
   return (
     <FormField
-      {...rest}
+      {...props}
       after={children}
-      control={(props) => <input className="form-control" type={type} {...rest} />}
+      control={(fieldProps) => <input className="form-control" type={type} {...fieldProps} />}
     />
   );
 }
@@ -116,11 +116,11 @@ export function FormInput({ type = "text", children, ...rest }: FormInputProps) 
 /**
  * @props `label`, `labelVariant`, `hint`, `error`, and all `textarea` props
  */
-export function FormTextarea({ rows = 4, ...rest }: FormTextareaProps) {
+export function FormTextarea({ rows = 4, ...props }: FormTextareaProps) {
   return (
     <FormField
-      {...rest}
-      control={(props) => <textarea className="form-control" rows={rows} {...rest} />}
+      {...props}
+      control={(fieldProps) => <textarea className="form-control" rows={rows} {...fieldProps} />}
     />
   );
 }
@@ -134,13 +134,13 @@ export function FormTextarea({ rows = 4, ...rest }: FormTextareaProps) {
  *
  * @props `label`, `labelVariant`, `hint`, `error`, and all `select` props
  */
-export function FormSelect({ children, ...rest }: FormSelectProps) {
+export function FormSelect({ children, ...props }: FormSelectProps) {
   return (
     <FormField
-      {...rest}
-      control={(props) => (
+      {...props}
+      control={(fieldProps) => (
         <div className="form-select">
-          <select className="form-control" {...rest}>
+          <select className="form-control" {...fieldProps}>
             {children}
           </select>
           <Icon>
@@ -161,8 +161,8 @@ export function FormSelect({ children, ...rest }: FormSelectProps) {
  *
  * @props `label`, `hint`, `error`, and all `input` props
  */
-export function FormCheckbox({ ...rest }: FormChoiceProps) {
-  return <FormChoice type="checkbox" {...rest} />;
+export function FormCheckbox(props: FormChoiceProps) {
+  return <FormChoice type="checkbox" {...props} />;
 }
 
 /**
@@ -170,8 +170,8 @@ export function FormCheckbox({ ...rest }: FormChoiceProps) {
  *
  * @props `label`, `hint`, `error`, and all `input` props
  */
-export function FormRadio({ ...rest }: FormChoiceProps) {
-  return <FormChoice type="radio" {...rest} />;
+export function FormRadio(props: FormChoiceProps) {
+  return <FormChoice type="radio" {...props} />;
 }
 
 // -----------------------------
@@ -189,15 +189,15 @@ function FormField<TProps extends ControlProps>({
 
   className,
   style,
-  ...rest
+  ...props
 }: FormFieldProps<TProps>) {
   const autoId = useId();
-  const id = rest.id ?? autoId;
+  const id = props.id ?? autoId;
 
-  // TypeScript cannot see that `rest` is still TProps after taking props out of it
+  // TypeScript cannot see that `props` is still TProps after taking props out of it
   const inputProps = {
-    ...rest,
-    ...controlProps(id, hint, error, rest["aria-describedby"]),
+    ...props,
+    ...controlProps(id, hint, error, props["aria-describedby"]),
   } as unknown as TProps;
 
   return (
@@ -209,7 +209,7 @@ function FormField<TProps extends ControlProps>({
         maxWidth="none"
         htmlFor={id}>
         {label}
-        {rest.required && <RequiredMark />}
+        {props.required && <RequiredMark />}
       </Text>
 
       {control(inputProps)}
@@ -221,17 +221,17 @@ function FormField<TProps extends ControlProps>({
 }
 
 /** Control first, label next to it. */
-function FormChoice({ label, hint, error, className, style, ...rest }: FormChoiceProps) {
+function FormChoice({ label, hint, error, className, style, ...props }: FormChoiceProps) {
   const autoId = useId();
-  const id = rest.id ?? autoId;
+  const id = props.id ?? autoId;
 
   return (
     <div className={clsx("form-field", className)} style={style}>
       <label className="form-choice">
-        <input {...rest} {...controlProps(id, hint, error, rest["aria-describedby"])} />
+        <input {...props} {...controlProps(id, hint, error, props["aria-describedby"])} />
         <span>
           {label}
-          {rest.required && rest.type === "checkbox" && <RequiredMark />}
+          {props.required && props.type === "checkbox" && <RequiredMark />}
         </span>
       </label>
 

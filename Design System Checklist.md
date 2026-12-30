@@ -234,7 +234,7 @@ Add each component to `/style-guide` on the day you build it.
 ### UI Compnents
 
 - [x] Badge
-- [ ] Avatar
+- [x] Avatar
 - [ ] Alert
 - [ ] Breadcrumb
 - [ ] Breadcrumb Item

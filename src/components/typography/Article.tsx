@@ -10,7 +10,7 @@ export function Article<Tag extends ArticleTag = "article">({
   render = true,
 
   className,
-  ...rest
+  ...props
 }: ArticleProps<Tag>) {
   const As = (as ?? "article") as ElementType;
 
@@ -18,7 +18,7 @@ export function Article<Tag extends ArticleTag = "article">({
     return null;
   }
 
-  return <As className={clsx("article", className)} {...rest} />;
+  return <As className={clsx("article", className)} {...props} />;
 }
 
 export type ArticleProps<Tag extends ArticleTag = "article"> = PolymorphicProps<

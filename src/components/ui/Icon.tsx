@@ -17,7 +17,7 @@ export function Icon<Tag extends IconTag = "div">({
   className,
   style,
   children,
-  ...rest
+  ...props
 }: IconProps<Tag>) {
   const As = (as ?? "div") as ElementType;
 
@@ -36,7 +36,7 @@ export function Icon<Tag extends IconTag = "div">({
         },
         style,
       )}
-      {...rest}>
+      {...props}>
       {children}
     </As>
   );
@@ -74,4 +74,4 @@ export type IconProps<Tag extends IconTag = "div"> = PolymorphicProps<
   }
 >;
 
-type IconTag = "div" | "span";
+export type IconTag = "div" | "span";
