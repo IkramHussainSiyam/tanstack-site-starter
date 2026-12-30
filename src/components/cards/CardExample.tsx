@@ -30,7 +30,7 @@ export default function CardExample({
       <CardImage {...imageProps} />
       <HStack as="ul" variant="base">
         {tags.map((tag) => (
-          <Badge as="li" variant="primary">
+          <Badge key={tag} as="li" variant="primary">
             {tag}
           </Badge>
         ))}

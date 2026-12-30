@@ -231,23 +231,23 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** three cards with three different themes sit correctly in one Grid.
 
-### UI Compnents
+### UI Compnents, redirects and formspree
 
 - [x] Badge
 - [x] Avatar
-- [ ] Alert
-- [ ] Breadcrumb
-- [ ] Breadcrumb Item
-- [ ] Separator
-- [ ] Table
-  - [ ] Head
-  - [ ] Body
-  - [ ] Footer
-  - [ ] Row
-  - [ ] Head
-  - [ ] Cell
-  - [ ] Caption
-- [ ] Overlay
+- [x] Alert
+- [x] Breadcrumb
+- [x] Breadcrumb Item
+- [x] Separator
+- [x] Overlay
+- [x] Table
+  - [x] TableHead
+  - [x] TableBody
+  - [x] TableFooter
+  - [x] TableRow
+  - [x] TableHead
+  - [x] TableCell
+  - [x] TableCaption
 
 - redirects
 - formspree test

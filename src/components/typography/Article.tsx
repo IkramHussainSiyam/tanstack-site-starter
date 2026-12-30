@@ -259,40 +259,47 @@ css`
       }
       :where(caption) {
         caption-side: bottom;
+        margin-block-start: 1em;
       }
 
+      /* Tables: same look as <Table> in components/ui/Table.tsx. Markdown can't wrap a table
+         in a scroll container, so the table itself scrolls (and sizes to its content). */
       :where(table) {
         display: block;
         max-inline-size: 100%;
-        font-size: 1em;
+        overflow-x: auto;
+
+        border-collapse: collapse;
+        font-size: var(--text-sm-fs);
         line-height: 1.5;
         font-variant-numeric: tabular-nums;
-        border-collapse: separate;
-        border-spacing: 0;
-        border-block-end: 0.0625rem solid var(--border-c-1);
-        margin-block-end: 1em;
-
-        overflow-x: auto;
+        margin-block-end: var(--_flow);
       }
 
+      :where(th, td) {
+        padding-block: 0.625em;
+        padding-inline: 0.5em;
+        text-align: start;
+        vertical-align: middle;
+        border-block-end: var(--border-w-1) solid var(--border-c-1);
+      }
+      :where(th) {
+        font-weight: var(--fw-medium);
+      }
       :where(thead th) {
-        font-weight: var(--fw-medium);
-        text-align: start;
         white-space: nowrap;
-        padding: 0.65em 1em;
       }
-      :where(:is(tbody, tfoot) :is(td, th)) {
-        padding: 0.75em 1em;
-        text-align: start;
-        vertical-align: top;
-        border-block-start: 0.0625rem solid var(--border-c-1);
+      :where(tbody tr:last-child) > :where(th, td) {
+        border-block-end: 0;
       }
-      :where(tbody th, tfoot th) {
+      :where(tfoot) :where(th, td) {
+        background-color: color-mix(in srgb, var(--bg-2) 40%, transparent);
         font-weight: var(--fw-medium);
+        border-block-start: var(--border-w-1) solid var(--border-c-1);
+        border-block-end: 0;
       }
-      :where(th:first-child, td:first-child) {
-        padding-inline-start: 0;
-      }
+
+      /* Markdown alignment (:--- :---: ---:) */
       :where(th[align="center"], td[align="center"]) {
         text-align: center;
       }
