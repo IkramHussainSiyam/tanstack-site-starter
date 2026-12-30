@@ -1,0 +1,65 @@
+import type { PolymorphicProps } from "#/types";
+import { createLink } from "@tanstack/react-router";
+import clsx from "clsx";
+import type { ElementType } from "react";
+
+/**
+ * @props `variant`, `as`, `render`
+ */
+export function Badge<Tag extends BadgeTag = "p">({
+  variant,
+  as,
+  render = true,
+
+  className,
+  children,
+  ...rest
+}: BadgeProps<Tag>) {
+  const As = (as ?? "p") as ElementType;
+
+  if (!render) {
+    return null;
+  }
+
+  return (
+    <As className={clsx("badge-component", className)} data-variant={variant} {...rest}>
+      {children}
+    </As>
+  );
+}
+
+export const BadgeLink = createLink(Badge);
+
+css`
+  @layer components {
+    .badge-component {
+      display: inline-block;
+
+      padding-block: 0.375rem;
+      padding-inline: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 100%;
+
+      border-radius: var(--radius-round);
+
+      &[data-variant="primary"] {
+        background-color: var(--clr-brand);
+        color: var(--text-1);
+      }
+      &[data-variant="secondary"] {
+        background-color: var(--text-1);
+        color: var(--bg-1);
+      }
+    }
+  }
+`;
+
+export type BadgeProps<Tag extends BadgeTag = "p"> = PolymorphicProps<
+  Tag,
+  {
+    variant: "primary" | "secondary";
+    render?: boolean;
+  }
+>;
+
+type BadgeTag = "p" | "li" | "a" | "span" | "div";

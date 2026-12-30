@@ -104,7 +104,7 @@ export function FormInput({ type = "text", children, ...rest }: FormInputProps) 
     <FormField
       {...rest}
       after={children}
-      control={(props) => <input className="form-control" type={type} {...props} />}
+      control={(props) => <input className="form-control" type={type} {...rest} />}
     />
   );
 }
@@ -120,7 +120,7 @@ export function FormTextarea({ rows = 4, ...rest }: FormTextareaProps) {
   return (
     <FormField
       {...rest}
-      control={(props) => <textarea className="form-control" rows={rows} {...props} />}
+      control={(props) => <textarea className="form-control" rows={rows} {...rest} />}
     />
   );
 }
@@ -140,7 +140,7 @@ export function FormSelect({ children, ...rest }: FormSelectProps) {
       {...rest}
       control={(props) => (
         <div className="form-select">
-          <select className="form-control" {...props}>
+          <select className="form-control" {...rest}>
             {children}
           </select>
           <Icon>

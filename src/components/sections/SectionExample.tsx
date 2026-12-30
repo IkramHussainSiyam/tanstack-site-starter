@@ -46,23 +46,26 @@ export default function SectionExample({ eyebrow, title, description }: Props) {
 
         <Grid variant="autofill" colsWidth="24rem" maxCols={3}>
           <CardExample
+            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
+            tags={["HTML", "CSS"]}
             title="Card Title 1"
             description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
-            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
             buttonText="Leran More"
             buttonLink="/blogs"
           />
           <CardExample
+            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
+            tags={["JavaScript", "TypeScript"]}
             title="Card Title 2"
             description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
-            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
             buttonText="Leran More"
             buttonLink="/blogs"
           />
           <CardExample
+            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
+            tags={["TanStack", "Cloudflare"]}
             title="Card Title 2"
             description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
-            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
             buttonText="Leran More"
             buttonLink="/blogs"
           />

@@ -233,7 +233,7 @@ Add each component to `/style-guide` on the day you build it.
 
 ### UI Compnents
 
-- [ ] Badge
+- [x] Badge
 - [ ] Avatar
 - [ ] Alert
 - [ ] Breadcrumb
@@ -248,6 +248,9 @@ Add each component to `/style-guide` on the day you build it.
   - [ ] Cell
   - [ ] Caption
 - [ ] Overlay
+
+- redirects
+- formspree test
 
 **Done when:** a page with a video loads no video file until it is needed.
 

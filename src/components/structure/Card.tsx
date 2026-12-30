@@ -100,34 +100,37 @@ type CardProps<Tag extends ElementType = "article"> = PolymorphicProps<
   }
 >;
 
-export function CardIcon({ withWrap, className, ...props }: IconProps & { withWrap?: boolean }) {
+export function CardIcon({ withWrap, className, ...rest }: IconProps & { withWrap?: boolean }) {
   if (withWrap) {
     return (
       <div className="card-icon-wrap">
-        <Icon as="span" className={clsx("card-icon", className)} {...props} />
+        <Icon as="span" className={clsx("card-icon", className)} {...rest} />
       </div>
     );
   }
 
-  return <Icon className={clsx("card-icon", className)} {...props} />;
+  return <Icon className={clsx("card-icon", className)} {...rest} />;
 }
-export function CardImage({ className, ...props }: ImageProps) {
-  return <Image className={clsx("card-image", className)} {...props} />;
-}
-
-export function CardContent({ as, className, ...props }: ContentWrapProps) {
-  return <ContentWrap as={as} className={clsx("card-content", className)} {...props} />;
-}
-export function CardTitle({ as, className, ...props }: HeadingProps) {
-  return <Heading as={as} className={clsx("card-title", className)} {...props} />;
-}
-export function CardDescription({ className, ...props }: Omit<TextProps, "as">) {
-  return <Text as={"p"} className={clsx("card-description", className)} {...props} />;
-}
-export function CardText({ as, className, ...props }: TextProps) {
-  return <Text as={as} {...props} />;
+export function CardImage({ className, ...rest }: ImageProps) {
+  return <Image className={clsx("card-image", className)} {...rest} />;
 }
 
-export function CardActions({ as, className, ...props }: HStackProps) {
-  return <HStack as={as} className={clsx("card-actions", className)} {...props} />;
+export function CardContent({ as, className, ...rest }: ContentWrapProps) {
+  return <ContentWrap as={as} className={clsx("card-content", className)} {...rest} />;
+}
+
+export function CardTitle({ as, className, ...rest }: HeadingProps) {
+  return <Heading as={as} className={clsx("card-title", className)} {...rest} />;
+}
+
+export function CardDescription({ className, ...rest }: Omit<TextProps, "as">) {
+  return <Text as={"p"} className={clsx("card-description", className)} {...rest} />;
+}
+
+export function CardText({ as, className, ...rest }: TextProps) {
+  return <Text as={as} {...rest} />;
+}
+
+export function CardActions({ as, className, ...rest }: HStackProps) {
+  return <HStack as={as} className={clsx("card-actions", className)} {...rest} />;
 }

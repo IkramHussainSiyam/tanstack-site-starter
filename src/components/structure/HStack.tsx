@@ -54,7 +54,7 @@ css`
   @layer compositions {
     .h-stack {
       --_row-gap: var(--sp-2);
-      --_col-gap: var(--sp-2);
+      --_col-gap: var(--sp-1);
       --_margin: 0rem;
 
       display: flex;
@@ -67,7 +67,6 @@ css`
 
       &[data-variant="button-wrap"],
       &[data-variant="button-wrap-full-sm"] {
-        --_col-gap: var(--sp-1);
         --_margin: var(--sp-4);
       }
 

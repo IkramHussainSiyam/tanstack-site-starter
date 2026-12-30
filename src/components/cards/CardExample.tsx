@@ -8,6 +8,8 @@ import {
   CardImage,
   CardTitle,
 } from "../structure/Card";
+import { HStack } from "../structure/HStack";
+import { Badge } from "../ui/Badge";
 import { ButtonIcon, ButtonLink } from "../ui/Button";
 
 /**
@@ -16,15 +18,23 @@ import { ButtonIcon, ButtonLink } from "../ui/Button";
  * @props `variant`, `as`, `render`
  */
 export default function CardExample({
+  imageProps,
+  tags,
   title,
   description,
   buttonText,
   buttonLink,
-  imageProps,
 }: Props) {
   return (
     <Card>
       <CardImage {...imageProps} />
+      <HStack as="ul" variant="base">
+        {tags.map((tag) => (
+          <Badge as="li" variant="primary">
+            {tag}
+          </Badge>
+        ))}
+      </HStack>
 
       <CardContent>
         <CardTitle as="h2" textStyle="h4" maxWidth="none" margin="1">
@@ -45,9 +55,10 @@ export default function CardExample({
 }
 
 type Props = {
-  title?: string;
-  description?: string;
-  buttonText?: string;
-  buttonLink?: LinkProps["to"];
   imageProps: ImageProps;
+  tags: string[];
+  title: string;
+  description: string;
+  buttonText: string;
+  buttonLink: LinkProps["to"];
 };
