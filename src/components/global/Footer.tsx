@@ -12,6 +12,7 @@ const columns = [
     links: [
       { label: "Home", to: "/" },
       { label: "Blogs", to: "/blogs" },
+      { label: "Contact", to: "/contact" },
     ],
   },
   {

@@ -231,7 +231,7 @@ Add each component to `/style-guide` on the day you build it.
 
 **Done when:** three cards with three different themes sit correctly in one Grid.
 
-### UI Compnents, redirects and formspree
+### ✅ UI Compnents, redirects and formspree
 
 - [x] Badge
 - [x] Avatar
@@ -249,14 +249,14 @@ Add each component to `/style-guide` on the day you build it.
   - [x] TableCell
   - [x] TableCaption
 
-- redirects
-- formspree test
+- [x] redirects
+- [x] formspree test
 
 **Done when:** a page with a video loads no video file until it is needed.
 
 ---
 
-## Interactive components
+## 🔁 Interactive components
 
 For each one: native HTML first, then React. Load the JavaScript only when needed.
 

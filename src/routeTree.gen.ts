@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './pages/__root'
 import { Route as HomeRouteImport } from './pages/home'
+import { Route as ContactRouteImport } from './pages/contact'
 import { Route as RobotsDottxtRouteImport } from './pages/robots[.]txt'
 import { Route as BlogsBlogsHomeRouteImport } from './pages/blogs/blogs-home'
 import { Route as BlogsBlogSlugRouteImport } from './pages/blogs/$blogSlug'
@@ -17,6 +18,11 @@ import { Route as BlogsBlogSlugRouteImport } from './pages/blogs/$blogSlug'
 const HomeRoute = HomeRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -37,12 +43,14 @@ const BlogsBlogSlugRoute = BlogsBlogSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeRoute
+  '/contact': typeof ContactRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/blogs/': typeof BlogsBlogsHomeRoute
   '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof HomeRoute
+  '/contact': typeof ContactRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/blogs': typeof BlogsBlogsHomeRoute
   '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof HomeRoute
+  '/contact': typeof ContactRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/blogs/': typeof BlogsBlogsHomeRoute
   '/blogs/$blogSlug': typeof BlogsBlogSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/robots.txt' | '/blogs/' | '/blogs/$blogSlug'
+  fullPaths: '/' | '/contact' | '/robots.txt' | '/blogs/' | '/blogs/$blogSlug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/robots.txt' | '/blogs' | '/blogs/$blogSlug'
-  id: '__root__' | '/' | '/robots.txt' | '/blogs/' | '/blogs/$blogSlug'
+  to: '/' | '/contact' | '/robots.txt' | '/blogs' | '/blogs/$blogSlug'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/robots.txt'
+    | '/blogs/'
+    | '/blogs/$blogSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   HomeRoute: typeof HomeRoute
+  ContactRoute: typeof ContactRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   BlogsBlogsHomeRoute: typeof BlogsBlogsHomeRoute
   BlogsBlogSlugRoute: typeof BlogsBlogSlugRoute
@@ -76,6 +92,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRoute,
+  ContactRoute: ContactRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   BlogsBlogsHomeRoute: BlogsBlogsHomeRoute,
   BlogsBlogSlugRoute: BlogsBlogSlugRoute,

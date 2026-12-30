@@ -13,6 +13,11 @@ type Site = {
    * @example ['/api/']
    */
   disallowPaths?: string[];
+  /**
+   * Where the contact form sends its data. A Formspree form endpoint.
+   * @example 'https://formspree.io/f/abcdwxyz'
+   */
+  contactFormAction: string;
 };
 
 const site: Site = {
@@ -21,6 +26,7 @@ const site: Site = {
   description:
     "A TanStack Start starter for fast marketing websites, with prerendered pages, optimized images, Markdown content, built-in SEO and plain CSS design tokens.",
   lang: "en_US",
+  contactFormAction: "https://formspree.io/f/mdezbqkz",
 };
 
 export default site;
