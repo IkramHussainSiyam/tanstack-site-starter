@@ -41,7 +41,8 @@ Read these before changing anything:
 - `content-collections.ts`, `content/`: which collections and singletons exist.
 - `src/content/`: is there a `schema.ts` (helpers like `optional`, `list`, `image`), an
   `images.ts` (`withImages`) and a `content.functions.ts` (server functions)?
-- `src/vite.plugins.ts`: is there `responsiveImages()`, and `cloudflareRedirects()`?
+- `src/vite.plugins.ts`: is there `responsiveImages()`? Is there a `src/redirects/` module
+  (`redirects()` in `vite.config.ts`)?
 - `vite.config.ts`, `tsconfig.json` (the `content-collections` path alias), `.gitignore`
   (`.content-collections`).
 - How routes read content (loaders calling server functions).
@@ -137,11 +138,14 @@ using the mapping table in `references/pages-yml.md`. Things that matter:
 
 ## Step 5: Redirects (optional)
 
-If the client should manage redirects: `content/redirects.yaml` (a list of `{ from, to, status }`)
-and the `cloudflareRedirects()` Vite plugin (in `references/code.md`). The plugin validates the
-file and writes Cloudflare's `_redirects` into the client build. It works in `pnpm preview` and
-production, not in `pnpm dev`. In `.pages.yml` it's `type: file` with `list: true`, and the
-status is a select with string values `"301"`/`"302"` (the schema coerces them).
+The starter already has redirects: `src/redirects/` (schema, matcher, Vite plugin), registered as
+`redirects()` in `vite.config.ts`, with the rules in `src/content/redirects.yaml`. Don't rebuild
+it; read the README's **Redirects** section. The file is an object, `redirects: [{ from, to,
+status }]`, so in `.pages.yml` it's `type: file` with one `redirects` field of `type: object` and
+`list: true` (see `assets/pages.yml`). The status is a select with string values `"301"`/`"302"`;
+the schema coerces them. Redirects work in `pnpm dev` (middleware), `pnpm preview` and production
+(Cloudflare `_redirects`). If the repo has no `src/redirects/`, copy it from the starter rather
+than writing a new one.
 
 ## Step 6: Verify
 

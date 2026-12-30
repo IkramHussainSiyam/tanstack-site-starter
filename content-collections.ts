@@ -3,6 +3,7 @@ import { compileMarkdown } from "@content-collections/markdown";
 import { marked } from "marked";
 import remarkGfm from "remark-gfm";
 import z from "zod";
+import { redirectsFileSchema } from "./src/redirects/schema.ts";
 
 export const homePageSingleton = defineSingleton({
   name: "home-page",
@@ -39,6 +40,13 @@ export const blogsCollection = defineCollection({
   },
 });
 
+export const redirectsSingleton = defineSingleton({
+  name: "redirects",
+  filePath: "src/content/redirects.yaml",
+  parser: "yaml",
+  schema: redirectsFileSchema,
+});
+
 export default defineConfig({
-  content: [homePageSingleton, blogsCollection],
+  content: [homePageSingleton, blogsCollection, redirectsSingleton],
 });

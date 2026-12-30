@@ -1,0 +1,20 @@
+# Old URL → new URL. The build turns this into Cloudflare's _redirects file,
+# and `pnpm dev` applies the same rules. See README → Redirects.
+#
+# status: 301 = permanent with search engines ranking, 302 = temporary.
+# Tip: try a new rule as 302 first; browsers remember 301s for a long time.
+redirects:
+  - from: /home
+    to: /
+    status: 301
+
+  - from: /blog
+    to: /blogs
+    status: 301
+
+  # Rules with * or :name go last (Cloudflare matches plain rules faster).
+  # `*` matches the rest of the path, and `:splat` puts it in the new URL.
+  # "/blog/*" doesn't match "/blog" itself, hence the separate rule above.
+  - from: /blog/*
+    to: /blogs/:splat
+    status: 301

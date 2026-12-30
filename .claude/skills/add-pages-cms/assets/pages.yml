@@ -162,24 +162,28 @@ content:
   - name: redirects
     label: Redirects
     type: file
-    path: content/redirects.yaml
-    list: true
+    path: src/content/redirects.yaml
     fields:
-      - name: from
-        label: Old URL
-        type: string
-        required: true
-        pattern: { regex: "^/", message: "Start with /, e.g. /old-page" }
-      - name: to
-        label: New URL
-        type: string
-        required: true
-        pattern: { regex: "^(/|https?://)", message: "Start with / or https://" }
-      - name: status
-        label: Type
-        type: select
-        default: "301"
-        options:
-          values:
-            - { value: "301", label: Permanent (301) }
-            - { value: "302", label: Temporary (302) }
+      - name: redirects
+        label: Redirects
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.from} → {fields.to}" } }
+        fields:
+          - name: from
+            label: Old URL
+            type: string
+            required: true
+            pattern: { regex: "^/", message: "Start with /, e.g. /old-page" }
+          - name: to
+            label: New URL
+            type: string
+            required: true
+            pattern: { regex: "^(/|https?://)", message: "Start with / or https://" }
+          - name: status
+            label: Type
+            type: select
+            default: "301"
+            options:
+              values:
+                - { value: "301", label: Permanent (301) }
+                - { value: "302", label: Temporary (302) }

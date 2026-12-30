@@ -5,17 +5,17 @@ setup this skill describes; adapt names and paths only if the repo differs.
 
 ## Contents
 
-1. `src/content/schema.ts`: schema helpers (CMS-safe optional fields, images, links, dates, redirects)
+1. `src/content/schema.ts`: schema helpers (CMS-safe optional fields, images, links, dates)
 2. `src/content/images.ts`: `withImages()`, turns content image paths into optimised images
 3. `src/content/content.functions.ts`: server functions that routes read content through
 4. `src/components/ContentLink.tsx`: renders a link whose URL comes from content
-5. `src/vite.plugins.ts` (redirects part): `content/redirects.yaml` → Cloudflare `_redirects`
+5. Redirects: already in the starter as `src/redirects/` (nothing to copy)
 6. Example route loaders
 
 ## 1. src/content/schema.ts
 
 ```ts
-// Schema helpers shared by content-collections.ts and the redirects plugin.
+// Schema helpers used by content-collections.ts.
 // Runs in Node at build time only: keep it free of Vite and browser code.
 
 import { existsSync } from "node:fs";
@@ -86,21 +86,6 @@ export const pageSeo = () =>
     title: optional(z.string().max(60)),
     description: optional(z.string().max(160)),
   });
-
-/** One line of Cloudflare's `_redirects` file. */
-export const redirectSchema = z.object({
-  from: z.string().startsWith("/", "`from` must start with /"),
-  to: z.string().regex(/^(\/|https?:\/\/)/, "`to` must start with / or http(s)://"),
-  status: z.coerce
-    .number()
-    .refine((s) => [301, 302, 307, 308].includes(s), "status must be 301, 302, 307 or 308")
-    .default(301),
-});
-
-export const redirectsSchema = z
-  .array(redirectSchema)
-  .nullable()
-  .transform((items) => items ?? []);
 ```
 
 ## 2. src/content/images.ts
@@ -253,58 +238,13 @@ ESLint (jsx-a11y) must be told that `<Link to>` is a valid href, or every `Link`
 "jsx-a11y/anchor-is-valid": ["error", { components: ["Link"], specialLink: ["to"] }],
 ```
 
-## 5. Redirects plugin (append to src/vite.plugins.ts)
+## 5. Redirects
 
-Needs these imports at the top of `src/vite.plugins.ts` (plus `yaml` and `zod` as dev deps):
-
-```ts
-import { existsSync, readFileSync } from "node:fs";
-import { parse as parseYaml } from "yaml";
-import { z } from "zod";
-import { redirectsSchema } from "./content/schema.ts";
-```
-
-```ts
-// -----------------------------
-//  Redirects (content/redirects.yaml -> Cloudflare _redirects)
-// -----------------------------
-
-export interface CloudflareRedirectsOptions {
-  /** The YAML list of redirects, editable in Pages CMS. Default: content/redirects.yaml */
-  file?: string;
-}
-
-/**
- * Validates the redirects file and writes Cloudflare's `_redirects` into the client build.
- * Applies in `vite preview` and production, not in `vite dev`.
- */
-export function cloudflareRedirects({
-  file = "content/redirects.yaml",
-}: CloudflareRedirectsOptions = {}): Plugin {
-  return {
-    name: "vite-plugin-cloudflare-redirects",
-    apply: "build",
-    applyToEnvironment: (environment) => environment.name === "client",
-
-    generateBundle() {
-      const filePath = path.resolve(file);
-      if (!existsSync(filePath)) return;
-      this.addWatchFile(filePath);
-
-      const result = redirectsSchema.safeParse(parseYaml(readFileSync(filePath, "utf8")));
-      if (!result.success) {
-        this.error(`${file} is invalid:\n${z.prettifyError(result.error)}`);
-      }
-
-      const lines = result.data.map(({ from, to, status }) => `${from} ${to} ${status}`);
-      this.emitFile({ type: "asset", fileName: "_redirects", source: `${lines.join("\n")}\n` });
-    },
-  };
-}
-```
-
-Register it last in `vite.config.ts`: `cloudflareRedirects()`. Start `content/redirects.yaml`
-with one harmless entry or `[]`.
+Nothing to copy. The starter's `src/redirects/` module owns redirects: `schema.ts` (Zod schema,
+also used by `content-collections.ts`), `rules.ts` (matcher and checks, same rules as Cloudflare)
+and `plugin.ts` (`redirects()`: dev middleware plus `_redirects` in the client build). The rules
+live in `src/content/redirects.yaml` as `redirects: [{ from, to, status }]`. Only add the
+`.pages.yml` entry from `assets/pages.yml`.
 
 ## 6. Example route loaders
 

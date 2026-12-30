@@ -228,6 +228,35 @@ pnpm format
 pnpm check
 ```
 
+## Redirects
+
+Redirects live in one file, [`src/content/redirects.yaml`](src/content/redirects.yaml):
+
+```yaml
+redirects:
+  - from: /old-page
+    to: /new-page
+    status: 301 # 301 permanent (default), 302 temporary; also 303, 307, 308
+```
+
+- `from` is a path starting with `/`. `*` matches the rest of the path (put it in `to` as `:splat`); `:name` matches one segment (`/team/:name` → `/people/:name`).
+- `to` is a path or a full `https://` URL. The query string is kept.
+- The first matching rule wins, and matching is case-sensitive. `/blog/*` doesn't match `/blog`: add both. Put plain rules above `*` and `:name` rules.
+
+How it works ([`src/redirects/`](src/redirects/), registered as `redirects()` in `vite.config.ts`):
+
+| File        | Job                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `schema.ts` | Zod schema for the file                                                                 |
+| `rules.ts`  | Matcher (same behaviour as Cloudflare) and checks: duplicates, loops, chains, limits    |
+| `plugin.ts` | `pnpm dev`: middleware answers redirects. `pnpm build`: writes `dist/client/_redirects` |
+
+An invalid file or a broken rule fails the build; a chain or an unreachable rule prints a warning. Cloudflare serves `_redirects` before the Worker runs. Don't also add `public/_redirects`: the build stops if both exist.
+
+**Content Collections** (optional): `content-collections.ts` registers the same file as the `redirects` singleton, so pages can read it with `import { redirect } from "content-collections"` (inside a server function, like the other content). Remove the singleton and nothing else changes.
+
+**Pages CMS** (optional): add the `redirects` entry from `.claude/skills/add-pages-cms/assets/pages.yml` to `.pages.yml`. The client then edits Old URL / New URL / Type in a form, and the next deploy applies it.
+
 ## Deploy to Cloudflare Workers
 
 This project uses the Cloudflare Vite plugin (configured in `vite.config.ts`) and `wrangler.jsonc`:
