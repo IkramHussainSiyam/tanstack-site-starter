@@ -260,43 +260,37 @@ Add each component to `/style-guide` on the day you build it.
 
 For each one: native HTML first, then React. Load the JavaScript only when needed.
 
-### Accordion
+- [ ] Accordion (I already made an example one to practice it but you can ignore it if it's not good and make good one)
+  - [ ] Built on `<details>`
+  - [ ] Smooth open and close height animation using grid trick
+  - ... Other needed features
+- [ ] Dialog (native <dialog> apis)
+  - Closes on esc, outside click if i enable it or stays locked in, alert or normal dialog
+  - controlled state where needed, by default normal state, meaning if i use normally i can if i wanna controll state like close on form submission or other condition i can
+  - Smooth scale reveal animation
+  - ... Other needed features
+- [ ] Tabs
+  - ... All needed features
+  - Smooth slide fade out / in animation
+- [ ] Slider
+  - ... All needed features
+  - Drag or swip in mobile
+  - In pc only click on navigation or arrow keys or tab whatever you see fit for a site slider
+  - Good primitives to control slider per view, e.g. `slidePerView={{ base: 3.5, lg: 2.5, sm: 1.2 }}` or whatever you see fit
+  - Two built-in smooth animation, slide effect and fade effect
+- [ ] Dropdown
+  - ... All needed features
+  - Open on click or hover i can choose with prop
+  - Smooth animation
 
-- [ ] Built on `<details name="...">`
-- [ ] Smooth open and close
+Rules:
 
-**Done when:** it still opens with JavaScript turned off.
-
-### Dialog
-
-- [ ] Built on `<dialog>`
-- [ ] Closes with Escape, the close button and a click outside
-
-**Done when:** focus returns to the button that opened it.
-
-### Tabs, behavior
-
-- [ ] React state and the correct ARIA roles
-- [ ] Arrow keys, Home and End
-
-### Tabs, design
-
-- [ ] Styles and variants
-- [ ] Phone layout
-
-**Done when:** all tab content is in the page's HTML, so Google can read it.
-
-### Slider, CSS
-
-- [ ] Scroll snap
-- [ ] Slides per view, set with local variables
-
-### Slider, controls
-
-- [ ] Arrows and dots
-- [ ] Arrows disabled at each end
-
-**Done when:** it still swipes with JavaScript turned off.
+- Use `TanStack React Hotkeys` for keyboard features
+- Only add neccessary keyboard features, not everything like arrow key nav in accordion and tabs, etc. Just escape key, for only slider arrow keys nav
+- Try to use native apis and keep it simple, since these components are for sites, functions are very basic unlike for apps
+- For animations use mostly css where you can and gimme cools primitives i can use to customize animations, else use gsap and same primitives philosophy
+- Use compositible structure like: <Dialog> <DialogTrigger>, etc
+- Must be responsive
 
 ---
 

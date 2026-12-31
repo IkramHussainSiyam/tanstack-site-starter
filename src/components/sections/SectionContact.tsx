@@ -73,7 +73,16 @@ export function SectionContact() {
           </LayoutColumn>
 
           <LayoutColumn>
-            <Form action={site.contactFormAction} method="POST" onSubmit={handleSubmit}>
+            <Alert variant="success" render={status.state === "sent"}>
+              <AlertTitle as="h2">Message sent</AlertTitle>
+              <AlertDescription>Thanks! We'll get back to you soon.</AlertDescription>
+            </Alert>
+
+            <Form
+              action={site.contactFormAction}
+              method="POST"
+              onSubmit={handleSubmit}
+              render={status.state !== "sent"}>
               <FormInput label="Name" name="Name" autoComplete="name" required />
               <FormInput label="Email" name="Email" type="email" autoComplete="email" required />
 
@@ -101,11 +110,6 @@ export function SectionContact() {
 
               {/* Formspree's spam trap: people never see or fill it, bots usually do */}
               <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" hidden />
-
-              <Alert variant="success" render={status.state === "sent"}>
-                <AlertTitle as="h2">Message sent</AlertTitle>
-                <AlertDescription>Thanks! We'll get back to you soon.</AlertDescription>
-              </Alert>
 
               <Alert variant="error" render={status.state === "error"}>
                 <AlertTitle as="h2">Your message wasn't sent</AlertTitle>

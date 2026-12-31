@@ -30,7 +30,11 @@ import { Icon } from "./Icon";
  *   <Button as="button" type="submit" variant="primary">Send</Button>
  * </Form>
  */
-export function Form({ rowGap, className, style, ...props }: FormProps) {
+export function Form({ rowGap, render = true, className, style, ...props }: FormProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     <form
       className={clsx("form", className)}
@@ -453,6 +457,7 @@ css`
 
 type FormProps = ComponentPropsWithRef<"form"> & {
   rowGap?: Space;
+  render?: boolean;
 };
 
 type FormLabelProps = {
