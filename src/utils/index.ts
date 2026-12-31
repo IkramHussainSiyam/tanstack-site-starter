@@ -1,4 +1,4 @@
-import type { Space, TextStyle } from "#/types";
+import type { Ease, Space, TextStyle } from "#/types";
 import type { CSSProperties } from "react";
 
 /** Converts text to a URL-friendly slug. */
@@ -23,6 +23,18 @@ export function spaceValue(space?: Space) {
   } else {
     return `var(--sp-${space})`;
   }
+}
+
+/** Turns an `ease` prop into the matching token from base.css. */
+export function easeValue(ease?: Ease) {
+  if (!ease) return;
+  return ease === "linear" ? "linear" : `var(--${ease})`;
+}
+
+/** Turns a `duration` prop in milliseconds into a CSS time. */
+export function durationValue(duration?: number) {
+  if (duration === undefined) return;
+  return `${duration}ms`;
 }
 
 export function textStyleClass(ts: TextStyle) {

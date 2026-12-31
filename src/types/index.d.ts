@@ -19,6 +19,11 @@ export type ScreenSizes<T> = {
 export type TextStyle =
   "inherit" | "display" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "lg" | "md" | "sm";
 
+/** The easing tokens in base.css (GSAP names), plus `linear`. */
+export type Ease =
+  | "linear"
+  | `${"power1" | "power2" | "power3" | "power4" | "sine" | "expo" | "circ" | "back"}-${"in" | "out" | "in-out"}`;
+
 export type Alignment = "inherit" | "start" | "center" | "end";
 
 /**

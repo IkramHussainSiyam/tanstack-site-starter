@@ -259,11 +259,12 @@ Add each component to `/style-guide` on the day you build it.
 ## 🔁 Interactive components
 
 For each one: native HTML first, then React. Load the JavaScript only when needed.
+Make a sections in home page to showcase made components
 
-- [ ] Accordion (I already made an example one to practice it but you can ignore it if it's not good and make good one)
-  - [ ] Built on `<details>`
-  - [ ] Smooth open and close height animation using grid trick
-  - ... Other needed features
+- [x] Accordion (I already made an example one to practice it but you can ignore it if it's not good and make good one)
+  - [x] Built on `<details>`
+  - [x] Smooth open and close height animation using grid trick
+  - [x] Other needed features
 - [ ] Dialog (native <dialog> apis)
   - Closes on esc, outside click if i enable it or stays locked in, alert or normal dialog
   - controlled state where needed, by default normal state, meaning if i use normally i can if i wanna controll state like close on form submission or other condition i can

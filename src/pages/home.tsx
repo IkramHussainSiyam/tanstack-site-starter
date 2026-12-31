@@ -1,4 +1,5 @@
 import SectionExample from "#/components/sections/SectionExample";
+import { SectionShowcase } from "#/components/sections/SectionShowcase";
 import { getHomePageContent } from "#/content/content.functions";
 import { seo } from "#/utils/seo";
 import { createFileRoute } from "@tanstack/react-router";
@@ -15,6 +16,7 @@ function Home() {
   return (
     <>
       <SectionExample {...homePageContent} />
+      <SectionShowcase />
     </>
   );
 }
