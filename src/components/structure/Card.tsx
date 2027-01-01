@@ -52,47 +52,6 @@ export function Card<Tag extends ElementType = "article">({
   );
 }
 
-css`
-  @layer components {
-    .card-component {
-      --_alignment: start;
-
-      position: relative;
-
-      display: flex;
-      flex-direction: column;
-      align-items: var(--_alignment);
-      justify-content: space-between;
-      row-gap: var(--sp-4);
-
-      padding: var(--sp-1);
-
-      text-align: var(--_alignment);
-
-      border: var(--border-w-1) solid var(--border-c-1);
-      border-radius: var(--radius-lg);
-      background-color: var(--bg-1);
-      color: var(--text-1);
-
-      .card-image {
-        border-radius: inherit;
-      }
-
-      > :not(.card-image) {
-        padding-block-end: var(--sp-2);
-        padding-inline: var(--sp-2);
-      }
-
-      > :first-child {
-        margin-block-start: 0;
-      }
-      > :last-child {
-        margin-block-end: 0;
-      }
-    }
-  }
-`;
-
 type CardProps<Tag extends ElementType = "article"> = PolymorphicProps<
   Tag,
   {
@@ -140,3 +99,44 @@ export function CardText<Tag extends TextTag = "p">(props: TextProps<Tag>) {
 export function CardActions<Tag extends ElementType = "div">(props: HStackProps<Tag>) {
   return <HStack {...props} className={clsx("card-actions", props.className)} />;
 }
+
+css`
+  @layer components {
+    .card-component {
+      --_alignment: start;
+
+      position: relative;
+
+      display: flex;
+      flex-direction: column;
+      align-items: var(--_alignment);
+      justify-content: space-between;
+      row-gap: var(--sp-4);
+
+      padding: var(--sp-1);
+
+      text-align: var(--_alignment);
+
+      border: var(--border-w-1) solid var(--border-c-1);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-1);
+      color: var(--text-1);
+
+      .card-image {
+        border-radius: inherit;
+      }
+
+      > :not(.card-image) {
+        padding-block-end: var(--sp-2);
+        padding-inline: var(--sp-2);
+      }
+
+      > :first-child {
+        margin-block-start: 0;
+      }
+      > :last-child {
+        margin-block-end: 0;
+      }
+    }
+  }
+`;

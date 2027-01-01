@@ -28,6 +28,16 @@ export function Badge<Tag extends BadgeTag = "p">({
   );
 }
 
+export type BadgeProps<Tag extends BadgeTag = "p"> = PolymorphicProps<
+  Tag,
+  {
+    variant: "primary" | "secondary";
+    render?: boolean;
+  }
+>;
+
+type BadgeTag = "p" | "li" | "a" | "span" | "div";
+
 export const BadgeLink = createLink(Badge);
 
 css`
@@ -54,13 +64,3 @@ css`
     }
   }
 `;
-
-export type BadgeProps<Tag extends BadgeTag = "p"> = PolymorphicProps<
-  Tag,
-  {
-    variant: "primary" | "secondary";
-    render?: boolean;
-  }
->;
-
-type BadgeTag = "p" | "li" | "a" | "span" | "div";

@@ -39,6 +39,15 @@ export function Container<Tag extends ElementType = "div">({
   );
 }
 
+export type ContainerProps<Tag extends ElementType = "div"> = PolymorphicProps<
+  Tag,
+  {
+    variant: "main" | "article" | "full";
+    rowGap?: Space;
+    render?: boolean;
+  }
+>;
+
 css`
   @layer compositions {
     .container {
@@ -65,12 +74,3 @@ css`
     }
   }
 `;
-
-export type ContainerProps<Tag extends ElementType = "div"> = PolymorphicProps<
-  Tag,
-  {
-    variant: "main" | "article" | "full";
-    rowGap?: Space;
-    render?: boolean;
-  }
->;

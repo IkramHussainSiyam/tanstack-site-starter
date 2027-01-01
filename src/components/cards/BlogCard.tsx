@@ -73,6 +73,19 @@ export function BlogCard({
   );
 }
 
+export type BlogCardProps = {
+  slug: string;
+  title: string;
+  description: string;
+  /** `YYYY-MM-DD` */
+  date: string;
+  /** Minutes */
+  readingTime: number;
+  tags: string[];
+  cover: ResponsiveImage;
+  coverAlt: string;
+};
+
 css`
   @layer components {
     .blog-card {
@@ -112,16 +125,3 @@ css`
     }
   }
 `;
-
-export type BlogCardProps = {
-  slug: string;
-  title: string;
-  description: string;
-  /** `YYYY-MM-DD` */
-  date: string;
-  /** Minutes */
-  readingTime: number;
-  tags: string[];
-  cover: ResponsiveImage;
-  coverAlt: string;
-};

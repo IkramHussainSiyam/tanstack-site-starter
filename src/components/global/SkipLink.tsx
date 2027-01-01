@@ -15,6 +15,10 @@ export function SkipLink({ render = true }: SkipLinkProps) {
   );
 }
 
+export type SkipLinkProps = {
+  render?: boolean;
+};
+
 css`
   @layer compositions {
     .skip-link {
@@ -38,7 +42,3 @@ css`
     }
   }
 `;
-
-export type SkipLinkProps = {
-  render?: boolean;
-};

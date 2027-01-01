@@ -30,6 +30,14 @@ export default function Overlay({
   );
 }
 
+type Props = Omit<ComponentPropsWithRef<"div">, "children"> & {
+  variant: Variant;
+  strength?: number;
+  render?: boolean;
+};
+
+type Variant = "default" | "gradient";
+
 css`
   @layer components {
     .overlay-component {
@@ -53,11 +61,3 @@ css`
     }
   }
 `;
-
-type Variant = "default" | "gradient";
-
-type Props = Omit<ComponentPropsWithRef<"div">, "children"> & {
-  variant: Variant;
-  strength?: number;
-  render?: boolean;
-};

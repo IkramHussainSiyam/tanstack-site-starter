@@ -44,6 +44,15 @@ export function Section({
   );
 }
 
+export type SectionProps = ComponentPropsWithRef<"section"> & {
+  theme?: Theme;
+  spaceTop?: SectionSpace;
+  spaceBottom?: SectionSpace;
+  backgroundSlot?: ReactNode;
+  rowGap?: Space;
+  render?: boolean;
+};
+
 css`
   @layer compositions {
     .section {
@@ -91,12 +100,3 @@ css`
     }
   }
 `;
-
-export type SectionProps = ComponentPropsWithRef<"section"> & {
-  theme?: Theme;
-  spaceTop?: SectionSpace;
-  spaceBottom?: SectionSpace;
-  backgroundSlot?: ReactNode;
-  rowGap?: Space;
-  render?: boolean;
-};

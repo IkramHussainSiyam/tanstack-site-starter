@@ -57,6 +57,21 @@ export function Accordion({
   );
 }
 
+export type AccordionProps = ComponentPropsWithRef<"div"> & {
+  /** `lines` puts a line between items, `boxed` gives each item a background. */
+  variant?: "lines" | "boxed";
+  /** Only one item open at a time. Opening one closes the others. */
+  exclusive?: boolean;
+  /** Open and close time in milliseconds. Default: 300 */
+  duration?: number;
+  /** An easing token from base.css. Default: `power2-out` */
+  ease?: Ease;
+  /** How far the icon turns when open, in degrees. Default: 180. Use 45 to turn a plus into an x. */
+  iconTurn?: number;
+  rowGap?: Space;
+  render?: boolean;
+};
+
 /** Lets items know the group's `name`, which the browser uses to keep only one open. */
 const AccordionContext = createContext<{ name?: string }>({});
 
@@ -90,6 +105,12 @@ export function AccordionItem({
   );
 }
 
+export type AccordionItemProps = Omit<ComponentPropsWithRef<"details">, "open" | "name"> & {
+  /** Open when the page loads. */
+  defaultOpen?: boolean;
+  render?: boolean;
+};
+
 // -----------------------------
 //  Accordion Trigger
 // -----------------------------
@@ -115,6 +136,10 @@ export function AccordionTrigger({
     </summary>
   );
 }
+
+export type AccordionTriggerProps = ComponentPropsWithRef<"summary"> & {
+  icon?: ReactNode;
+};
 
 // -----------------------------
 //  Accordion Content
@@ -216,28 +241,3 @@ css`
     }
   }
 `;
-
-export type AccordionProps = ComponentPropsWithRef<"div"> & {
-  /** `lines` puts a line between items, `boxed` gives each item a background. */
-  variant?: "lines" | "boxed";
-  /** Only one item open at a time. Opening one closes the others. */
-  exclusive?: boolean;
-  /** Open and close time in milliseconds. Default: 300 */
-  duration?: number;
-  /** An easing token from base.css. Default: `power2-out` */
-  ease?: Ease;
-  /** How far the icon turns when open, in degrees. Default: 180. Use 45 to turn a plus into an x. */
-  iconTurn?: number;
-  rowGap?: Space;
-  render?: boolean;
-};
-
-export type AccordionItemProps = Omit<ComponentPropsWithRef<"details">, "open" | "name"> & {
-  /** Open when the page loads. */
-  defaultOpen?: boolean;
-  render?: boolean;
-};
-
-export type AccordionTriggerProps = ComponentPropsWithRef<"summary"> & {
-  icon?: ReactNode;
-};

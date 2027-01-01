@@ -44,6 +44,11 @@ export function Form({ rowGap, render = true, className, style, ...props }: Form
   );
 }
 
+type FormProps = ComponentPropsWithRef<"form"> & {
+  rowGap?: Space;
+  render?: boolean;
+};
+
 // -----------------------------
 //  Form Fieldset
 // -----------------------------
@@ -93,6 +98,27 @@ export function FormFieldset({
   );
 }
 
+type FormFieldsetProps = ComponentPropsWithRef<"fieldset"> &
+  FormLabelProps &
+  FormMessageProps & {
+    variant: "section" | "choices";
+    rowGap?: Space;
+    colGap?: Space;
+  };
+
+type FormLabelProps = {
+  label: ReactNode;
+  /** `sr-only` hides the label, but screen readers still read it. */
+  labelVariant?: "visible" | "sr-only";
+};
+
+type FormMessageProps = {
+  /** Help text below the field. */
+  hint?: ReactNode;
+  /** Shows the message and marks the field as invalid. */
+  error?: ReactNode;
+};
+
 // -----------------------------
 //  Form Input
 // -----------------------------
@@ -113,6 +139,31 @@ export function FormInput({ type = "text", children, ...props }: FormInputProps)
   );
 }
 
+type FormInputProps = Omit<ComponentPropsWithRef<"input">, "type"> &
+  FormLabelProps &
+  FormMessageProps & {
+    name: string;
+    /** For `checkbox` and `radio`, use `FormCheckbox` and `FormRadio`. */
+    type?: InputType;
+  };
+
+type InputType =
+  | "text"
+  | "email"
+  | "password"
+  | "tel"
+  | "url"
+  | "search"
+  | "number"
+  | "range"
+  | "date"
+  | "time"
+  | "datetime-local"
+  | "month"
+  | "week"
+  | "file"
+  | "color";
+
 // -----------------------------
 //  Form Textarea
 // -----------------------------
@@ -128,6 +179,10 @@ export function FormTextarea({ rows = 4, ...props }: FormTextareaProps) {
     />
   );
 }
+
+type FormTextareaProps = Omit<ComponentPropsWithRef<"textarea">, "children"> &
+  FormLabelProps &
+  FormMessageProps & { name: string };
 
 // -----------------------------
 //  Form Select
@@ -156,6 +211,10 @@ export function FormSelect({ children, ...props }: FormSelectProps) {
   );
 }
 
+type FormSelectProps = Omit<ComponentPropsWithRef<"select">, "multiple" | "size"> &
+  FormLabelProps &
+  FormMessageProps & { name: string };
+
 // -----------------------------
 //  Form Checkbox and Form Radio
 // -----------------------------
@@ -168,6 +227,12 @@ export function FormSelect({ children, ...props }: FormSelectProps) {
 export function FormCheckbox(props: FormChoiceProps) {
   return <FormChoice type="checkbox" {...props} />;
 }
+
+type FormChoiceProps = ComponentPropsWithRef<"input"> &
+  FormMessageProps & {
+    label: ReactNode;
+    name: string;
+  };
 
 /**
  * Always inside `<FormFieldset variant="choices">`. Radios with the same `name` are one group.
@@ -224,6 +289,21 @@ function FormField<TProps extends ControlProps>({
   );
 }
 
+type ControlProps = {
+  id?: string;
+  required?: boolean;
+  "aria-describedby"?: string;
+};
+
+type FormFieldProps<TProps extends ControlProps> = TProps &
+  FormLabelProps &
+  FormMessageProps & {
+    control: (props: TProps) => ReactNode;
+    after?: ReactNode;
+    className?: string;
+    style?: CSSProperties;
+  };
+
 /** Control first, label next to it. */
 function FormChoice({ label, hint, error, className, style, ...props }: FormChoiceProps) {
   const autoId = useId();
@@ -272,6 +352,8 @@ function FormMessages({ id, hint, error }: FormMessagesProps) {
     </>
   );
 }
+
+type FormMessagesProps = FormMessageProps & { id: string };
 
 /** Hidden from screen readers, because the `required` attribute already tells them. */
 function RequiredMark() {
@@ -465,85 +547,3 @@ css`
     }
   }
 `;
-
-type FormProps = ComponentPropsWithRef<"form"> & {
-  rowGap?: Space;
-  render?: boolean;
-};
-
-type FormLabelProps = {
-  label: ReactNode;
-  /** `sr-only` hides the label, but screen readers still read it. */
-  labelVariant?: "visible" | "sr-only";
-};
-
-type FormMessageProps = {
-  /** Help text below the field. */
-  hint?: ReactNode;
-  /** Shows the message and marks the field as invalid. */
-  error?: ReactNode;
-};
-
-type FormMessagesProps = FormMessageProps & { id: string };
-
-type FormFieldsetProps = ComponentPropsWithRef<"fieldset"> &
-  FormLabelProps &
-  FormMessageProps & {
-    variant: "section" | "choices";
-    rowGap?: Space;
-    colGap?: Space;
-  };
-
-type FormInputProps = Omit<ComponentPropsWithRef<"input">, "type"> &
-  FormLabelProps &
-  FormMessageProps & {
-    name: string;
-    /** For `checkbox` and `radio`, use `FormCheckbox` and `FormRadio`. */
-    type?: InputType;
-  };
-
-type InputType =
-  | "text"
-  | "email"
-  | "password"
-  | "tel"
-  | "url"
-  | "search"
-  | "number"
-  | "range"
-  | "date"
-  | "time"
-  | "datetime-local"
-  | "month"
-  | "week"
-  | "file"
-  | "color";
-
-type FormTextareaProps = Omit<ComponentPropsWithRef<"textarea">, "children"> &
-  FormLabelProps &
-  FormMessageProps & { name: string };
-
-type FormSelectProps = Omit<ComponentPropsWithRef<"select">, "multiple" | "size"> &
-  FormLabelProps &
-  FormMessageProps & { name: string };
-
-type FormChoiceProps = ComponentPropsWithRef<"input"> &
-  FormMessageProps & {
-    label: ReactNode;
-    name: string;
-  };
-
-type ControlProps = {
-  id?: string;
-  required?: boolean;
-  "aria-describedby"?: string;
-};
-
-type FormFieldProps<TProps extends ControlProps> = TProps &
-  FormLabelProps &
-  FormMessageProps & {
-    control: (props: TProps) => ReactNode;
-    after?: ReactNode;
-    className?: string;
-    style?: CSSProperties;
-  };

@@ -54,6 +54,28 @@ export function Layout({
   );
 }
 
+export type LayoutProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
+  align?: "start" | "center" | "end" | "stretch";
+  rowGap?: Space;
+  colGap?: Space;
+  render?: boolean;
+  children: [ReactNode, ReactNode];
+} & (ColumnsProps | OtherProps);
+
+type ColumnsProps = {
+  variant: "columns";
+  /** Size of column one and two, for example `[5, 7]`. */
+  ratio?: [number, number];
+  /** Column one goes to the right. On small screens it stays on top. */
+  reverse?: boolean;
+};
+
+type OtherProps = {
+  variant: "stacked" | "apart";
+  ratio?: never;
+  reverse?: never;
+};
+
 export function LayoutColumn(props: ComponentPropsWithRef<"div">) {
   return <div {...props} className={clsx("layout-column", props.className)} />;
 }
@@ -116,25 +138,3 @@ css`
     }
   }
 `;
-
-export type LayoutProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
-  align?: "start" | "center" | "end" | "stretch";
-  rowGap?: Space;
-  colGap?: Space;
-  render?: boolean;
-  children: [ReactNode, ReactNode];
-} & (ColumnsProps | OtherProps);
-
-type ColumnsProps = {
-  variant: "columns";
-  /** Size of column one and two, for example `[5, 7]`. */
-  ratio?: [number, number];
-  /** Column one goes to the right. On small screens it stays on top. */
-  reverse?: boolean;
-};
-
-type OtherProps = {
-  variant: "stacked" | "apart";
-  ratio?: never;
-  reverse?: never;
-};

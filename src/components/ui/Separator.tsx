@@ -30,6 +30,15 @@ export default function Separator<Tag extends ElementType = "hr">({
   );
 }
 
+type Props<Tag extends ElementType = "hr"> = PolymorphicProps<
+  Tag,
+  {
+    variant: "default" | "lg" | "sm";
+    direction: "x" | "y";
+    render?: boolean;
+  }
+>;
+
 css`
   @layer components {
     .separator-component {
@@ -68,12 +77,3 @@ css`
     }
   }
 `;
-
-type Props<Tag extends ElementType = "hr"> = PolymorphicProps<
-  Tag,
-  {
-    variant: "default" | "lg" | "sm";
-    direction: "x" | "y";
-    render?: boolean;
-  }
->;

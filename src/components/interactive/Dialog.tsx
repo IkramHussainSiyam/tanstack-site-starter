@@ -46,7 +46,25 @@ export function Dialog({ open, defaultOpen, onOpenChange, children }: DialogProp
   );
 }
 
+export type DialogProps = {
+  /** Controls the dialog. Use with `onOpenChange`. */
+  open?: boolean;
+  /** Open when the page loads (uncontrolled). */
+  defaultOpen?: boolean;
+  /** Runs on every open and close, including Escape and outside clicks. */
+  onOpenChange?: (open: boolean) => void;
+  children: ReactNode;
+};
+
 const DialogContext = createContext<DialogContextValue | null>(null);
+
+type DialogContextValue = {
+  id: string;
+  dialogRef: RefObject<HTMLDialogElement | null>;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+};
 
 function useDialog() {
   const context = useContext(DialogContext);
@@ -77,6 +95,8 @@ export function DialogTrigger({ onClick, ...props }: DialogButtonProps) {
     />
   );
 }
+
+export type DialogButtonProps = Omit<ButtonProps<"button">, "as" | "command" | "commandfor">;
 
 /**
  * Closes the dialog. Takes all `Button` props.
@@ -211,6 +231,25 @@ export function DialogContent({
     </dialog>
   );
 }
+
+export type DialogContentProps = Omit<ComponentPropsWithRef<"dialog">, "open" | "closedby"> & {
+  /** Width: `sm` 24rem, `md` 32rem, `lg` 48rem. Never wider than the screen. */
+  size?: "sm" | "md" | "lg";
+  /** How it appears. Default: `scale` */
+  animation?: "scale" | "fade" | "slide-up";
+  /** Open and close time in milliseconds. Default: 300 */
+  duration?: number;
+  /** An easing token from base.css. Default: `power2-out` */
+  ease?: Ease;
+  /** Clicking the backdrop closes it. */
+  closeOnOutsideClick?: boolean;
+  /** Only its own buttons close it: no Escape, no outside click. */
+  locked?: boolean;
+  /** A confirmation. Announced as an alert, `locked`, and no close icon, unless you set them. */
+  alert?: boolean;
+  /** The × in the corner. Default: true, false for `alert` */
+  closeButton?: boolean;
+};
 
 // -----------------------------
 //  Dialog Title and Dialog Description
@@ -376,42 +415,3 @@ css`
     }
   }
 `;
-
-type DialogContextValue = {
-  id: string;
-  dialogRef: RefObject<HTMLDialogElement | null>;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-};
-
-export type DialogProps = {
-  /** Controls the dialog. Use with `onOpenChange`. */
-  open?: boolean;
-  /** Open when the page loads (uncontrolled). */
-  defaultOpen?: boolean;
-  /** Runs on every open and close, including Escape and outside clicks. */
-  onOpenChange?: (open: boolean) => void;
-  children: ReactNode;
-};
-
-export type DialogButtonProps = Omit<ButtonProps<"button">, "as" | "command" | "commandfor">;
-
-export type DialogContentProps = Omit<ComponentPropsWithRef<"dialog">, "open" | "closedby"> & {
-  /** Width: `sm` 24rem, `md` 32rem, `lg` 48rem. Never wider than the screen. */
-  size?: "sm" | "md" | "lg";
-  /** How it appears. Default: `scale` */
-  animation?: "scale" | "fade" | "slide-up";
-  /** Open and close time in milliseconds. Default: 300 */
-  duration?: number;
-  /** An easing token from base.css. Default: `power2-out` */
-  ease?: Ease;
-  /** Clicking the backdrop closes it. */
-  closeOnOutsideClick?: boolean;
-  /** Only its own buttons close it: no Escape, no outside click. */
-  locked?: boolean;
-  /** A confirmation. Announced as an alert, `locked`, and no close icon, unless you set them. */
-  alert?: boolean;
-  /** The × in the corner. Default: true, false for `alert` */
-  closeButton?: boolean;
-};

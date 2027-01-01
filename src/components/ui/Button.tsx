@@ -1,7 +1,6 @@
 import type { PolymorphicProps } from "#/types";
 import { createLink } from "@tanstack/react-router";
 import clsx from "clsx";
-
 import type { ElementType } from "react";
 import { LuArrowUpRight } from "react-icons/lu";
 import { Icon, type IconProps } from "./Icon";
@@ -43,6 +42,51 @@ export function Button<Tag extends ButtonTag = "a">({
     </As>
   );
 }
+
+export type ButtonProps<Tag extends ButtonTag = "a"> = PolymorphicProps<
+  Tag,
+  {
+    variant: "primary" | "secondary" | "link";
+    render?: boolean;
+  }
+>;
+
+export type ButtonTag = "a" | "button";
+
+// -----------------------------
+//  Button Icon
+// -----------------------------
+
+/**
+ * The arrow used in all buttons. Works in `Button` and `ButtonLink`.
+ * For a different icon, use `Icon`.
+ *
+ * @props `size`, `ratio`, `render`
+ */
+export function ButtonIcon(props: Omit<IconProps, "children">) {
+  return (
+    <Icon as="span" {...props}>
+      <LuArrowUpRight />
+    </Icon>
+  );
+}
+
+// -----------------------------
+//  Button Link
+// -----------------------------
+
+/**
+ * For pages on this site. `to` and `params` are type-checked.
+ *
+ * @props `variant`, `render`, and all `Link` props
+ *
+ * @example
+ * // --- Anatomy ---
+ * <ButtonLink to="/blogs" variant="primary">
+ *   Get Started <ButtonIcon />
+ * </ButtonLink>
+ */
+export const ButtonLink = createLink(Button);
 
 css`
   @layer components {
@@ -120,48 +164,3 @@ css`
     }
   }
 `;
-
-export type ButtonProps<Tag extends ButtonTag = "a"> = PolymorphicProps<
-  Tag,
-  {
-    variant: "primary" | "secondary" | "link";
-    render?: boolean;
-  }
->;
-
-export type ButtonTag = "a" | "button";
-
-// -----------------------------
-//  Button Icon
-// -----------------------------
-
-/**
- * The arrow used in all buttons. Works in `Button` and `ButtonLink`.
- * For a different icon, use `Icon`.
- *
- * @props `size`, `ratio`, `render`
- */
-export function ButtonIcon(props: Omit<IconProps, "children">) {
-  return (
-    <Icon as="span" {...props}>
-      <LuArrowUpRight />
-    </Icon>
-  );
-}
-
-// -----------------------------
-//  Button Link
-// -----------------------------
-
-/**
- * For pages on this site. `to` and `params` are type-checked.
- *
- * @props `variant`, `render`, and all `Link` props
- *
- * @example
- * // --- Anatomy ---
- * <ButtonLink to="/blogs" variant="primary">
- *   Get Started <ButtonIcon />
- * </ButtonLink>
- */
-export const ButtonLink = createLink(Button);

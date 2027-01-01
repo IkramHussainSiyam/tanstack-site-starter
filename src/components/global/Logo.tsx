@@ -46,6 +46,10 @@ export function Logo({ className, variant, ...props }: LogoProps) {
   );
 }
 
+export type LogoProps = Omit<ComponentPropsWithRef<"span">, "children"> & {
+  variant: "base";
+};
+
 css`
   @layer components {
     .logo {
@@ -57,7 +61,3 @@ css`
     }
   }
 `;
-
-export type LogoProps = Omit<ComponentPropsWithRef<"span">, "children"> & {
-  variant: "base";
-};

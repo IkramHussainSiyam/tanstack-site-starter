@@ -58,6 +58,29 @@ export function Grid<Tag extends ElementType = "div">({
   );
 }
 
+export type GridProps<Tag extends ElementType = "div"> = PolymorphicProps<
+  Tag,
+  {
+    render?: boolean;
+    rowGap?: Space;
+    colGap?: Space;
+  } & (ColumnsProps | AutoFitFillProps)
+>;
+
+type AutoFitFillProps = {
+  variant: "autofit" | "autofill";
+  colsWidth: string;
+  maxCols: number;
+  colCount?: never;
+};
+
+type ColumnsProps = {
+  variant: "columns";
+  colsWidth?: never;
+  maxCols?: never;
+  colCount: ScreenSizes<number> & { base: number };
+};
+
 css`
   @layer compositions {
     .grid {
@@ -111,26 +134,3 @@ css`
     }
   }
 `;
-
-export type GridProps<Tag extends ElementType = "div"> = PolymorphicProps<
-  Tag,
-  {
-    render?: boolean;
-    rowGap?: Space;
-    colGap?: Space;
-  } & (ColumnsProps | AutoFitFillProps)
->;
-
-type AutoFitFillProps = {
-  variant: "autofit" | "autofill";
-  colsWidth: string;
-  maxCols: number;
-  colCount?: never;
-};
-
-type ColumnsProps = {
-  variant: "columns";
-  colsWidth?: never;
-  maxCols?: never;
-  colCount: ScreenSizes<number> & { base: number };
-};

@@ -50,6 +50,25 @@ export function HStack<Tag extends ElementType = "div">({
   );
 }
 
+export type HStackProps<Tag extends ElementType = "div"> = PolymorphicProps<
+  Tag,
+  {
+    rowGap?: Space;
+    colGap?: Space;
+    render?: boolean;
+  } & (ButtonWrapProps | DefaultVariantProps)
+>;
+
+type ButtonWrapProps = {
+  variant: "button-wrap" | "button-wrap-full-sm";
+  margin?: Space;
+};
+
+type DefaultVariantProps = {
+  variant: "base";
+  margin?: never;
+};
+
 css`
   @layer compositions {
     .h-stack {
@@ -80,22 +99,3 @@ css`
     }
   }
 `;
-
-export type HStackProps<Tag extends ElementType = "div"> = PolymorphicProps<
-  Tag,
-  {
-    rowGap?: Space;
-    colGap?: Space;
-    render?: boolean;
-  } & (ButtonWrapProps | DefaultVariantProps)
->;
-
-type ButtonWrapProps = {
-  variant: "button-wrap" | "button-wrap-full-sm";
-  margin?: Space;
-};
-
-type DefaultVariantProps = {
-  variant: "base";
-  margin?: never;
-};

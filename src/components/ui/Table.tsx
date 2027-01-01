@@ -51,6 +51,8 @@ export type TableHeadProps = Omit<ComponentPropsWithRef<"th">, "align"> & {
   align?: TableAlign;
 };
 
+export type TableAlign = "start" | "center" | "end";
+
 /**
  * @props `align`
  */
@@ -66,8 +68,6 @@ export type TableCellProps = Omit<ComponentPropsWithRef<"td">, "align"> & {
 export function TableCaption({ className, ...props }: ComponentPropsWithRef<"caption">) {
   return <caption className={clsx("table-caption", className)} {...props} />;
 }
-
-export type TableAlign = "start" | "center" | "end";
 
 css`
   @layer components {

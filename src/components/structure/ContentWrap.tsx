@@ -47,6 +47,14 @@ export function ContentWrap<Tag extends ElementType = "div">({
   );
 }
 
+export type ContentWrapProps<Tag extends ElementType = "div"> = PolymorphicProps<
+  Tag,
+  {
+    alignment?: ScreenSizes<Alignment>;
+    render?: boolean;
+  }
+>;
+
 css`
   @layer compositions {
     .content-wrap {
@@ -80,11 +88,3 @@ css`
     }
   }
 `;
-
-export type ContentWrapProps<Tag extends ElementType = "div"> = PolymorphicProps<
-  Tag,
-  {
-    alignment?: ScreenSizes<Alignment>;
-    render?: boolean;
-  }
->;

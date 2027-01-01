@@ -105,6 +105,50 @@ export function Image({
   );
 }
 
+export type ImageProps = Omit<
+  ComponentPropsWithRef<"img">,
+  "src" | "srcSet" | "width" | "height" | "alt" | "placeholder"
+> & {
+  /** An image imported with `?responsive`. */
+  src: ResponsiveImage;
+  /** Required. Use alt="" only for purely decorative images. */
+  alt: string;
+
+  /** `cover` crops the image to fill the shape, `contain` shows all of it. Default: `cover` */
+  fit?: "cover" | "contain";
+  /** The part to keep in view when cropped, in percent. `{ y: 0 }` keeps the top. Default: 50, 50 */
+  position?: { x?: number; y?: number };
+  /** Default: `md`, or `none` with `fill` */
+  radius?: Radius;
+
+  /**
+   * The width the image is shown at, so the browser downloads the right file.
+   * Default: `100vw (full width)`. Set it for anything narrower,
+   *
+   * @example
+   *
+   * "(min-width: 48rem) 50vw, 100vw".
+   */
+  sizes?: string;
+  /** Load now, at high priority, and preload it in <head>. Use for the main above-the-fold image only. */
+  priority?: boolean;
+  /** Shown only while a slow image loads: a blurred preview, a plain color, or nothing. Default: `blur` */
+  placeholder?: "color" | "blur" | "none";
+  render?: boolean;
+} & (RatioProps | FillProps);
+
+type RatioProps = {
+  /** The shape. `auto` keeps the image's own shape. Default: `16x9` */
+  ratio?: "auto" | "2_39x1" | "2x1" | "16x9" | "3x2" | "5x4" | "1x1" | "4x5" | "2x3";
+  fill?: false;
+};
+
+type FillProps = {
+  /** Cover the whole parent, which needs `position: relative`. For backgrounds and cards. */
+  fill: true;
+  ratio?: never;
+};
+
 css`
   @layer compositions {
     .image-wrap {
@@ -185,47 +229,3 @@ css`
     }
   }
 `;
-
-export type ImageProps = Omit<
-  ComponentPropsWithRef<"img">,
-  "src" | "srcSet" | "width" | "height" | "alt" | "placeholder"
-> & {
-  /** An image imported with `?responsive`. */
-  src: ResponsiveImage;
-  /** Required. Use alt="" only for purely decorative images. */
-  alt: string;
-
-  /** `cover` crops the image to fill the shape, `contain` shows all of it. Default: `cover` */
-  fit?: "cover" | "contain";
-  /** The part to keep in view when cropped, in percent. `{ y: 0 }` keeps the top. Default: 50, 50 */
-  position?: { x?: number; y?: number };
-  /** Default: `md`, or `none` with `fill` */
-  radius?: Radius;
-
-  /**
-   * The width the image is shown at, so the browser downloads the right file.
-   * Default: `100vw (full width)`. Set it for anything narrower,
-   *
-   * @example
-   *
-   * "(min-width: 48rem) 50vw, 100vw".
-   */
-  sizes?: string;
-  /** Load now, at high priority, and preload it in <head>. Use for the main above-the-fold image only. */
-  priority?: boolean;
-  /** Shown only while a slow image loads: a blurred preview, a plain color, or nothing. Default: `blur` */
-  placeholder?: "color" | "blur" | "none";
-  render?: boolean;
-} & (RatioProps | FillProps);
-
-type RatioProps = {
-  /** The shape. `auto` keeps the image's own shape. Default: `16x9` */
-  ratio?: "auto" | "2_39x1" | "2x1" | "16x9" | "3x2" | "5x4" | "1x1" | "4x5" | "2x3";
-  fill?: false;
-};
-
-type FillProps = {
-  /** Cover the whole parent, which needs `position: relative`. For backgrounds and cards. */
-  fill: true;
-  ratio?: never;
-};

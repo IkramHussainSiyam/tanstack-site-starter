@@ -37,6 +37,16 @@ export function Eyebrow<Tag extends EyebrowTag = "p">({
   );
 }
 
+export type EyebrowProps<Tag extends EyebrowTag = "p"> = PolymorphicProps<
+  Tag,
+  {
+    margin?: Space;
+    render?: boolean;
+  }
+>;
+
+export type EyebrowTag = "p" | "span" | "div";
+
 css`
   @layer compositions {
     .eyebrow {
@@ -47,13 +57,3 @@ css`
     }
   }
 `;
-
-export type EyebrowProps<Tag extends EyebrowTag = "p"> = PolymorphicProps<
-  Tag,
-  {
-    margin?: Space;
-    render?: boolean;
-  }
->;
-
-export type EyebrowTag = "p" | "span" | "div";

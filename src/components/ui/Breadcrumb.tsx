@@ -26,42 +26,6 @@ export function Breadcrumb({
   );
 }
 
-css`
-  @layer components {
-    .breadcrumb-component {
-      --_row-gap: var(--sp-1);
-      --_col-gap: var(--sp-1);
-
-      display: flex;
-      align-content: center;
-      row-gap: var(--_row-gap);
-      column-gap: var(--_col-gap);
-
-      width: fit-content;
-
-      color: var(--text-2);
-
-      .breadcrumb-item {
-        display: flex;
-        align-content: center;
-        column-gap: inherit;
-        text-box: var(--text-trim);
-
-        a {
-          text-decoration: none;
-        }
-
-        &[data-current] {
-          color: var(--text-1);
-        }
-      }
-
-      /* .breadcrumb-icon {
-    } */
-    }
-  }
-`;
-
 type Props = ComponentPropsWithRef<"ul"> & {
   render?: boolean;
 };
@@ -104,3 +68,39 @@ type BreadcrumbItemProps = ComponentPropsWithRef<"li"> & {
   isCurrent?: boolean;
   render?: boolean;
 };
+
+css`
+  @layer components {
+    .breadcrumb-component {
+      --_row-gap: var(--sp-1);
+      --_col-gap: var(--sp-1);
+
+      display: flex;
+      align-content: center;
+      row-gap: var(--_row-gap);
+      column-gap: var(--_col-gap);
+
+      width: fit-content;
+
+      color: var(--text-2);
+
+      .breadcrumb-item {
+        display: flex;
+        align-content: center;
+        column-gap: inherit;
+        text-box: var(--text-trim);
+
+        a {
+          text-decoration: none;
+        }
+
+        &[data-current] {
+          color: var(--text-1);
+        }
+      }
+
+      /* .breadcrumb-icon {
+    } */
+    }
+  }
+`;

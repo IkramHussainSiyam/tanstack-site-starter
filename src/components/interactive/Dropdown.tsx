@@ -99,7 +99,32 @@ export function Dropdown({
   );
 }
 
+export type DropdownProps = {
+  /** `click` (default) or `hover`. Hover menus still open on click for touch screens. */
+  openOn?: "click" | "hover";
+  /** Below (default) or above the trigger. Flips if there's no room. */
+  side?: "bottom" | "top";
+  /** Lines the menu up with the trigger's start, center or end. */
+  align?: "start" | "center" | "end";
+  /** `scale` (default), `slide` or `fade`. */
+  animation?: "scale" | "slide" | "fade";
+  /** Milliseconds. Default: 200 */
+  duration?: number;
+  /** An easing token from base.css. Default: `power2-out` */
+  ease?: Ease;
+  /** Runs on every open and close. */
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+};
+
 const DropdownContext = createContext<DropdownContextValue | null>(null);
+
+type DropdownContextValue = {
+  id: string;
+  popoverRef: RefObject<HTMLDivElement | null>;
+};
 
 function useDropdown() {
   const context = useContext(DropdownContext);
@@ -145,6 +170,10 @@ export function DropdownTrigger({
   );
 }
 
+export type DropdownTriggerProps = Omit<ButtonProps<"button">, "as" | "command" | "commandfor"> & {
+  icon?: ReactNode;
+};
+
 // -----------------------------
 //  Dropdown Content
 // -----------------------------
@@ -163,6 +192,8 @@ export function DropdownContent({ className, ...props }: DropdownContentProps) {
     />
   );
 }
+
+export type DropdownContentProps = Omit<ComponentPropsWithRef<"div">, "popover">;
 
 // -----------------------------
 //  Dropdown Item and Dropdown Item Link
@@ -194,6 +225,10 @@ export function DropdownItem<Tag extends DropdownItemTag = "a">({
     />
   );
 }
+
+export type DropdownItemProps<Tag extends DropdownItemTag = "a"> = PolymorphicProps<Tag>;
+
+type DropdownItemTag = "a" | "button";
 
 /** `DropdownItem` with TanStack Router's `Link` props (`to`, `params` and more). */
 export const DropdownItemLink = createLink(DropdownItem);
@@ -330,38 +365,3 @@ css`
     }
   }
 `;
-
-type DropdownContextValue = {
-  id: string;
-  popoverRef: RefObject<HTMLDivElement | null>;
-};
-
-export type DropdownProps = {
-  /** `click` (default) or `hover`. Hover menus still open on click for touch screens. */
-  openOn?: "click" | "hover";
-  /** Below (default) or above the trigger. Flips if there's no room. */
-  side?: "bottom" | "top";
-  /** Lines the menu up with the trigger's start, center or end. */
-  align?: "start" | "center" | "end";
-  /** `scale` (default), `slide` or `fade`. */
-  animation?: "scale" | "slide" | "fade";
-  /** Milliseconds. Default: 200 */
-  duration?: number;
-  /** An easing token from base.css. Default: `power2-out` */
-  ease?: Ease;
-  /** Runs on every open and close. */
-  onOpenChange?: (open: boolean) => void;
-  className?: string;
-  style?: CSSProperties;
-  children: ReactNode;
-};
-
-export type DropdownTriggerProps = Omit<ButtonProps<"button">, "as" | "command" | "commandfor"> & {
-  icon?: ReactNode;
-};
-
-export type DropdownContentProps = Omit<ComponentPropsWithRef<"div">, "popover">;
-
-export type DropdownItemProps<Tag extends DropdownItemTag = "a"> = PolymorphicProps<Tag>;
-
-type DropdownItemTag = "a" | "button";

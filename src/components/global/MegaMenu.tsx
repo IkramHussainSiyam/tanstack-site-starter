@@ -121,8 +121,37 @@ export function MegaMenu({
   );
 }
 
+export type MegaMenuProps = ComponentPropsWithRef<"ul"> & {
+  /** Milliseconds, for the panels and the mobile slide. Default: 250 */
+  duration?: number;
+  /** An easing token from base.css. Default: `power2-out` */
+  ease?: Ease;
+  /** Milliseconds the mouse rests on a trigger before its panel opens. Default: 80 */
+  openDelay?: number;
+  /** Milliseconds after the mouse leaves before the panel closes. Default: 250 */
+  closeDelay?: number;
+  /** Space between items on mobile. Default: `1` */
+  rowGap?: Space;
+  /** Space between items on desktop. Default: `6` */
+  colGap?: Space;
+};
+
 const MegaMenuContext = createContext<MegaMenuContextValue | null>(null);
+
+type MegaMenuContextValue = {
+  openPanel: (panel: HTMLElement) => void;
+  closePanels: () => void;
+  openTimer: RefObject<ReturnType<typeof setTimeout> | undefined>;
+  hoverOpened: RefObject<HTMLElement | null>;
+};
+
 const MegaMenuItemContext = createContext<MegaMenuItemContextValue | null>(null);
+
+type MegaMenuItemContextValue = {
+  panelId: string;
+  triggerId: string;
+  panelRef: RefObject<HTMLDivElement | null>;
+};
 
 function useMegaMenu() {
   const context = useContext(MegaMenuContext);
@@ -176,6 +205,8 @@ export function MegaMenuItem({
   );
 }
 
+export type MegaMenuItemProps = ComponentPropsWithRef<"li">;
+
 // -----------------------------
 //  Mega Menu Trigger
 // -----------------------------
@@ -223,6 +254,11 @@ export function MegaMenuTrigger({ className, children, onClick, ...props }: Mega
     </button>
   );
 }
+
+export type MegaMenuTriggerProps = Omit<
+  ComponentPropsWithRef<"button">,
+  "type" | "command" | "commandfor"
+>;
 
 // -----------------------------
 //  Mega Menu Panel
@@ -281,6 +317,13 @@ export function MegaMenuPanel({
   );
 }
 
+export type MegaMenuPanelProps = Omit<ComponentPropsWithRef<"div">, "popover" | "title"> & {
+  /** Shown in the mobile bar next to Back. Usually the trigger's text. */
+  title?: ReactNode;
+  /** Default: `Back` */
+  backLabel?: string;
+};
+
 // -----------------------------
 //  Mega Menu Groups and Mega Menu Group
 // -----------------------------
@@ -301,6 +344,13 @@ export function MegaMenuGroups({
     />
   );
 }
+
+export type MegaMenuGroupsProps = ComponentPropsWithRef<"div"> & {
+  /** Default: `8` */
+  rowGap?: Space;
+  /** Default: `6` */
+  colGap?: Space;
+};
 
 /** A titled list of links. Screen readers announce the title with the list. */
 export function MegaMenuGroup({ title, className, children, ...props }: MegaMenuGroupProps) {
@@ -323,6 +373,10 @@ export function MegaMenuGroup({ title, className, children, ...props }: MegaMenu
     </div>
   );
 }
+
+export type MegaMenuGroupProps = Omit<ComponentPropsWithRef<"div">, "title"> & {
+  title: ReactNode;
+};
 
 // -----------------------------
 //  Mega Menu Group Anchor and Mega Menu Group Link
@@ -661,56 +715,3 @@ css`
     }
   }
 `;
-
-type MegaMenuContextValue = {
-  openPanel: (panel: HTMLElement) => void;
-  closePanels: () => void;
-  openTimer: RefObject<ReturnType<typeof setTimeout> | undefined>;
-  hoverOpened: RefObject<HTMLElement | null>;
-};
-
-type MegaMenuItemContextValue = {
-  panelId: string;
-  triggerId: string;
-  panelRef: RefObject<HTMLDivElement | null>;
-};
-
-export type MegaMenuProps = ComponentPropsWithRef<"ul"> & {
-  /** Milliseconds, for the panels and the mobile slide. Default: 250 */
-  duration?: number;
-  /** An easing token from base.css. Default: `power2-out` */
-  ease?: Ease;
-  /** Milliseconds the mouse rests on a trigger before its panel opens. Default: 80 */
-  openDelay?: number;
-  /** Milliseconds after the mouse leaves before the panel closes. Default: 250 */
-  closeDelay?: number;
-  /** Space between items on mobile. Default: `1` */
-  rowGap?: Space;
-  /** Space between items on desktop. Default: `6` */
-  colGap?: Space;
-};
-
-export type MegaMenuItemProps = ComponentPropsWithRef<"li">;
-
-export type MegaMenuTriggerProps = Omit<
-  ComponentPropsWithRef<"button">,
-  "type" | "command" | "commandfor"
->;
-
-export type MegaMenuPanelProps = Omit<ComponentPropsWithRef<"div">, "popover" | "title"> & {
-  /** Shown in the mobile bar next to Back. Usually the trigger's text. */
-  title?: ReactNode;
-  /** Default: `Back` */
-  backLabel?: string;
-};
-
-export type MegaMenuGroupsProps = ComponentPropsWithRef<"div"> & {
-  /** Default: `8` */
-  rowGap?: Space;
-  /** Default: `6` */
-  colGap?: Space;
-};
-
-export type MegaMenuGroupProps = Omit<ComponentPropsWithRef<"div">, "title"> & {
-  title: ReactNode;
-};

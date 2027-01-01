@@ -79,7 +79,32 @@ export function Tabs({
   );
 }
 
+export type TabsProps = Omit<ComponentPropsWithRef<"div">, "defaultValue"> & {
+  /** The tab that's open when the page loads. */
+  defaultValue?: string;
+  /** Controls the open tab. Use with `onValueChange`. */
+  value?: string;
+  onValueChange?: (value: string) => void;
+  /** `underline` draws a bar under the active tab, `pills` gives it a background. */
+  variant?: "underline" | "pills";
+  /** `slide` moves the panels sideways as they fade, `fade` only fades. Default: `slide` */
+  animation?: "slide" | "fade";
+  /** Milliseconds. Default: 400 */
+  duration?: number;
+  /** An easing token from base.css. Default: `power2-out` */
+  ease?: Ease;
+  render?: boolean;
+  children: ReactNode;
+};
+
 const TabsContext = createContext<TabsContextValue | null>(null);
+
+type TabsContextValue = {
+  id: string;
+  value?: string;
+  order: string[];
+  select: (value: string) => void;
+};
 
 function useTabs() {
   const context = useContext(TabsContext);
@@ -119,6 +144,10 @@ export function TabsTrigger({ value, className, onClick, ...props }: TabsTrigger
   );
 }
 
+export type TabsTriggerProps = Omit<ComponentPropsWithRef<"button">, "value"> & {
+  value: string;
+};
+
 // -----------------------------
 //  Tabs Panel
 // -----------------------------
@@ -145,6 +174,10 @@ export function TabsPanel({ value, className, ...props }: TabsPanelProps) {
     />
   );
 }
+
+export type TabsPanelProps = ComponentPropsWithRef<"div"> & {
+  value: string;
+};
 
 css`
   @layer components {
@@ -257,36 +290,3 @@ css`
     }
   }
 `;
-
-type TabsContextValue = {
-  id: string;
-  value?: string;
-  order: string[];
-  select: (value: string) => void;
-};
-
-export type TabsProps = Omit<ComponentPropsWithRef<"div">, "defaultValue"> & {
-  /** The tab that's open when the page loads. */
-  defaultValue?: string;
-  /** Controls the open tab. Use with `onValueChange`. */
-  value?: string;
-  onValueChange?: (value: string) => void;
-  /** `underline` draws a bar under the active tab, `pills` gives it a background. */
-  variant?: "underline" | "pills";
-  /** `slide` moves the panels sideways as they fade, `fade` only fades. Default: `slide` */
-  animation?: "slide" | "fade";
-  /** Milliseconds. Default: 400 */
-  duration?: number;
-  /** An easing token from base.css. Default: `power2-out` */
-  ease?: Ease;
-  render?: boolean;
-  children: ReactNode;
-};
-
-export type TabsTriggerProps = Omit<ComponentPropsWithRef<"button">, "value"> & {
-  value: string;
-};
-
-export type TabsPanelProps = ComponentPropsWithRef<"div"> & {
-  value: string;
-};

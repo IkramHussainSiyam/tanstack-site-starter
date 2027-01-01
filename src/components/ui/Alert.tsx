@@ -37,6 +37,36 @@ export function Alert({
   );
 }
 
+type Props = ComponentPropsWithRef<"div"> & {
+  variant?: "default" | "success" | "error" | "warning" | "info";
+  render?: boolean;
+};
+
+export function AlertTitle(props: HeadingProps) {
+  return (
+    <Heading
+      textStyle="lg"
+      maxWidth="none"
+      margin="none"
+      {...props}
+      className={clsx("alert-title", props.className)}
+    />
+  );
+}
+
+export function AlertDescription(props: Omit<TextProps, "as">) {
+  return (
+    <Text
+      as="p"
+      textStyle="md"
+      maxWidth="none"
+      margin="none"
+      {...props}
+      className={clsx("alert-description", props.className)}
+    />
+  );
+}
+
 css`
   @layer components {
     .alert-component {
@@ -111,33 +141,3 @@ css`
     }
   }
 `;
-
-type Props = ComponentPropsWithRef<"div"> & {
-  variant?: "default" | "success" | "error" | "warning" | "info";
-  render?: boolean;
-};
-
-export function AlertTitle(props: HeadingProps) {
-  return (
-    <Heading
-      textStyle="lg"
-      maxWidth="none"
-      margin="none"
-      {...props}
-      className={clsx("alert-title", props.className)}
-    />
-  );
-}
-
-export function AlertDescription(props: Omit<TextProps, "as">) {
-  return (
-    <Text
-      as="p"
-      textStyle="md"
-      maxWidth="none"
-      margin="none"
-      {...props}
-      className={clsx("alert-description", props.className)}
-    />
-  );
-}

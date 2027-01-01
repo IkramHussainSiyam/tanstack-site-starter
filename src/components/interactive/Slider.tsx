@@ -202,7 +202,41 @@ export function Slider({
   );
 }
 
+export type SliderProps = ComponentPropsWithRef<"section"> & {
+  /** `slide` (default) scrolls and snaps; `fade` crossfades stacked slides. */
+  effect?: "slide" | "fade";
+  /** Slides visible at once, per screen size. Fractions show part of the next one. Slide only. */
+  slidesPerView?: ScreenSizes<number>;
+  /** After the last slide comes the first, and the other way round. */
+  loop?: boolean;
+  /** Milliseconds between slides. Loops, and pauses while the pointer or focus is inside. */
+  autoplay?: number;
+  /** How long a move takes, in milliseconds. Default: 600 */
+  duration?: number;
+  /** An easing token from base.css. Default: `power3-out` */
+  ease?: Ease;
+  /** Space between the track and the controls. */
+  rowGap?: Space;
+  /** Space between slides. */
+  colGap?: Space;
+  render?: boolean;
+  children: ReactNode;
+};
+
 const SliderContext = createContext<SliderContextValue | null>(null);
+
+type SliderContextValue = {
+  trackId: string;
+  trackRef: RefObject<HTMLDivElement | null>;
+  effect: "slide" | "fade";
+  index: number;
+  count: number;
+  canPrev: boolean;
+  canNext: boolean;
+  goTo: (index: number) => void;
+  prev: () => void;
+  next: () => void;
+};
 
 function useSlider() {
   const context = useContext(SliderContext);
@@ -251,6 +285,8 @@ export function SliderTrack({ className, onPointerDown, onPointerUp, ...props }:
   );
 }
 
+export type SliderTrackProps = ComponentPropsWithRef<"div">;
+
 /** One slide. Put anything inside. */
 export function SliderSlide({ className, ...props }: ComponentPropsWithRef<"div">) {
   return (
@@ -291,6 +327,8 @@ export function SliderPrev({ className, children, onClick, ...props }: SliderBut
     </button>
   );
 }
+
+export type SliderButtonProps = ComponentPropsWithRef<"button">;
 
 /** Round arrow button. `children` replace the icon. Disabled at the end, unless `loop`. */
 export function SliderNext({ className, children, onClick, ...props }: SliderButtonProps) {
@@ -529,41 +567,3 @@ css`
     }
   }
 `;
-
-type SliderContextValue = {
-  trackId: string;
-  trackRef: RefObject<HTMLDivElement | null>;
-  effect: "slide" | "fade";
-  index: number;
-  count: number;
-  canPrev: boolean;
-  canNext: boolean;
-  goTo: (index: number) => void;
-  prev: () => void;
-  next: () => void;
-};
-
-export type SliderProps = ComponentPropsWithRef<"section"> & {
-  /** `slide` (default) scrolls and snaps; `fade` crossfades stacked slides. */
-  effect?: "slide" | "fade";
-  /** Slides visible at once, per screen size. Fractions show part of the next one. Slide only. */
-  slidesPerView?: ScreenSizes<number>;
-  /** After the last slide comes the first, and the other way round. */
-  loop?: boolean;
-  /** Milliseconds between slides. Loops, and pauses while the pointer or focus is inside. */
-  autoplay?: number;
-  /** How long a move takes, in milliseconds. Default: 600 */
-  duration?: number;
-  /** An easing token from base.css. Default: `power3-out` */
-  ease?: Ease;
-  /** Space between the track and the controls. */
-  rowGap?: Space;
-  /** Space between slides. */
-  colGap?: Space;
-  render?: boolean;
-  children: ReactNode;
-};
-
-export type SliderTrackProps = ComponentPropsWithRef<"div">;
-
-export type SliderButtonProps = ComponentPropsWithRef<"button">;

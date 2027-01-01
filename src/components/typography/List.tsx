@@ -7,6 +7,8 @@ export function List(props: ListProps) {
   return <ul {...props} className={clsx("list", props.className)} />;
 }
 
+type ListProps = ComponentPropsWithRef<"ul"> & {};
+
 export function ListItem({ className, children, icon, ...props }: ListItemProps) {
   return (
     <li className={clsx("list-item", className)} {...props}>
@@ -15,6 +17,10 @@ export function ListItem({ className, children, icon, ...props }: ListItemProps)
     </li>
   );
 }
+
+type ListItemProps = ComponentPropsWithRef<"li"> & {
+  icon?: ReactNode;
+};
 
 css`
   @layer components {
@@ -31,9 +37,3 @@ css`
     }
   }
 `;
-
-type ListProps = ComponentPropsWithRef<"ul"> & {};
-
-type ListItemProps = ComponentPropsWithRef<"li"> & {
-  icon?: ReactNode;
-};

@@ -42,6 +42,22 @@ export function Icon<Tag extends IconTag = "div">({
   );
 }
 
+export type IconProps<Tag extends IconTag = "div"> = PolymorphicProps<
+  Tag,
+  {
+    /**
+     * Space `1 - 10` or any `number` (rem)
+     * @example
+     * size='4' | size={2} // 2rem
+     */
+    size?: GeneralSpace | number;
+    ratio?: "auto" | "square";
+    render?: boolean;
+  }
+>;
+
+export type IconTag = "div" | "span";
+
 css`
   @layer compositions {
     .icon {
@@ -59,19 +75,3 @@ css`
     }
   }
 `;
-
-export type IconProps<Tag extends IconTag = "div"> = PolymorphicProps<
-  Tag,
-  {
-    /**
-     * Space `1 - 10` or any `number` (rem)
-     * @example
-     * size='4' | size={2} // 2rem
-     */
-    size?: GeneralSpace | number;
-    ratio?: "auto" | "square";
-    render?: boolean;
-  }
->;
-
-export type IconTag = "div" | "span";
