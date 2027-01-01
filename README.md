@@ -253,7 +253,7 @@ How it works ([`src/redirects/`](src/redirects/), registered as `redirects()` in
 
 An invalid file or a broken rule fails the build; a chain or an unreachable rule prints a warning. Cloudflare serves `_redirects` before the Worker runs. Don't also add `public/_redirects`: the build stops if both exist.
 
-**Content Collections** (optional): `content-collections.ts` registers the same file as the `redirects` singleton, so pages can read it with `import { redirect } from "content-collections"` (inside a server function, like the other content). Remove the singleton and nothing else changes.
+**Content Collections** (optional): `content-collections.ts` registers the same file as the `redirects` singleton, so pages can read it with `import { redirect } from "#content-collections"` (inside a server function, like the other content). Remove the singleton and nothing else changes.
 
 **Pages CMS** (optional): add the `redirects` entry from `.claude/skills/add-pages-cms/assets/pages.yml` to `.pages.yml`. The client then edits Old URL / New URL / Type in a form, and the next deploy applies it.
 

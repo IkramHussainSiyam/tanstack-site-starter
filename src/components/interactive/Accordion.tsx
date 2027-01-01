@@ -7,9 +7,6 @@ import { BiChevronDown } from "react-icons/bi";
 import { Icon } from "../ui/Icon";
 
 /**
- * Built on `<details>`, so it opens and closes without JavaScript, works with find-in-page
- * (the browser opens the item that holds the match), and needs no keyboard code.
- *
  * @props `variant`, `exclusive`, `duration`, `ease`, `iconTurn`, `rowGap`, `render`
  *
  * @example
@@ -68,8 +65,6 @@ const AccordionContext = createContext<{ name?: string }>({});
 // -----------------------------
 
 /**
- * One `<details>`. Also takes all `details` props, such as `onToggle`.
- *
  * @props `defaultOpen`, `render`
  */
 export function AccordionItem({
@@ -100,7 +95,7 @@ export function AccordionItem({
 // -----------------------------
 
 /**
- * The always-visible row you click. Pass `icon` to change the chevron, or `icon={null}` to hide it.
+ * Pass `icon` to change the chevron, or `icon={null}` to hide it.
  * When open, the icon turns by the accordion's `iconTurn`.
  *
  * @props `icon`
@@ -201,7 +196,6 @@ css`
     }
 
     .accordion-icon {
-      flex: none;
       inline-size: var(--h6-fs);
       transition: rotate var(--_time) var(--_ease);
 

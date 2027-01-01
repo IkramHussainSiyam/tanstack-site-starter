@@ -155,7 +155,7 @@ read, drafts filtered, bodies stripped from list results, `notFound()` for unkno
 
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { allBlogs, allLegals, home, siteInfo } from "content-collections";
+import { allBlogs, allLegals, home, siteInfo } from "#content-collections";
 
 const bySlug = (slug: unknown) => {
   if (typeof slug !== "string") throw new Error("slug must be a string");

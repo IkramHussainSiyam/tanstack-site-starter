@@ -1,6 +1,6 @@
+import { allBlogs, homePage } from "#content-collections";
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { allBlogs, homePage } from "content-collections";
 import z from "zod";
 
 export const getBlogList = createServerFn().handler(() =>
