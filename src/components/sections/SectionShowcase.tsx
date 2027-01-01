@@ -58,7 +58,7 @@ import { LuPlus } from "react-icons/lu";
  */
 export function SectionShowcase() {
   return (
-    <Section>
+    <Section spaceTop="sitemargin">
       <Container variant="main" rowGap="10">
         <ContentWrap>
           <Eyebrow>Components</Eyebrow>

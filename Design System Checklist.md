@@ -299,6 +299,8 @@ Rules:
 
 ### Full check
 
+- [ ] Check if all okk nothing missing
+- [ ] Check if existing things need improvements, improve
 - [ ] Look at everything review thoroughly with AI assistant
 - [ ] Test phone width, keyboard and 200% zoom
 - [ ] Fix what you find

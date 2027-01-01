@@ -1,9 +1,7 @@
 import tssStarterImage from "#/assets/images/tss-starter-image.jpg?responsive";
-import CardExample from "#/components/cards/CardExample";
 import { Image } from "#/components/media/Image";
 import { Container } from "#/components/structure/Container";
 import { ContentWrap } from "#/components/structure/ContentWrap";
-import { Grid } from "#/components/structure/Grid";
 import { HStack } from "#/components/structure/HStack";
 import { Layout, LayoutColumn } from "#/components/structure/Layout";
 import { Section } from "#/components/structure/Section";
@@ -12,7 +10,7 @@ import { Heading } from "#/components/typography/Heading";
 import { Text } from "#/components/typography/Text";
 import { ButtonIcon, ButtonLink } from "#/components/ui/Button";
 
-export default function SectionExample({ eyebrow, title, description }: Props) {
+export default function SectionHomeHero({ eyebrow, title, description }: Props) {
   return (
     <Section>
       <Container variant="main">
@@ -43,33 +41,6 @@ export default function SectionExample({ eyebrow, title, description }: Props) {
         </Layout>
 
         <Image src={tssStarterImage} alt="TanStack Site Starter Hero Image" priority />
-
-        <Grid variant="autofill" colsWidth="24rem" maxCols={3}>
-          <CardExample
-            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
-            tags={["HTML", "CSS"]}
-            title="Card Title 1"
-            description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
-            buttonText="Leran More"
-            buttonLink="/blogs"
-          />
-          <CardExample
-            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
-            tags={["JavaScript", "TypeScript"]}
-            title="Card Title 2"
-            description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
-            buttonText="Leran More"
-            buttonLink="/blogs"
-          />
-          <CardExample
-            imageProps={{ src: tssStarterImage, alt: "TanStack Site Starter Hero Image" }}
-            tags={["TanStack", "Cloudflare"]}
-            title="Card Title 2"
-            description="Cillum et culpa minim ad est deserunt velit adipisicing mollit mollit in esse laborum minim pariatur"
-            buttonText="Leran More"
-            buttonLink="/blogs"
-          />
-        </Grid>
       </Container>
     </Section>
   );
