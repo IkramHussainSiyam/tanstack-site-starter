@@ -23,7 +23,7 @@ import { Icon } from "../ui/Icon";
  *
  * `openOn="hover"` also opens it on mouse hover. A click still toggles it, for touch screens.
  *
- * @props `openOn`, `side`, `align`, `animation`, `duration`, `ease`, `onOpenChange`
+ * @props `openOn`, `side`, `align`, `animation`, `duration`, `ease`, `onOpenChange`, `render`
  *
  * @example
  * // --- Anatomy ---
@@ -43,6 +43,7 @@ export function Dropdown({
   duration,
   ease,
   onOpenChange,
+  render = true,
 
   className,
   style,
@@ -75,6 +76,10 @@ export function Dropdown({
       clearTimeout(closeTimer.current);
     };
   }, []);
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <DropdownContext value={{ id, popoverRef }}>
@@ -114,6 +119,7 @@ export type DropdownProps = {
   ease?: Ease;
   /** Runs on every open and close. */
   onOpenChange?: (open: boolean) => void;
+  render?: boolean;
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
@@ -143,6 +149,7 @@ function useDropdown() {
  */
 export function DropdownTrigger({
   icon = <BiChevronDown />,
+
   className,
   children,
   onClick,
@@ -178,9 +185,22 @@ export type DropdownTriggerProps = Omit<ButtonProps<"button">, "as" | "command" 
 //  Dropdown Content
 // -----------------------------
 
-/** The popover. Put `DropdownItem`s, `Separator`s or anything else in it. */
-export function DropdownContent({ className, ...props }: DropdownContentProps) {
+/**
+ * The popover. Put `DropdownItem`s, `Separator`s or anything else in it.
+ *
+ * @props `render`
+ */
+export function DropdownContent({
+  render = true,
+
+  className,
+  ...props
+}: DropdownContentProps) {
   const { id, popoverRef } = useDropdown();
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <div
@@ -193,7 +213,9 @@ export function DropdownContent({ className, ...props }: DropdownContentProps) {
   );
 }
 
-export type DropdownContentProps = Omit<ComponentPropsWithRef<"div">, "popover">;
+export type DropdownContentProps = Omit<ComponentPropsWithRef<"div">, "popover"> & {
+  render?: boolean;
+};
 
 // -----------------------------
 //  Dropdown Item and Dropdown Item Link
@@ -203,16 +225,22 @@ export type DropdownContentProps = Omit<ComponentPropsWithRef<"div">, "popover">
  * A row in the menu: a link with `href`, or a button with `as="button"`. Clicking it closes the menu.
  * For pages on this site use `DropdownItemLink`.
  *
- * @props `as`, and all `a` or `button` props
+ * @props `as`, `render`, and all `a` or `button` props
  */
 export function DropdownItem<Tag extends DropdownItemTag = "a">({
   as,
+  render = true,
+
   className,
   onClick,
   ...props
 }: DropdownItemProps<Tag>) {
   const { popoverRef } = useDropdown();
   const As = (as ?? "a") as ElementType;
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <As
@@ -226,7 +254,10 @@ export function DropdownItem<Tag extends DropdownItemTag = "a">({
   );
 }
 
-export type DropdownItemProps<Tag extends DropdownItemTag = "a"> = PolymorphicProps<Tag>;
+export type DropdownItemProps<Tag extends DropdownItemTag = "a"> = PolymorphicProps<
+  Tag,
+  { render?: boolean }
+>;
 
 type DropdownItemTag = "a" | "button";
 

@@ -5,6 +5,9 @@ import { Image, type ImageProps } from "../media/Image";
 import type { HeadingTag } from "../typography/Heading";
 
 /**
+ * A person: photo, name and a short description side by side. For testimonials, authors and team
+ * members.
+ *
  * @props `variant`, `as`, `render`
  *
  * @example
@@ -26,7 +29,7 @@ export function Avatar<Tag extends ElementType = "div">({
   children,
   ...props
 }: AvatarProps<Tag>) {
-  const As = as ?? "div";
+  const As: ElementType = as ?? "div";
 
   if (!render) {
     return null;
@@ -47,25 +50,68 @@ export type AvatarProps<Tag extends ElementType = "div"> = PolymorphicProps<
   }
 >;
 
-export function AvatarImage(props: ImageProps) {
-  return <Image {...props} className={clsx("avatar-image", props.className)} />;
+/**
+ * The photo, square with rounded corners.
+ *
+ * @props all `Image` props
+ */
+export function AvatarImage({ className, ...props }: AvatarImageProps) {
+  return <Image className={clsx("avatar-image", className)} {...props} />;
 }
 
-export function AvatarContent(props: ComponentPropsWithRef<"hgroup">) {
-  return <hgroup {...props} className={clsx("avatar-content", props.className)} />;
+export type AvatarImageProps = ImageProps;
+
+/**
+ * Groups the name and the description next to the photo (an `<hgroup>`).
+ *
+ * @props `render`
+ */
+export function AvatarContent({ render = true, className, ...props }: AvatarContentProps) {
+  if (!render) {
+    return null;
+  }
+
+  return <hgroup className={clsx("avatar-content", className)} {...props} />;
 }
 
-export function AvatarTitle({
-  as: As,
-  className,
-  ...props
-}: ComponentPropsWithRef<"h2"> & { as: HeadingTag }) {
+export type AvatarContentProps = ComponentPropsWithRef<"hgroup"> & {
+  render?: boolean;
+};
+
+/**
+ * The person's name. `as` sets the heading level.
+ *
+ * @props `as`, `render`
+ */
+export function AvatarTitle({ as: As, render = true, className, ...props }: AvatarTitleProps) {
+  if (!render) {
+    return null;
+  }
+
   return <As className={clsx("avatar-title", className)} {...props} />;
 }
 
-export function AvatarDescription(props: ComponentPropsWithRef<"p">) {
-  return <p {...props} className={clsx("avatar-description", props.className)} />;
+export type AvatarTitleProps = ComponentPropsWithRef<"h2"> & {
+  as: HeadingTag;
+  render?: boolean;
+};
+
+/**
+ * A short line under the name, for example the person's role.
+ *
+ * @props `render`
+ */
+export function AvatarDescription({ render = true, className, ...props }: AvatarDescriptionProps) {
+  if (!render) {
+    return null;
+  }
+
+  return <p className={clsx("avatar-description", className)} {...props} />;
 }
+
+export type AvatarDescriptionProps = ComponentPropsWithRef<"p"> & {
+  render?: boolean;
+};
 
 css`
   @layer components {
@@ -87,7 +133,7 @@ css`
       .avatar-content {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        row-gap: var(--sp-1);
 
         inline-size: 100%;
         max-inline-size: 24ch;
@@ -107,7 +153,7 @@ css`
       &[data-variant="small"],
       &[data-variant="small-center"] {
         .avatar-image {
-          --_radius: 0.75rem;
+          --_radius: var(--radius-sm);
           max-inline-size: 4.5rem;
         }
 

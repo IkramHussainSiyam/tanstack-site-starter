@@ -4,6 +4,9 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
+ * A row that wraps. `base` (the default) is a plain row. The `button-wrap` variants add a top margin above
+ * a row of buttons, and `button-wrap-full-sm` stacks and stretches them on small screens.
+ *
  * @props `variant`, `rowGap`, `colGap`, `margin`, `as`, `render`
  *
  * @example
@@ -14,7 +17,7 @@ import type { ElementType } from "react";
  * </HStack>
  */
 export function HStack<Tag extends ElementType = "div">({
-  variant,
+  variant = "base",
   rowGap,
   colGap,
   margin,
@@ -65,7 +68,7 @@ type ButtonWrapProps = {
 };
 
 type DefaultVariantProps = {
-  variant: "base";
+  variant?: "base";
   margin?: never;
 };
 

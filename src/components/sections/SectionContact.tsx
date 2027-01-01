@@ -20,6 +20,11 @@ import {
 import site from "#/utils/site";
 import { type SubmitEvent, useState } from "react";
 
+/**
+ * The contact page: intro text on the left, a form on the right. The form posts to Formspree
+ * (`site.contactFormAction`). Without JavaScript it is a normal form post; with JavaScript it
+ * sends in the background and shows a success or error message.
+ */
 export function SectionContact() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
 

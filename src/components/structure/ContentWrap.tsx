@@ -4,6 +4,8 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
+ * Lines up a block of text and buttons: start, center or end, set per screen size.
+ *
  * @props `alignment`, `as`, `render`
  *
  * @example

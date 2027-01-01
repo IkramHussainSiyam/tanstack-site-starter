@@ -37,7 +37,7 @@ export function Button<Tag extends ButtonTag = "a">({
   }
 
   return (
-    <As className={clsx("button", className)} data-variant={variant} {...props}>
+    <As className={clsx("button-component", className)} data-variant={variant} {...props}>
       {children}
     </As>
   );
@@ -61,15 +61,17 @@ export type ButtonTag = "a" | "button";
  * The arrow used in all buttons. Works in `Button` and `ButtonLink`.
  * For a different icon, use `Icon`.
  *
- * @props `size`, `ratio`, `render`
+ * @props all `Icon` props except `children`
  */
-export function ButtonIcon(props: Omit<IconProps, "children">) {
+export function ButtonIcon(props: ButtonIconProps) {
   return (
     <Icon as="span" {...props}>
       <LuArrowUpRight />
     </Icon>
   );
 }
+
+export type ButtonIconProps = Omit<IconProps, "children">;
 
 // -----------------------------
 //  Button Link
@@ -90,7 +92,7 @@ export const ButtonLink = createLink(Button);
 
 css`
   @layer components {
-    .button {
+    .button-component {
       position: relative;
 
       display: inline-flex;
@@ -106,7 +108,7 @@ css`
       text-align: center;
       text-decoration: none;
 
-      border: 1px solid transparent;
+      border: var(--border-w-1) solid transparent;
       border-radius: var(--radius-round);
 
       transition: 200ms ease;

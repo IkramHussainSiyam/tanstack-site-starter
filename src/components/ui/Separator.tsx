@@ -3,17 +3,20 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
- * @props `variant` `direction` `render` `as`
+ * A thin line between blocks of content, horizontal (`x`) or vertical (`y`), with space around it.
+ * An `<hr>` by default, so screen readers announce a break. Use `as="div"` for a purely visual line.
+ *
+ * @props `variant`, `direction`, `as`, `render`
  */
-export default function Separator<Tag extends ElementType = "hr">({
-  variant,
-  direction,
+export function Separator<Tag extends ElementType = "hr">({
+  variant = "md",
+  direction = "x",
   as,
   render = true,
 
   className,
   ...props
-}: Props<Tag>) {
+}: SeparatorProps<Tag>) {
   const As: ElementType = as ?? "hr";
 
   if (!render) {
@@ -30,11 +33,13 @@ export default function Separator<Tag extends ElementType = "hr">({
   );
 }
 
-type Props<Tag extends ElementType = "hr"> = PolymorphicProps<
+export type SeparatorProps<Tag extends ElementType = "hr"> = PolymorphicProps<
   Tag,
   {
-    variant: "default" | "lg" | "sm";
-    direction: "x" | "y";
+    /** The space around the line. Default: `md` */
+    variant?: "sm" | "md" | "lg";
+    /** `x` is a horizontal line, `y` a vertical one. Default: `x` */
+    direction?: "x" | "y";
     render?: boolean;
   }
 >;
@@ -56,7 +61,7 @@ css`
         margin-inline: var(--_space-around);
       }
 
-      &[data-variant="default"] {
+      &[data-variant="md"] {
         --_space-around: var(--sp-5);
       }
 

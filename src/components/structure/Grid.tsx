@@ -4,6 +4,8 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
+ * A grid. Set `colCount` per screen size, or let it fit as many `colsWidth` columns as there is room for.
+ *
  * @props `variant`, `colsWidth`, `maxCols`, `colCount`, `rowGap`, `colGap`, `as`, `render`
  *
  * @example

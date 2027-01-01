@@ -4,6 +4,8 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
+ * A small label for tags, categories or status. Use `BadgeLink` when it links to a page.
+ *
  * @props `variant`, `as`, `render`
  */
 export function Badge<Tag extends BadgeTag = "p">({

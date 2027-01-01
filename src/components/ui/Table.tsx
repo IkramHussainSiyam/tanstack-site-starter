@@ -137,7 +137,6 @@ export type TableCellProps = Omit<ComponentPropsWithRef<"td">, "align"> & {
   render?: boolean;
 };
 
-
 /**
  * A short description, shown below the table.
  *

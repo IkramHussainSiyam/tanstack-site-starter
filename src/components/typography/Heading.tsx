@@ -4,6 +4,8 @@ import clsx from "clsx";
 import type { ComponentPropsWithRef } from "react";
 
 /**
+ * A heading. `as` sets the level for screen readers; `textStyle` sets how big it looks.
+ *
  * @props `as`, `textStyle`, `maxWidth`, `margin`, `highlightBold`, `render`
  */
 export function Heading({

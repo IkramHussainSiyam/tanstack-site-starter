@@ -9,9 +9,10 @@ import { ContentWrap, type ContentWrapProps } from "./ContentWrap";
 import { HStack, type HStackProps } from "./HStack";
 
 /**
- * Hidden from screen readers. For an card-only button or link, add `aria-label` to that button or link.
+ * A bordered box for one item: a post, a service, a person. Build it from the parts below,
+ * in any order. An `<article>` by default.
  *
- * @props `variant`, `as`, `render`
+ * @props `as`, `render`
  *
  * @example
  * // --- Anatomy ---
@@ -30,12 +31,10 @@ import { HStack, type HStackProps } from "./HStack";
  * </Card>
  */
 export function Card<Tag extends ElementType = "article">({
-  variant,
   as,
   render = true,
 
   className,
-  style,
   children,
   ...props
 }: CardProps<Tag>) {
@@ -46,25 +45,29 @@ export function Card<Tag extends ElementType = "article">({
   }
 
   return (
-    <As className={clsx("card-component", className)} data-variant={variant} {...props}>
+    <As className={clsx("card-component", className)} {...props}>
       {children}
     </As>
   );
 }
 
-type CardProps<Tag extends ElementType = "article"> = PolymorphicProps<
+export type CardProps<Tag extends ElementType = "article"> = PolymorphicProps<
   Tag,
   {
-    variant?: "base";
     render?: boolean;
   }
 >;
 
-export function CardIcon({
-  withWrap,
-  className,
-  ...props
-}: IconProps<IconTag> & { withWrap?: boolean }) {
+/**
+ * An icon at the top of the card. `withWrap` puts it in a padded box.
+ *
+ * @props `withWrap`, and all `Icon` props
+ */
+export function CardIcon({ withWrap, render = true, className, ...props }: CardIconProps) {
+  if (!render) {
+    return null;
+  }
+
   if (withWrap) {
     return (
       <div className="card-icon-wrap">
@@ -76,29 +79,79 @@ export function CardIcon({
   return <Icon className={clsx("card-icon", className)} {...props} />;
 }
 
-export function CardImage(props: ImageProps) {
-  return <Image {...props} className={clsx("card-image", props.className)} />;
+export type CardIconProps = IconProps<IconTag> & {
+  /** Puts the icon in a padded box. */
+  withWrap?: boolean;
+};
+
+/**
+ * The card's image, with the card's rounded corners.
+ *
+ * @props all `Image` props
+ */
+export function CardImage({ className, ...props }: CardImageProps) {
+  return <Image className={clsx("card-image", className)} {...props} />;
 }
 
-export function CardContent<Tag extends ElementType = "div">(props: ContentWrapProps<Tag>) {
+export type CardImageProps = ImageProps;
+
+/**
+ * Wraps the text of the card: `CardText`, `CardTitle` and `CardDescription`.
+ *
+ * @props all `ContentWrap` props
+ */
+export function CardContent<Tag extends ElementType = "div">(props: CardContentProps<Tag>) {
+  // Polymorphic props can't be destructured without TypeScript losing the tag's props
   return <ContentWrap {...props} className={clsx("card-content", props.className)} />;
 }
 
-export function CardTitle(props: HeadingProps) {
-  return <Heading {...props} className={clsx("card-title", props.className)} />;
+export type CardContentProps<Tag extends ElementType = "div"> = ContentWrapProps<Tag>;
+
+/**
+ * The card's heading. `as` sets the level.
+ *
+ * @props all `Heading` props
+ */
+export function CardTitle({ className, ...props }: CardTitleProps) {
+  return <Heading className={clsx("card-title", className)} {...props} />;
 }
 
-export function CardDescription(props: Omit<TextProps, "as">) {
-  return <Text as="p" {...props} className={clsx("card-description", props.className)} />;
+export type CardTitleProps = HeadingProps;
+
+/**
+ * The paragraph under the title.
+ *
+ * @props all `Text` props except `as`
+ */
+export function CardDescription({ className, ...props }: CardDescriptionProps) {
+  return <Text as="p" className={clsx("card-description", className)} {...props} />;
 }
 
-export function CardText<Tag extends TextTag = "p">(props: TextProps<Tag>) {
+export type CardDescriptionProps = Omit<TextProps, "as">;
+
+/**
+ * Small text, for example a date or a category above the title.
+ *
+ * @props all `Text` props
+ */
+export function CardText<Tag extends TextTag = "p">(props: CardTextProps<Tag>) {
+  // Polymorphic props can't be destructured without TypeScript losing the tag's props
   return <Text {...props} className={clsx("card-text", props.className)} />;
 }
 
-export function CardActions<Tag extends ElementType = "div">(props: HStackProps<Tag>) {
+export type CardTextProps<Tag extends TextTag = "p"> = TextProps<Tag>;
+
+/**
+ * The buttons or links at the bottom of the card.
+ *
+ * @props all `HStack` props
+ */
+export function CardActions<Tag extends ElementType = "div">(props: CardActionsProps<Tag>) {
+  // Polymorphic props can't be destructured without TypeScript losing the tag's props
   return <HStack {...props} className={clsx("card-actions", props.className)} />;
 }
+
+export type CardActionsProps<Tag extends ElementType = "div"> = HStackProps<Tag>;
 
 css`
   @layer components {

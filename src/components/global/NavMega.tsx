@@ -2,7 +2,7 @@ import tssStarterImage from "#/assets/images/tss-starter-image.jpg?responsive";
 import { Link } from "@tanstack/react-router";
 import { useId } from "react";
 import { IoClose, IoMenu } from "react-icons/io5";
-import CardExample from "../cards/CardExample";
+import { CardExample } from "../cards/CardExample";
 import { Container } from "../structure/Container";
 import { HStack } from "../structure/HStack";
 import { ButtonLink } from "../ui/Button";
@@ -39,9 +39,15 @@ const industries = [
 /**
  * A second nav that shows `MegaMenu`: logo, a row of links and panel triggers, actions.
  * Below `lg` the row moves into a drawer, and panels slide in over it.
+ *
+ * @props `render`
  */
-export function NavMega() {
+export function NavMega({ render = true }: NavMegaProps) {
   const drawerId = useId();
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <header className="nav-mega-component">
@@ -139,6 +145,10 @@ export function NavMega() {
     </header>
   );
 }
+
+export type NavMegaProps = {
+  render?: boolean;
+};
 
 css`
   @layer components {

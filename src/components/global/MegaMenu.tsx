@@ -23,7 +23,7 @@ const HOVER_QUERY = "(hover: hover) and (width > 64em)";
  * Not ARIA `role="menu"`: that is for app menus and tells screen readers to expect arrow keys.
  * This is the disclosure pattern: buttons that show and hide a group of links.
  *
- * @props `duration`, `ease`, `openDelay`, `closeDelay`, `rowGap`, `colGap`
+ * @props `duration`, `ease`, `openDelay`, `closeDelay`, `rowGap`, `colGap`, `render`
  *
  * @example
  * // --- Anatomy ---
@@ -52,6 +52,7 @@ export function MegaMenu({
   closeDelay = 250,
   rowGap,
   colGap,
+  render = true,
 
   className,
   style,
@@ -101,6 +102,10 @@ export function MegaMenu({
     [],
   );
 
+  if (!render) {
+    return null;
+  }
+
   return (
     <MegaMenuContext value={{ openPanel, closePanels, openTimer, hoverOpened }}>
       <ul
@@ -134,6 +139,7 @@ export type MegaMenuProps = ComponentPropsWithRef<"ul"> & {
   rowGap?: Space;
   /** Space between items on desktop. Default: `6` */
   colGap?: Space;
+  render?: boolean;
 };
 
 const MegaMenuContext = createContext<MegaMenuContextValue | null>(null);
@@ -176,8 +182,12 @@ function canHover(event: PointerEvent) {
 /**
  * One item in the row: a `<li>`. Holds either a `MegaMenuLink`, or a `MegaMenuTrigger` and its
  * `MegaMenuPanel`. Hovering anywhere in it, panel included, keeps the panel open.
+ *
+ * @props `render`
  */
 export function MegaMenuItem({
+  render = true,
+
   className,
   onPointerEnter,
   onPointerLeave,
@@ -186,6 +196,10 @@ export function MegaMenuItem({
   const { openPanel, closePanels } = useMegaMenu();
   const id = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <MegaMenuItemContext value={{ panelId: `${id}panel`, triggerId: `${id}trigger`, panelRef }}>
@@ -205,14 +219,27 @@ export function MegaMenuItem({
   );
 }
 
-export type MegaMenuItemProps = ComponentPropsWithRef<"li">;
+export type MegaMenuItemProps = ComponentPropsWithRef<"li"> & {
+  render?: boolean;
+};
 
 // -----------------------------
 //  Mega Menu Trigger
 // -----------------------------
 
-/** The button that opens its item's panel. A chevron points down on desktop and right on mobile. */
-export function MegaMenuTrigger({ className, children, onClick, ...props }: MegaMenuTriggerProps) {
+/**
+ * The button that opens its item's panel. A chevron points down on desktop and right on mobile.
+ *
+ * @props `render`
+ */
+export function MegaMenuTrigger({
+  render = true,
+
+  className,
+  children,
+  onClick,
+  ...props
+}: MegaMenuTriggerProps) {
   const { openTimer, hoverOpened } = useMegaMenu();
   const { panelId, triggerId, panelRef } = useMegaMenuItem();
 
@@ -233,6 +260,10 @@ export function MegaMenuTrigger({ className, children, onClick, ...props }: Mega
     hoverOpened.current = null;
     // Browsers without `command` get the same from here
     if (!("command" in HTMLButtonElement.prototype)) panel.togglePopover();
+  }
+
+  if (!render) {
+    return null;
   }
 
   return (
@@ -258,7 +289,9 @@ export function MegaMenuTrigger({ className, children, onClick, ...props }: Mega
 export type MegaMenuTriggerProps = Omit<
   ComponentPropsWithRef<"button">,
   "type" | "command" | "commandfor"
->;
+> & {
+  render?: boolean;
+};
 
 // -----------------------------
 //  Mega Menu Panel
@@ -267,15 +300,23 @@ export type MegaMenuTriggerProps = Omit<
 /**
  * The popover. Put `MegaMenuGroups` and an optional `MegaMenuFeature` in it.
  * `title` shows in the mobile bar next to Back.
+ *
+ * @props `title`, `backLabel`, `render`
  */
 export function MegaMenuPanel({
   title,
   backLabel = "Back",
+  render = true,
+
   className,
   children,
   ...props
 }: MegaMenuPanelProps) {
   const { panelId, triggerId, panelRef } = useMegaMenuItem();
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <div
@@ -322,20 +363,31 @@ export type MegaMenuPanelProps = Omit<ComponentPropsWithRef<"div">, "popover" | 
   title?: ReactNode;
   /** Default: `Back` */
   backLabel?: string;
+  render?: boolean;
 };
 
 // -----------------------------
 //  Mega Menu Groups and Mega Menu Group
 // -----------------------------
 
-/** The columns of link groups. Fills the row and wraps; one column on mobile. */
+/**
+ * The columns of link groups. Fills the row and wraps; one column on mobile.
+ *
+ * @props `rowGap`, `colGap`, `render`
+ */
 export function MegaMenuGroups({
   rowGap,
   colGap,
+  render = true,
+
   className,
   style,
   ...props
 }: MegaMenuGroupsProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     <div
       className={clsx("mega-menu-groups", className)}
@@ -350,11 +402,27 @@ export type MegaMenuGroupsProps = ComponentPropsWithRef<"div"> & {
   rowGap?: Space;
   /** Default: `6` */
   colGap?: Space;
+  render?: boolean;
 };
 
-/** A titled list of links. Screen readers announce the title with the list. */
-export function MegaMenuGroup({ title, className, children, ...props }: MegaMenuGroupProps) {
+/**
+ * A titled list of links. Screen readers announce the title with the list.
+ *
+ * @props `title`, `render`
+ */
+export function MegaMenuGroup({
+  title,
+  render = true,
+
+  className,
+  children,
+  ...props
+}: MegaMenuGroupProps) {
   const id = useId();
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <div className={clsx("mega-menu-group", className)} {...props}>
@@ -376,6 +444,7 @@ export function MegaMenuGroup({ title, className, children, ...props }: MegaMenu
 
 export type MegaMenuGroupProps = Omit<ComponentPropsWithRef<"div">, "title"> & {
   title: ReactNode;
+  render?: boolean;
 };
 
 // -----------------------------
@@ -385,13 +454,21 @@ export type MegaMenuGroupProps = Omit<ComponentPropsWithRef<"div">, "title"> & {
 /**
  * A link in a group, in its own `<li>`. Clicking it closes the panel, and the drawer on mobile.
  * For pages on this site use `MegaMenuGroupLink`.
+ *
+ * @props `render`, and all `a` props
  */
 export function MegaMenuGroupAnchor({
+  render = true,
+
   className,
   children,
   onClick,
   ...props
-}: ComponentPropsWithRef<"a">) {
+}: MegaMenuGroupAnchorProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     <li>
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a link; href comes through props */}
@@ -408,6 +485,10 @@ export function MegaMenuGroupAnchor({
   );
 }
 
+export type MegaMenuGroupAnchorProps = ComponentPropsWithRef<"a"> & {
+  render?: boolean;
+};
+
 /** `MegaMenuGroupAnchor` with TanStack Router's `Link` props (`to`, `params` and more). */
 export const MegaMenuGroupLink = createLink(MegaMenuGroupAnchor);
 
@@ -415,10 +496,27 @@ export const MegaMenuGroupLink = createLink(MegaMenuGroupAnchor);
 //  Mega Menu Feature
 // -----------------------------
 
-/** The side slot of a panel: a card, a CTA or anything else. Moves under the groups on mobile. */
-export function MegaMenuFeature({ className, ...props }: ComponentPropsWithRef<"div">) {
+/**
+ * The side slot of a panel: a card, a CTA or anything else. Moves under the groups on mobile.
+ *
+ * @props `render`
+ */
+export function MegaMenuFeature({
+  render = true,
+
+  className,
+  ...props
+}: MegaMenuFeatureProps) {
+  if (!render) {
+    return null;
+  }
+
   return <div className={clsx("mega-menu-feature", className)} {...props} />;
 }
+
+export type MegaMenuFeatureProps = ComponentPropsWithRef<"div"> & {
+  render?: boolean;
+};
 
 // -----------------------------
 //  Mega Menu Anchor and Mega Menu Link
@@ -427,13 +525,21 @@ export function MegaMenuFeature({ className, ...props }: ComponentPropsWithRef<"
 /**
  * A plain link in the row, next to the triggers. Closes the mobile drawer on click.
  * For pages on this site use `MegaMenuLink`.
+ *
+ * @props `render`, and all `a` props
  */
 export function MegaMenuAnchor({
+  render = true,
+
   className,
   children,
   onClick,
   ...props
-}: ComponentPropsWithRef<"a">) {
+}: MegaMenuAnchorProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a link; href comes through props
     <a
@@ -447,6 +553,10 @@ export function MegaMenuAnchor({
     </a>
   );
 }
+
+export type MegaMenuAnchorProps = ComponentPropsWithRef<"a"> & {
+  render?: boolean;
+};
 
 /** `MegaMenuAnchor` with TanStack Router's `Link` props (`to`, `params` and more). */
 export const MegaMenuLink = createLink(MegaMenuAnchor);

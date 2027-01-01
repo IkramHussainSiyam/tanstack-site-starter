@@ -22,7 +22,7 @@ import { Icon } from "../ui/Icon";
  * Uncontrolled by default. Pass `open` and `onOpenChange` to control it, for example to close it
  * after a form is sent.
  *
- * @props `open`, `defaultOpen`, `onOpenChange`
+ * @props `open`, `defaultOpen`, `onOpenChange`, `render`
  *
  * @example
  * // --- Anatomy ---
@@ -35,9 +35,20 @@ import { Icon } from "../ui/Icon";
  *   </DialogContent>
  * </Dialog>
  */
-export function Dialog({ open, defaultOpen, onOpenChange, children }: DialogProps) {
+export function Dialog({
+  open,
+  defaultOpen,
+  onOpenChange,
+  render = true,
+
+  children,
+}: DialogProps) {
   const id = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <DialogContext value={{ id, dialogRef, open, defaultOpen, onOpenChange }}>
@@ -53,6 +64,7 @@ export type DialogProps = {
   defaultOpen?: boolean;
   /** Runs on every open and close, including Escape and outside clicks. */
   onOpenChange?: (open: boolean) => void;
+  render?: boolean;
   children: ReactNode;
 };
 
@@ -81,7 +93,7 @@ function useDialog() {
  *
  * @props `variant`, and all `button` props
  */
-export function DialogTrigger({ onClick, ...props }: DialogButtonProps) {
+export function DialogTrigger({ onClick, ...props }: DialogTriggerProps) {
   const { id, dialogRef } = useDialog();
 
   return (
@@ -96,14 +108,14 @@ export function DialogTrigger({ onClick, ...props }: DialogButtonProps) {
   );
 }
 
-export type DialogButtonProps = Omit<ButtonProps<"button">, "as" | "command" | "commandfor">;
+export type DialogTriggerProps = Omit<ButtonProps<"button">, "as" | "command" | "commandfor">;
 
 /**
  * Closes the dialog. Takes all `Button` props.
  *
  * @props `variant`, and all `button` props
  */
-export function DialogClose({ onClick, ...props }: DialogButtonProps) {
+export function DialogClose({ onClick, ...props }: DialogCloseProps) {
   const { id, dialogRef } = useDialog();
 
   return (
@@ -118,6 +130,8 @@ export function DialogClose({ onClick, ...props }: DialogButtonProps) {
   );
 }
 
+export type DialogCloseProps = DialogTriggerProps;
+
 // -----------------------------
 //  Dialog Content
 // -----------------------------
@@ -129,7 +143,7 @@ export function DialogClose({ onClick, ...props }: DialogButtonProps) {
  * - Clicking outside closes it only with `closeOnOutsideClick`.
  * - `alert` is for confirmations: screen readers announce it as an alert, and it's `locked`.
  *
- * @props `size`, `animation`, `duration`, `ease`, `closeOnOutsideClick`, `locked`, `alert`, `closeButton`
+ * @props `size`, `animation`, `duration`, `ease`, `closeOnOutsideClick`, `locked`, `alert`, `closeButton`, `render`
  */
 export function DialogContent({
   size = "md",
@@ -140,6 +154,7 @@ export function DialogContent({
   alert = false,
   locked = alert,
   closeButton = !alert,
+  render = true,
 
   className,
   style,
@@ -196,6 +211,10 @@ export function DialogContent({
     if (!inside) dialog.close();
   }
 
+  if (!render) {
+    return null;
+  }
+
   return (
     // The click only catches backdrop clicks in older browsers; keyboard users have Escape
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
@@ -249,6 +268,7 @@ export type DialogContentProps = Omit<ComponentPropsWithRef<"dialog">, "open" | 
   alert?: boolean;
   /** The × in the corner. Default: true, false for `alert` */
   closeButton?: boolean;
+  render?: boolean;
 };
 
 // -----------------------------
@@ -256,7 +276,7 @@ export type DialogContentProps = Omit<ComponentPropsWithRef<"dialog">, "open" | 
 // -----------------------------
 
 /** Names the dialog for screen readers. An `h2` by default. */
-export function DialogTitle({ as = "h2", ...props }: Partial<HeadingProps>) {
+export function DialogTitle({ as = "h2", ...props }: DialogTitleProps) {
   const { id } = useDialog();
 
   return (
@@ -272,8 +292,10 @@ export function DialogTitle({ as = "h2", ...props }: Partial<HeadingProps>) {
   );
 }
 
+export type DialogTitleProps = Partial<HeadingProps>;
+
 /** Read out by screen readers when the dialog opens. */
-export function DialogDescription(props: Omit<TextProps, "as">) {
+export function DialogDescription(props: DialogDescriptionProps) {
   const { id } = useDialog();
 
   return (
@@ -287,6 +309,8 @@ export function DialogDescription(props: Omit<TextProps, "as">) {
     />
   );
 }
+
+export type DialogDescriptionProps = Omit<TextProps, "as">;
 
 /**
  * Browsers with the `command` attribute open and close the dialog themselves.

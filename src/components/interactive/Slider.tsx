@@ -25,7 +25,7 @@ import { Icon } from "../ui/Icon";
  *   <SliderTrack>
  *     <SliderSlide>...</SliderSlide>
  *   </SliderTrack>
- *   <HStack variant="base">
+ *   <HStack>
  *     <SliderPrev />
  *     <SliderDots />
  *     <SliderNext />
@@ -248,8 +248,19 @@ function useSlider() {
 //  Slider Track and Slider Slide
 // -----------------------------
 
-/** Holds the slides. Keyboard users can focus it and scroll it with the arrow keys. */
-export function SliderTrack({ className, onPointerDown, onPointerUp, ...props }: SliderTrackProps) {
+/**
+ * Holds the slides. Keyboard users can focus it and scroll it with the arrow keys.
+ *
+ * @props `render`
+ */
+export function SliderTrack({
+  render = true,
+
+  className,
+  onPointerDown,
+  onPointerUp,
+  ...props
+}: SliderTrackProps) {
   const { trackId, trackRef, effect, prev, next } = useSlider();
   const startX = useRef<number | null>(null);
 
@@ -269,6 +280,10 @@ export function SliderTrack({ className, onPointerDown, onPointerUp, ...props }:
     else prev();
   }
 
+  if (!render) {
+    return null;
+  }
+
   return (
     <div
       ref={trackRef}
@@ -285,10 +300,25 @@ export function SliderTrack({ className, onPointerDown, onPointerUp, ...props }:
   );
 }
 
-export type SliderTrackProps = ComponentPropsWithRef<"div">;
+export type SliderTrackProps = ComponentPropsWithRef<"div"> & {
+  render?: boolean;
+};
 
-/** One slide. Put anything inside. */
-export function SliderSlide({ className, ...props }: ComponentPropsWithRef<"div">) {
+/**
+ * One slide. Put anything inside.
+ *
+ * @props `render`
+ */
+export function SliderSlide({
+  render = true,
+
+  className,
+  ...props
+}: SliderSlideProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     <div
       role="group"
@@ -299,13 +329,32 @@ export function SliderSlide({ className, ...props }: ComponentPropsWithRef<"div"
   );
 }
 
+export type SliderSlideProps = ComponentPropsWithRef<"div"> & {
+  render?: boolean;
+};
+
 // -----------------------------
 //  Slider Prev, Slider Next and Slider Dots
 // -----------------------------
 
-/** Round arrow button. `children` replace the icon. Disabled at the start, unless `loop`. */
-export function SliderPrev({ className, children, onClick, ...props }: SliderButtonProps) {
+/**
+ * Round arrow button. `children` replace the icon. Disabled at the start, unless `loop`.
+ *
+ * @props `render`
+ */
+export function SliderPrev({
+  render = true,
+
+  className,
+  children,
+  onClick,
+  ...props
+}: SliderPrevProps) {
   const { trackId, canPrev, prev } = useSlider();
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <button
@@ -328,11 +377,28 @@ export function SliderPrev({ className, children, onClick, ...props }: SliderBut
   );
 }
 
-export type SliderButtonProps = ComponentPropsWithRef<"button">;
+export type SliderPrevProps = ComponentPropsWithRef<"button"> & {
+  render?: boolean;
+};
 
-/** Round arrow button. `children` replace the icon. Disabled at the end, unless `loop`. */
-export function SliderNext({ className, children, onClick, ...props }: SliderButtonProps) {
+/**
+ * Round arrow button. `children` replace the icon. Disabled at the end, unless `loop`.
+ *
+ * @props `render`
+ */
+export function SliderNext({
+  render = true,
+
+  className,
+  children,
+  onClick,
+  ...props
+}: SliderNextProps) {
   const { trackId, canNext, next } = useSlider();
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <button
@@ -355,9 +421,26 @@ export function SliderNext({ className, children, onClick, ...props }: SliderBut
   );
 }
 
-/** One dot per stop. With several slides per view there are fewer stops than slides. */
-export function SliderDots({ className, ...props }: ComponentPropsWithRef<"div">) {
+export type SliderNextProps = ComponentPropsWithRef<"button"> & {
+  render?: boolean;
+};
+
+/**
+ * One dot per stop. With several slides per view there are fewer stops than slides.
+ *
+ * @props `render`
+ */
+export function SliderDots({
+  render = true,
+
+  className,
+  ...props
+}: SliderDotsProps) {
   const { trackId, index, count, goTo } = useSlider();
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <div className={clsx("slider-dots", className)} {...props}>
@@ -375,6 +458,10 @@ export function SliderDots({ className, ...props }: ComponentPropsWithRef<"div">
     </div>
   );
 }
+
+export type SliderDotsProps = ComponentPropsWithRef<"div"> & {
+  render?: boolean;
+};
 
 /** Glides the track to `left` with GSAP. Loaded on first use, so pages without a click don't pay for it. */
 async function scrollTrack(track: HTMLElement, left: number, duration: number, ease: Ease) {

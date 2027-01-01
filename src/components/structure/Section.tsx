@@ -4,6 +4,8 @@ import clsx from "clsx";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
 /**
+ * A page section with vertical spacing and a color theme. `backgroundSlot` puts an image or video behind it.
+ *
  * @props `theme`, `spaceTop`, `spaceBottom`, `backgroundSlot`, `rowGap`, `render`
  */
 export function Section({

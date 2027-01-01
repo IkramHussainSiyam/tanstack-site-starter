@@ -9,7 +9,7 @@ export function SkipLink({ render = true }: SkipLinkProps) {
   }
 
   return (
-    <a href="#main" className="skip-link">
+    <a href="#main" className="skip-link-component">
       Skip to main content
     </a>
   );
@@ -20,8 +20,8 @@ export type SkipLinkProps = {
 };
 
 css`
-  @layer compositions {
-    .skip-link {
+  @layer components {
+    .skip-link-component {
       position: fixed;
       inset-block-start: var(--sp-2);
       inset-inline-start: var(--sp-2);

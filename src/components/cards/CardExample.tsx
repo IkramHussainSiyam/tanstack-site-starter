@@ -13,22 +13,28 @@ import { Badge } from "../ui/Badge";
 import { ButtonIcon, ButtonLink } from "../ui/Button";
 
 /**
- * Hidden from screen readers. For an card-only button or link, add `aria-label` to that button or link.
+ * An example of a finished card built from the `Card` parts: image, tags, title, text and a link.
+ * Copy it as a starting point for your own cards.
  *
- * @props `variant`, `as`, `render`
+ * @props `imageProps`, `tags`, `title`, `description`, `buttonText`, `buttonLink`, `render`
  */
-export default function CardExample({
+export function CardExample({
   imageProps,
   tags,
   title,
   description,
   buttonText,
   buttonLink,
-}: Props) {
+  render = true,
+}: CardExampleProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     <Card>
       <CardImage {...imageProps} />
-      <HStack as="ul" variant="base">
+      <HStack as="ul">
         {tags.map((tag) => (
           <Badge key={tag} as="li" variant="primary">
             {tag}
@@ -54,11 +60,12 @@ export default function CardExample({
   );
 }
 
-type Props = {
+export type CardExampleProps = {
   imageProps: ImageProps;
   tags: string[];
   title: string;
   description: string;
   buttonText: string;
   buttonLink: LinkProps["to"];
+  render?: boolean;
 };

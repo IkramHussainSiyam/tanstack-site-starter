@@ -28,10 +28,10 @@ export const Route = createFileRoute("/blogs/$blogSlug")({
       author: blog?.author,
       publishedTime: blog?.date,
     }),
-  component: RouteComponent,
+  component: BlogPost,
 });
 
-function RouteComponent() {
+function BlogPost() {
   const singleBlog = Route.useLoaderData();
 
   return (

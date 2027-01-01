@@ -10,7 +10,13 @@ import { Heading } from "#/components/typography/Heading";
 import { Text } from "#/components/typography/Text";
 import { ButtonIcon, ButtonLink } from "#/components/ui/Button";
 
-export default function SectionHomeHero({ eyebrow, title, description }: Props) {
+/**
+ * The home page's first section: eyebrow, headline, intro text, a button and the hero image.
+ * The text comes from `src/content/home-page.md`.
+ *
+ * @props `eyebrow`, `title`, `description`
+ */
+export function SectionHomeHero({ eyebrow, title, description }: SectionHomeHeroProps) {
   return (
     <Section>
       <Container variant="main">
@@ -40,13 +46,17 @@ export default function SectionHomeHero({ eyebrow, title, description }: Props) 
           </LayoutColumn>
         </Layout>
 
-        <Image src={tssStarterImage} alt="TanStack Site Starter Hero Image" priority />
+        <Image
+          src={tssStarterImage}
+          alt="TanStack Site Starter: build fast marketing websites with TanStack Start"
+          priority
+        />
       </Container>
     </Section>
   );
 }
 
-type Props = {
+export type SectionHomeHeroProps = {
   eyebrow: string;
   title: string;
   description: string;

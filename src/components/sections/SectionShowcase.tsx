@@ -42,7 +42,7 @@ import { Heading } from "#/components/typography/Heading";
 import { Text } from "#/components/typography/Text";
 import { Button } from "#/components/ui/Button";
 import { Form, FormInput } from "#/components/ui/Form";
-import Separator from "#/components/ui/Separator";
+import { Separator } from "#/components/ui/Separator";
 import { Hydrate } from "@tanstack/react-start";
 import { interaction, visible } from "@tanstack/react-start/hydration";
 import { type SubmitEvent, useState } from "react";
@@ -235,7 +235,7 @@ export function SectionShowcase() {
                     <DropdownItemLink to="/">Home</DropdownItemLink>
                     <DropdownItemLink to="/blogs">Blogs</DropdownItemLink>
                     <DropdownItemLink to="/contact">Contact</DropdownItemLink>
-                    <Separator variant="sm" direction="x" />
+                    <Separator variant="sm" />
                     <DropdownItem href="https://tanstack.com/start" target="_blank">
                       TanStack Start
                     </DropdownItem>
@@ -302,7 +302,7 @@ export function SectionShowcase() {
               variant="base"
               style={{ justifyContent: "space-between", alignItems: "center" }}>
               <SliderDots />
-              <HStack variant="base" colGap="2">
+              <HStack colGap="2">
                 <SliderPrev />
                 <SliderNext />
               </HStack>
@@ -325,7 +325,7 @@ export function SectionShowcase() {
                 </SliderSlide>
               ))}
             </SliderTrack>
-            <HStack variant="base" style={{ justifyContent: "center", alignItems: "center" }}>
+            <HStack style={{ justifyContent: "center", alignItems: "center" }}>
               <SliderPrev />
               <SliderDots />
               <SliderNext />

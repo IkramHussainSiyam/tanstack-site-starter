@@ -16,10 +16,16 @@ const links = [
 /**
  * Three columns: logo, links, actions. On small screens the links move into a menu.
  * The menu is a native popover, so the browser handles opening, Escape and outside clicks.
+ *
+ * @props `render`
  */
-export function Nav() {
+export function Nav({ render = true }: NavProps) {
   const menuId = useId();
   const menuRef = useRef<HTMLElement>(null);
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <header className="nav-component">
@@ -64,6 +70,10 @@ export function Nav() {
   );
 }
 
+export type NavProps = {
+  render?: boolean;
+};
+
 css`
   @layer components {
     .nav-component {
@@ -79,7 +89,7 @@ css`
       border-block-end: var(--border-w-1) solid var(--border-c-1);
       background-color: var(--nav-bg);
       color: var(--text-1);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(0.75rem);
     }
 
     .nav-container {

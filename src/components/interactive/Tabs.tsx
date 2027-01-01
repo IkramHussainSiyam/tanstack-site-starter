@@ -116,15 +116,47 @@ function useTabs() {
 //  Tabs List and Tabs Trigger
 // -----------------------------
 
-/** The row of tabs. Give it an `aria-label`. Scrolls sideways when the tabs don't fit. */
-export function TabsList({ className, ...props }: ComponentPropsWithRef<"div">) {
+/**
+ * The row of tabs. Give it an `aria-label`. Scrolls sideways when the tabs don't fit.
+ *
+ * @props `render`
+ */
+export function TabsList({
+  render = true,
+
+  className,
+  ...props
+}: TabsListProps) {
+  if (!render) {
+    return null;
+  }
+
   return <div role="tablist" className={clsx("tabs-list", className)} {...props} />;
 }
 
-/** @props `value`, and all `button` props */
-export function TabsTrigger({ value, className, onClick, ...props }: TabsTriggerProps) {
+export type TabsListProps = ComponentPropsWithRef<"div"> & {
+  render?: boolean;
+};
+
+/**
+ * One tab. Its `value` matches the `TabsPanel` it shows.
+ *
+ * @props `value`, `render`, and all `button` props
+ */
+export function TabsTrigger({
+  value,
+  render = true,
+
+  className,
+  onClick,
+  ...props
+}: TabsTriggerProps) {
   const { id, value: active, select } = useTabs();
   const selected = value === active;
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <button
@@ -146,14 +178,25 @@ export function TabsTrigger({ value, className, onClick, ...props }: TabsTrigger
 
 export type TabsTriggerProps = Omit<ComponentPropsWithRef<"button">, "value"> & {
   value: string;
+  render?: boolean;
 };
 
 // -----------------------------
 //  Tabs Panel
 // -----------------------------
 
-/** Hidden panels are `inert`, so their links and buttons can't be reached. */
-export function TabsPanel({ value, className, ...props }: TabsPanelProps) {
+/**
+ * The content for one tab. Hidden panels are `inert`, so their links and buttons can't be reached.
+ *
+ * @props `value`, `render`
+ */
+export function TabsPanel({
+  value,
+  render = true,
+
+  className,
+  ...props
+}: TabsPanelProps) {
   const { id, value: active, order } = useTabs();
   const selected = value === active;
   const position = selected
@@ -161,6 +204,10 @@ export function TabsPanel({ value, className, ...props }: TabsPanelProps) {
     : order.indexOf(value) < order.indexOf(active ?? "")
       ? "before"
       : "after";
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <div
@@ -177,6 +224,7 @@ export function TabsPanel({ value, className, ...props }: TabsPanelProps) {
 
 export type TabsPanelProps = ComponentPropsWithRef<"div"> & {
   value: string;
+  render?: boolean;
 };
 
 css`

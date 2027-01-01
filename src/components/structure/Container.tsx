@@ -4,6 +4,8 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
+ * Centers content and limits its width: `main` for pages, `article` for reading, `full` for edge to edge.
+ *
  * @props `variant`, `rowGap`, `as`, `render`
  */
 export function Container<Tag extends ElementType = "div">({

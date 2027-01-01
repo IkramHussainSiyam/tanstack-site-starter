@@ -3,6 +3,8 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
+ * Styles long-form HTML, such as a blog post body, without classes on each element.
+ *
  * @props `as`, `render`
  */
 export function Article<Tag extends ArticleTag = "article">({

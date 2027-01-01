@@ -300,7 +300,8 @@ const componentProps = {
           const body = context.sourceCode.getText(fn.body);
           const handsOn =
             restName !== undefined &&
-            new RegExp(`<[A-Z][\\w.]*[^>]*\\{\\.\\.\\.${restName}\\}`, "s").test(body);
+            // `=>` inside an attribute (an arrow function) doesn't end the tag
+            new RegExp(`<[A-Z][\\w.]*(?:=>|[^>])*\\{\\.\\.\\.${restName}\\}`, "s").test(body);
 
           if (!takesRender && !handsOn) {
             context.report({

@@ -3,27 +3,56 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 import { IoCheckmarkOutline } from "react-icons/io5";
 import { Icon } from "../ui/Icon";
 
-export function List(props: ListProps) {
-  return <ul {...props} className={clsx("list", props.className)} />;
+/**
+ * A list with an icon in front of each item, a checkmark by default.
+ *
+ * @props `render`
+ *
+ * @example
+ * // --- Anatomy ---
+ * <List>
+ *   <ListItem>...</ListItem>
+ *   <ListItem icon={<LuStar />}>...</ListItem>
+ * </List>
+ */
+export function List({ render = true, className, ...props }: ListProps) {
+  if (!render) {
+    return null;
+  }
+
+  return <ul className={clsx("list", className)} {...props} />;
 }
 
-type ListProps = ComponentPropsWithRef<"ul"> & {};
+export type ListProps = ComponentPropsWithRef<"ul"> & {
+  render?: boolean;
+};
 
-export function ListItem({ className, children, icon, ...props }: ListItemProps) {
+/**
+ * One item in a `List`.
+ *
+ * @props `icon`, `render`
+ */
+export function ListItem({ icon, render = true, className, children, ...props }: ListItemProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     <li className={clsx("list-item", className)} {...props}>
-      <Icon>{icon || <IoCheckmarkOutline />}</Icon>
+      <Icon>{icon ?? <IoCheckmarkOutline />}</Icon>
       {children}
     </li>
   );
 }
 
-type ListItemProps = ComponentPropsWithRef<"li"> & {
+export type ListItemProps = ComponentPropsWithRef<"li"> & {
+  /** Replaces the checkmark for this item. */
   icon?: ReactNode;
+  render?: boolean;
 };
 
 css`
-  @layer components {
+  @layer compositions {
     .list {
       display: flex;
       flex-direction: column;

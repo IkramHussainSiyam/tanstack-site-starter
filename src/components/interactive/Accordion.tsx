@@ -7,6 +7,8 @@ import { BiChevronDown } from "react-icons/bi";
 import { Icon } from "../ui/Icon";
 
 /**
+ * A stack of sections that open and close, built on `<details>`, so it works without JavaScript.
+ *
  * @props `variant`, `exclusive`, `duration`, `ease`, `iconTurn`, `rowGap`, `render`
  *
  * @example
@@ -119,15 +121,20 @@ export type AccordionItemProps = Omit<ComponentPropsWithRef<"details">, "open" |
  * Pass `icon` to change the chevron, or `icon={null}` to hide it.
  * When open, the icon turns by the accordion's `iconTurn`.
  *
- * @props `icon`
+ * @props `icon`, `render`
  */
 export function AccordionTrigger({
   icon = <BiChevronDown />,
+  render = true,
 
   className,
   children,
   ...props
 }: AccordionTriggerProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     <summary className={clsx("accordion-trigger", className)} {...props}>
       {children}
@@ -139,20 +146,39 @@ export function AccordionTrigger({
 
 export type AccordionTriggerProps = ComponentPropsWithRef<"summary"> & {
   icon?: ReactNode;
+  render?: boolean;
 };
 
 // -----------------------------
 //  Accordion Content
 // -----------------------------
 
-/** The part that opens. The inner `div` holds the padding, so it collapses too. */
-export function AccordionContent({ className, children, ...props }: ComponentPropsWithRef<"div">) {
+/**
+ * The part that opens. The inner `div` holds the padding, so it collapses too.
+ *
+ * @props `render`
+ */
+export function AccordionContent({
+  render = true,
+
+  className,
+  children,
+  ...props
+}: AccordionContentProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
     <div className={clsx("accordion-content", className)} {...props}>
       <div className="accordion-content-inner">{children}</div>
     </div>
   );
 }
+
+export type AccordionContentProps = ComponentPropsWithRef<"div"> & {
+  render?: boolean;
+};
 
 css`
   @layer components {

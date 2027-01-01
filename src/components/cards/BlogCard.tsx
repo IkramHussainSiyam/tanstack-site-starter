@@ -16,7 +16,7 @@ import { Badge } from "../ui/Badge";
  * A post in the blog list. The whole card is clickable: the title's link stretches over it,
  * so screen readers hear one link, not one per part.
  *
- * @props `slug`, `title`, `description`, `date`, `readingTime`, `tags`, `cover`, `coverAlt`
+ * @props `slug`, `title`, `description`, `date`, `readingTime`, `tags`, `cover`, `coverAlt`, `render`
  */
 export function BlogCard({
   slug,
@@ -27,9 +27,14 @@ export function BlogCard({
   tags,
   cover,
   coverAlt,
+  render = true,
 }: BlogCardProps) {
+  if (!render) {
+    return null;
+  }
+
   return (
-    <Card className="blog-card">
+    <Card className="blog-card-component">
       <CardImage
         src={cover}
         alt={coverAlt}
@@ -84,11 +89,12 @@ export type BlogCardProps = {
   tags: string[];
   cover: ResponsiveImage;
   coverAlt: string;
+  render?: boolean;
 };
 
 css`
   @layer components {
-    .blog-card {
+    .blog-card-component {
       justify-content: flex-start;
       transition: border-color 200ms ease;
 
@@ -119,7 +125,7 @@ css`
       }
     }
 
-    .blog-card:has(.blog-card-link:focus-visible) {
+    .blog-card-component:has(.blog-card-link:focus-visible) {
       outline: var(--focus-width) var(--focus-style) var(--text-1);
       outline-offset: calc(var(--focus-offset) * 1.75);
     }

@@ -1,4 +1,4 @@
-import SectionHomeHero from "#/components/sections/SectionHomeHero";
+import { SectionHomeHero } from "#/components/sections/SectionHomeHero";
 import { SectionShowcase } from "#/components/sections/SectionShowcase";
 import { getHomePageContent } from "#/content/content.functions";
 import { seo } from "#/utils/seo";

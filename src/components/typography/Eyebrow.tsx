@@ -4,6 +4,8 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
+ * The small label above a heading.
+ *
  * @props `margin`, `as`, `render`
  */
 export function Eyebrow<Tag extends EyebrowTag = "p">({

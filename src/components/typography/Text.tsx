@@ -4,6 +4,8 @@ import clsx from "clsx";
 import type { ElementType } from "react";
 
 /**
+ * Body text. `textStyle` sets the size; `highlightBold` colors `<strong>` text with `--text-highlight`.
+ *
  * @props `as`, `textStyle`, `maxWidth`, `margin`, `highlightBold`, `render`
  */
 export function Text<Tag extends TextTag = "p">({

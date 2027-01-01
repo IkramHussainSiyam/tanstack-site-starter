@@ -11,7 +11,7 @@ import { Icon } from "./Icon";
  * Every field brings its own label, hint and error.
  * `className` and `style` go on the wrapper, all other props go on the input itself.
  *
- * @props `rowGap`
+ * @props `rowGap`, `render`
  *
  * @example
  * // --- Anatomy ---
@@ -37,14 +37,14 @@ export function Form({ rowGap, render = true, className, style, ...props }: Form
 
   return (
     <form
-      className={clsx("form", className)}
+      className={clsx("form-component", className)}
       style={styles({ "--_row-gap": spaceValue(rowGap) }, style)}
       {...props}
     />
   );
 }
 
-type FormProps = ComponentPropsWithRef<"form"> & {
+export type FormProps = ComponentPropsWithRef<"form"> & {
   rowGap?: Space;
   render?: boolean;
 };
@@ -57,7 +57,7 @@ type FormProps = ComponentPropsWithRef<"form"> & {
  * `section` stacks a group of fields under a title.
  * `choices` puts radios or checkboxes in a row that wraps.
  *
- * @props `variant`, `label`, `labelVariant`, `hint`, `error`, `rowGap`, `colGap`
+ * @props `variant`, `label`, `labelVariant`, `hint`, `error`, `rowGap`, `colGap`, `render`
  */
 export function FormFieldset({
   variant,
@@ -67,6 +67,7 @@ export function FormFieldset({
   error,
   rowGap,
   colGap,
+  render = true,
 
   className,
   style,
@@ -75,6 +76,10 @@ export function FormFieldset({
   ...props
 }: FormFieldsetProps) {
   const messageId = useId();
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <fieldset
@@ -98,7 +103,7 @@ export function FormFieldset({
   );
 }
 
-type FormFieldsetProps = ComponentPropsWithRef<"fieldset"> &
+export type FormFieldsetProps = ComponentPropsWithRef<"fieldset"> &
   FormLabelProps &
   FormMessageProps & {
     variant: "section" | "choices";
@@ -110,6 +115,7 @@ type FormLabelProps = {
   label: ReactNode;
   /** `sr-only` hides the label, but screen readers still read it. */
   labelVariant?: "visible" | "sr-only";
+  render?: boolean;
 };
 
 type FormMessageProps = {
@@ -127,7 +133,7 @@ type FormMessageProps = {
  * For all text-like inputs, and `date`, `file`, `range`, `color`.
  * `children` show below the input, for example an `<output>` or a `<datalist>`.
  *
- * @props `label`, `labelVariant`, `hint`, `error`, and all `input` props
+ * @props `label`, `labelVariant`, `hint`, `error`, `render`, and all `input` props
  */
 export function FormInput({ type = "text", children, ...props }: FormInputProps) {
   return (
@@ -139,7 +145,7 @@ export function FormInput({ type = "text", children, ...props }: FormInputProps)
   );
 }
 
-type FormInputProps = Omit<ComponentPropsWithRef<"input">, "type"> &
+export type FormInputProps = Omit<ComponentPropsWithRef<"input">, "type"> &
   FormLabelProps &
   FormMessageProps & {
     name: string;
@@ -169,7 +175,9 @@ type InputType =
 // -----------------------------
 
 /**
- * @props `label`, `labelVariant`, `hint`, `error`, and all `textarea` props
+ * A multi-line text field with its label, hint and error. Four rows tall by default.
+ *
+ * @props `label`, `labelVariant`, `hint`, `error`, `render`, and all `textarea` props
  */
 export function FormTextarea({ rows = 4, ...props }: FormTextareaProps) {
   return (
@@ -180,7 +188,7 @@ export function FormTextarea({ rows = 4, ...props }: FormTextareaProps) {
   );
 }
 
-type FormTextareaProps = Omit<ComponentPropsWithRef<"textarea">, "children"> &
+export type FormTextareaProps = Omit<ComponentPropsWithRef<"textarea">, "children"> &
   FormLabelProps &
   FormMessageProps & { name: string };
 
@@ -191,7 +199,7 @@ type FormTextareaProps = Omit<ComponentPropsWithRef<"textarea">, "children"> &
 /**
  * `children` are the `<option>`s. Give the first one `value=""` to use it as a placeholder.
  *
- * @props `label`, `labelVariant`, `hint`, `error`, and all `select` props
+ * @props `label`, `labelVariant`, `hint`, `error`, `render`, and all `select` props
  */
 export function FormSelect({ children, ...props }: FormSelectProps) {
   return (
@@ -211,7 +219,7 @@ export function FormSelect({ children, ...props }: FormSelectProps) {
   );
 }
 
-type FormSelectProps = Omit<ComponentPropsWithRef<"select">, "multiple" | "size"> &
+export type FormSelectProps = Omit<ComponentPropsWithRef<"select">, "multiple" | "size"> &
   FormLabelProps &
   FormMessageProps & { name: string };
 
@@ -222,26 +230,31 @@ type FormSelectProps = Omit<ComponentPropsWithRef<"select">, "multiple" | "size"
 /**
  * Put related checkboxes in `<FormFieldset variant="choices">`.
  *
- * @props `label`, `hint`, `error`, and all `input` props
+ * @props `label`, `hint`, `error`, `render`, and all `input` props
  */
-export function FormCheckbox(props: FormChoiceProps) {
+export function FormCheckbox(props: FormCheckboxProps) {
   return <FormChoice type="checkbox" {...props} />;
 }
+
+export type FormCheckboxProps = FormChoiceProps;
 
 type FormChoiceProps = ComponentPropsWithRef<"input"> &
   FormMessageProps & {
     label: ReactNode;
     name: string;
+    render?: boolean;
   };
 
 /**
  * Always inside `<FormFieldset variant="choices">`. Radios with the same `name` are one group.
  *
- * @props `label`, `hint`, `error`, and all `input` props
+ * @props `label`, `hint`, `error`, `render`, and all `input` props
  */
-export function FormRadio(props: FormChoiceProps) {
+export function FormRadio(props: FormRadioProps) {
   return <FormChoice type="radio" {...props} />;
 }
+
+export type FormRadioProps = FormChoiceProps;
 
 // -----------------------------
 //  Shared parts, only used in this file
@@ -255,6 +268,7 @@ function FormField<TProps extends ControlProps>({
   error,
   control,
   after,
+  render = true,
 
   className,
   style,
@@ -262,6 +276,10 @@ function FormField<TProps extends ControlProps>({
 }: FormFieldProps<TProps>) {
   const autoId = useId();
   const id = props.id ?? autoId;
+
+  if (!render) {
+    return null;
+  }
 
   // TypeScript cannot see that `props` is still TProps after taking props out of it
   const inputProps = {
@@ -305,9 +323,22 @@ type FormFieldProps<TProps extends ControlProps> = TProps &
   };
 
 /** Control first, label next to it. */
-function FormChoice({ label, hint, error, className, style, ...props }: FormChoiceProps) {
+function FormChoice({
+  label,
+  hint,
+  error,
+  render = true,
+
+  className,
+  style,
+  ...props
+}: FormChoiceProps) {
   const autoId = useId();
   const id = props.id ?? autoId;
+
+  if (!render) {
+    return null;
+  }
 
   return (
     <div className={clsx("form-field", className)} style={style}>
@@ -375,7 +406,7 @@ function describedByIds(id: string, hint?: ReactNode, error?: ReactNode, describ
 
 css`
   @layer components {
-    .form {
+    .form-component {
       --_row-gap: var(--sp-5);
 
       display: flex;

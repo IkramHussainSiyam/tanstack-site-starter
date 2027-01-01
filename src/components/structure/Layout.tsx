@@ -76,9 +76,22 @@ type OtherProps = {
   reverse?: never;
 };
 
-export function LayoutColumn(props: ComponentPropsWithRef<"div">) {
-  return <div {...props} className={clsx("layout-column", props.className)} />;
+/**
+ * One of the two columns. Stacks its children and trims the outer margins of the first and last.
+ *
+ * @props `render`
+ */
+export function LayoutColumn({ render = true, className, ...props }: LayoutColumnProps) {
+  if (!render) {
+    return null;
+  }
+
+  return <div className={clsx("layout-column", className)} {...props} />;
 }
+
+export type LayoutColumnProps = ComponentPropsWithRef<"div"> & {
+  render?: boolean;
+};
 
 css`
   @layer compositions {
