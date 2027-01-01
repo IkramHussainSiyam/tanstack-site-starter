@@ -306,7 +306,7 @@ Rules:
 - [x] CSS linting / formating
 - [x] Fix what you find
 
-### Documentation & Scaffolding (§11)
+### ✅ Documentation & Scaffolding (§11)
 
 - All Docs by default for agents in AGENTS.md or Skills, and since it's on markdown, humans also understands, since were gonna build with Ai assistant this starter is designed for that but also humans can do that if they want
 
@@ -314,43 +314,12 @@ Rules:
   - Main modules & architectures like: image & font loading, content-collection, static rendering, etc.
   - Design system: tokens, components, patterns, etc.
 
-- (Optional) If possible make scaffolder e.g. `pnpm create tanstack-site-starter`
+### Scaffolding & Publish
 
-- Clean up & Publish
+- (Optional) If possible make scaffolder e.g. `pnpm create tanstack-site-starter`
   - Run `pnpm lint`, `pnpm check` and `pnpm build`
   - Follow the new client checklist from the start, as if it were a new project
 
-**Done when:** the starter is ready for the next client site.
-
-## Trial Website Project
-
-Make a 20 Page site with all you made
-
-> First Make: https://adhdsync-template.design.webflow.com/?legacyEditorMigrated=true
-> Then add more pages & collections: https://rosora-temp.design.webflow.com/?legacyEditorMigrated=true
-
-### Setup and hero (§12)
-
-- [ ] Pick a real Figma homepage
-- [ ] Set the tokens to match it, following the new client checklist
-- [ ] Build the hero
-
-### First half of the page
-
-- [ ] Build the next two or three sections
-- [ ] Write down every moment that feels awkward
-
-### Second half of the page
-
-- [ ] Build the remaining sections
-- [ ] Keep adding to your notes
-
-### Fix the system
-
-- [ ] Lighthouse mobile, on `pnpm build` then `pnpm preview`
-- [ ] Keyboard, 200% zoom, reduced motion
-- [ ] Chrome, Safari, Firefox and a real phone
-- [ ] Fix the awkward parts in the components, not on the page
-- [ ] Update the plan if a decision changed
-
-**Done when:** the homepage matches Figma and has no CSS in the page file.
+- formspree-id: I'll keep formspree cuz at least it can be tested but instruct agents and readme to give their own after 1-2 tests though i already added comments
+- name: as we discussed.
+- npm-acount: i have and try cli to access it (NOTE-TO-SELF: finish npm verification install in terminal and check if it works, give claude access)
