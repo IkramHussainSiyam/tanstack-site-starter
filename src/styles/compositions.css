@@ -29,6 +29,7 @@
 
 .text-style-display {
   --_margin: var(--display-margin);
+
   font-family: var(--display-ff);
   font-size: var(--display-fs);
   font-weight: var(--display-fw);
@@ -40,6 +41,7 @@
 
 .text-style-h1 {
   --_margin: var(--h1-margin);
+
   font-family: var(--h1-ff);
   font-size: var(--h1-fs);
   font-weight: var(--h1-fw);
@@ -51,6 +53,7 @@
 
 .text-style-h2 {
   --_margin: var(--h2-margin);
+
   font-family: var(--h2-ff);
   font-size: var(--h2-fs);
   font-weight: var(--h2-fw);
@@ -62,6 +65,7 @@
 
 .text-style-h3 {
   --_margin: var(--h3-margin);
+
   font-family: var(--h3-ff);
   font-size: var(--h3-fs);
   font-weight: var(--h3-fw);
@@ -73,6 +77,7 @@
 
 .text-style-h4 {
   --_margin: var(--h4-margin);
+
   font-family: var(--h4-ff);
   font-size: var(--h4-fs);
   font-weight: var(--h4-fw);
@@ -84,6 +89,7 @@
 
 .text-style-h5 {
   --_margin: var(--h5-margin);
+
   font-family: var(--h5-ff);
   font-size: var(--h5-fs);
   font-weight: var(--h5-fw);
@@ -95,6 +101,7 @@
 
 .text-style-h6 {
   --_margin: var(--h6-margin);
+
   font-family: var(--h6-ff);
   font-size: var(--h6-fs);
   font-weight: var(--h6-fw);
@@ -106,6 +113,7 @@
 
 .text-style-lg {
   --_margin: var(--text-lg-margin);
+
   font-family: var(--text-lg-ff);
   font-size: var(--text-lg-fs);
   font-weight: var(--text-lg-fw);
@@ -118,6 +126,7 @@
 body,
 .text-style-md {
   --_margin: var(--text-md-margin);
+
   font-family: var(--text-md-ff);
   font-size: var(--text-md-fs);
   font-weight: var(--text-md-fw);
@@ -129,6 +138,7 @@ body,
 
 .text-style-sm {
   --_margin: var(--text-sm-margin);
+
   font-family: var(--text-sm-ff);
   font-size: var(--text-sm-fs);
   font-weight: var(--text-sm-fw);

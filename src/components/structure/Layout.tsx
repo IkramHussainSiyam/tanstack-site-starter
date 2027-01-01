@@ -101,6 +101,7 @@ css`
       --_align: start;
       --_row-gap: var(--sp-8);
       --_col-gap: var(--sp-8);
+
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       row-gap: var(--_row-gap);

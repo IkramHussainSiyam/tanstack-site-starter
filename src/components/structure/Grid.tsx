@@ -88,6 +88,7 @@ css`
     .grid {
       --_row-gap: var(--site-gutter);
       --_col-gap: var(--site-gutter);
+
       display: grid;
       row-gap: var(--_row-gap);
       column-gap: var(--_col-gap);

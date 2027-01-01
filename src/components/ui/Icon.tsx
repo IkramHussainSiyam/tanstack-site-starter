@@ -63,6 +63,7 @@ css`
     .icon {
       --_size: 1rem;
       --_ratio: var(--ratio-1x1);
+
       display: flex;
       flex: none;
       align-items: center;

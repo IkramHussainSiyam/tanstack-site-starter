@@ -231,6 +231,14 @@ const config = {
     "declaration-block-no-duplicate-properties": [true, { ignore: ["consecutive-duplicates"] }],
     // Nested rules and @media keep the order they are written in: moving them could change which one wins
     "order/order": ["custom-properties", "declarations"],
+    // An empty line between the custom properties and the first property. Between properties,
+    // properties-order below sets the empty lines.
+    "declaration-empty-line-before": [
+      "always",
+      {
+        ignore: ["after-declaration", "after-comment", "first-nested", "inside-single-line-block"],
+      },
+    ],
     "order/properties-order": [
       [position, layout, box, typography, visual, motion, interaction],
       {

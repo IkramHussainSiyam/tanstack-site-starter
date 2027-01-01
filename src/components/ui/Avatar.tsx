@@ -124,6 +124,7 @@ css`
 
       .avatar-image {
         --_radius: var(--radius-sm);
+
         flex: 1;
         max-inline-size: 6rem;
         aspect-ratio: var(--ratio-1x1);
@@ -154,6 +155,7 @@ css`
       &[data-variant="small-center"] {
         .avatar-image {
           --_radius: var(--radius-sm);
+
           max-inline-size: 4.5rem;
         }
 

@@ -53,6 +53,7 @@ css`
   @layer compositions {
     .eyebrow {
       --_margin: var(--text-md-margin);
+
       margin-block-end: var(--_margin);
       letter-spacing: var(--ls-loose);
       text-transform: uppercase;
