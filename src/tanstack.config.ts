@@ -26,7 +26,7 @@ const tanstackConfig = {
       belongsInSitemap(page.path, html)
         ? undefined
         : { ...page, sitemap: { ...page.sitemap, exclude: true } },
-    // filter: ({ path }) => !isExcluded(path),
+    // To skip pages: filter: ({ path }) => !path.startsWith("/admin"),
   },
   sitemap: {
     enabled: true,
@@ -35,14 +35,3 @@ const tanstackConfig = {
 } satisfies TanStackConfig;
 
 export default tanstackConfig;
-
-// exclude pages that you don't want to pre-render
-// const excludedRoutes = ["/login", "/register", "/admin/*"];
-
-// function isExcluded(path: string) {
-//   return excludedRoutes.some((pattern) =>
-//     pattern.endsWith("/*")
-//       ? path === pattern.slice(0, -2) || path.startsWith(pattern.slice(0, -1))
-//       : path === pattern,
-//   );
-// }

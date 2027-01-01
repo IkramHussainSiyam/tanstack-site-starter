@@ -1,34 +1,124 @@
-Welcome to your new TanStack Start app!
+# TanStack Site Starter
 
-# Getting Started
+A starter for marketing websites on [TanStack Start](https://tanstack.com/start), hosted on Cloudflare Workers. Every page is prerendered to HTML at build time, interactive parts hydrate only when a visitor needs them, and images and fonts are optimized by the build.
 
-To run this application:
+It's built for teams that work with AI agents: the conventions are written down in [`AGENTS.md`](AGENTS.md) and checked by ESLint and Stylelint, so code from people and agents looks the same.
+
+## Getting started
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev      # http://localhost:4321
+pnpm build    # prerenders every page into dist/
+pnpm preview  # serves the build locally
+pnpm check    # TypeScript, ESLint, Stylelint and Prettier
+pnpm format   # fixes what can be fixed automatically
 ```
 
-# Building For Production
+Then set your site's name, URL, socials and contact form address in [`src/utils/site.ts`](src/utils/site.ts).
 
-To build this application for production:
+## Project layout
 
-```bash
-pnpm build
+| Path                       | What lives there                                                           |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `src/pages/`               | Routes (file-based). `home.tsx` and `*-home.tsx` are index pages           |
+| `src/components/`          | The design system: `structure/`, `typography/`, `ui/`, `interactive/`, ... |
+| `src/components/sections/` | Page sections built from the components                                    |
+| `src/styles/base.css`      | Design tokens: colors, spacing, type, radii, easing, themes                |
+| `src/content/`             | Markdown and YAML content, read through Content Collections                |
+| `src/utils/`               | `site.ts` (site settings), `seo.ts`, and shared helpers                    |
+| `src/assets/`              | Images, optimized at build time                                            |
+| `src/redirects/`           | The redirects plugin                                                       |
+| `src/tanstack.config.ts`   | Router, prerender and sitemap settings                                     |
+| `eslint/starter-plugin.js` | The ESLint rules that check the component conventions                      |
+| `.claude/skills/`          | Skills for agents, such as `add-pages-cms`                                 |
+
+## Pages and routing
+
+Routes are files in [`src/pages/`](src/pages/). `home.tsx` is `/`, and a file ending in `-home` is the index of its folder (`blogs/blogs-home.tsx` is `/blogs/`). `$blogSlug.tsx` is a dynamic segment. The route tree in `src/routeTree.gen.ts` is generated: don't edit it.
+
+Link to pages with TanStack Router's `Link`, or with a component's `...Link` version (`ButtonLink`, `BadgeLink`), which takes `to` and checks it against your routes:
+
+```tsx
+<ButtonLink to="/blogs/$blogSlug" params={{ blogSlug: post.slug }}>
+  Read more
+</ButtonLink>
 ```
 
-## Styling
+Every page is prerendered: the build starts at `/`, follows links, and writes each page to HTML, plus `sitemap.xml` and `robots.txt`. A page nothing links to isn't found, so link it from somewhere. To skip pages, add a `filter` to `prerender` in `src/tanstack.config.ts`.
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+## SEO
 
-### Removing Tailwind CSS
+Each route sets its tags with `seo()` from [`src/utils/seo.ts`](src/utils/seo.ts): title, description, canonical URL, Open Graph and Twitter tags, and optional JSON-LD.
 
-If you prefer not to use Tailwind CSS:
+```tsx
+export const Route = createFileRoute("/contact")({
+  head: ({ match }) => seo(match, { title: "Contact", description: "Tell us about your project." }),
+  component: Contact,
+});
+```
 
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
+`noindex: true` keeps a page out of search results and out of the sitemap. Articles take `type: "article"` with `publishedTime`, `modifiedTime` and `author`.
+
+## Components and styles
+
+Components are plain React with their CSS in the same file, in a `css\`\``block at the bottom. The build pulls the CSS out into one stylesheet, so there's no CSS-in-JS at runtime. The cascade layers are`reset, base, compositions, components, utils`.
+
+```tsx
+<Section theme="dark">
+  <Container variant="main">
+    <Heading as="h2">Our work</Heading>
+    <Grid variant="columns" colCount={{ base: 3, md: 1 }} rowGap="6" colGap="6">
+      ...
+    </Grid>
+  </Container>
+</Section>
+```
+
+- Only use the design tokens from [`src/styles/base.css`](src/styles/base.css): spacing (`--sp-*`), colors (`--text-*`, `--bg-*`), radii, easing. No hex colors and no `px`.
+- Props that take space use the token names: `rowGap="6"` is `var(--sp-6)`.
+- Sizes set per screen are desktop-first: `base` is the largest screen, and `lg`, `md` and `sm` override it as the screen gets smaller. `colCount={{ base: 3, md: 1 }}` is three columns, then one on tablets and phones.
+- Every component takes `render={false}` to hide it, which is handy for content toggles.
+- Open [`AGENTS.md`](AGENTS.md) before writing a component: it has the rules for files, props, docs and styles. `pnpm check` reports what doesn't follow them and how to fix it.
+
+The home page shows the components in use ([`SectionShowcase.tsx`](src/components/sections/SectionShowcase.tsx)).
+
+## Interactive components and hydration
+
+`Accordion`, `Dialog`, `Dropdown`, `Tabs`, `Slider` and `MegaMenu` are built on native HTML (`<details>`, `<dialog>`, `popover`, `command` buttons), so most of them already work before React loads.
+
+Wrap them in `<Hydrate>` to load their JavaScript only when it's needed:
+
+```tsx
+import { Hydrate } from "@tanstack/react-start";
+import { interaction, visible } from "@tanstack/react-start/hydration";
+
+<Hydrate when={visible()}>
+  <Slider>...</Slider>
+</Hydrate>
+
+<Hydrate when={interaction({ events: ["pointerenter", "focusin"] })}>
+  <Dialog>...</Dialog>
+</Hydrate>
+```
+
+Use it for things below the fold or that wait for a click. Leave out anything that must work as soon as the page loads, such as the navigation.
+
+## Content
+
+Content is Markdown and YAML in [`src/content/`](src/content/), validated with Zod through [Content Collections](https://www.content-collections.dev/) (`content-collections.ts`). There are three collections: `home-page`, `blogs` and `redirects`. Pages read them inside server functions, so the content stays out of the client bundle:
+
+```ts
+import { allBlogs } from "#content-collections";
+```
+
+A new blog post is a new `.md` file in `src/content/blogs/`. A wrong or missing field fails the build with the file name.
+
+To let a client edit content in a browser, an agent can run the `add-pages-cms` skill ([`.claude/skills/add-pages-cms`](.claude/skills/add-pages-cms)). It adds [Pages CMS](https://pagescms.org), a free Git-based CMS, on top of these collections.
+
+## Contact form
+
+[`SectionContact`](src/components/sections/SectionContact.tsx) posts to [Formspree](https://formspree.io). Create a form there and put its address in `contactFormAction` in `src/utils/site.ts`. Without JavaScript it's a normal form post. With JavaScript it sends in the background and shows a success or error message on the page.
 
 ## Images
 
@@ -218,16 +308,6 @@ Delete it from `families`, then delete its files from `src/assets/fonts` if it w
 - A wrong Google font name or a missing file stops the build.
 - Limit the width of big headings with `em`, such as `maxWidth="10em"`, and not `ch`. `ch` depends on the font, so lines can break differently until it loads.
 
-## Linting & Formatting
-
-This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
-
-```bash
-pnpm lint
-pnpm format
-pnpm check
-```
-
 ## Redirects
 
 Redirects live in one file, [`src/content/redirects.yaml`](src/content/redirects.yaml):
@@ -257,6 +337,19 @@ An invalid file or a broken rule fails the build; a chain or an unreachable rule
 
 **Pages CMS** (optional): add the `redirects` entry from `.claude/skills/add-pages-cms/assets/pages.yml` to `.pages.yml`. The client then edits Old URL / New URL / Type in a form, and the next deploy applies it.
 
+## Linting and formatting
+
+`pnpm check` runs everything, and agents run it before they finish (see `AGENTS.md`):
+
+| Tool       | Checks                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| TypeScript | Types, in strict mode                                                                            |
+| ESLint     | Code, accessibility, and the component conventions (`eslint/starter-plugin.js`)                  |
+| Stylelint  | CSS in `.css` files and in `css\`\`` blocks, and the order of properties (`stylelint.config.js`) |
+| Prettier   | Formatting                                                                                       |
+
+`pnpm format` sorts CSS properties, formats files and fixes what ESLint can. In VS Code, install the recommended extensions and they do the same on save.
+
 ## Deploy to Cloudflare Workers
 
 This project uses the Cloudflare Vite plugin (configured in `vite.config.ts`) and `wrangler.jsonc`:
@@ -269,150 +362,8 @@ For production env vars, run `wrangler secret put MY_VAR` for each secret listed
 
 KV, D1, R2, and Durable Object bindings are configured in `wrangler.jsonc` — see https://developers.cloudflare.com/workers/wrangler/configuration/.
 
-## Routing
+## Learn more
 
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "My App" },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-});
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from "@tanstack/react-start";
-
-const getServerTime = createServerFn({
-  method: "GET",
-}).handler(async () => {
-  return new Date().toISOString();
-});
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    getServerTime().then(setTime);
-  }, []);
-
-  return <div>Server time: {time}</div>;
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from "@tanstack/react-router";
-import { json } from "@tanstack/react-start";
-
-export const Route = createFileRoute("/api/hello")({
-  server: {
-    handlers: {
-      GET: () => json({ message: "Hello, World!" }),
-    },
-  },
-});
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from "@tanstack/react-router";
-
-export const Route = createFileRoute("/people")({
-  loader: async () => {
-    const response = await fetch("https://swapi.dev/api/people");
-    return response.json();
-  },
-  component: PeopleComponent,
-});
-
-function PeopleComponent() {
-  const data = Route.useLoaderData();
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  );
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+- [TanStack Start](https://tanstack.com/start) and [TanStack Router](https://tanstack.com/router)
+- [Content Collections](https://www.content-collections.dev/)
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/)
