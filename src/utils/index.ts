@@ -104,3 +104,15 @@ export function formatDate(isoDate: string, locale = "en-GB") {
     timeZone: "UTC",
   }).format(new Date(isoDate));
 }
+
+/**
+ * Closes the outermost open popover around `element`. Closing it also closes every popover
+ * opened inside it, so a link in a menu panel in a mobile drawer closes both.
+ */
+export function closeOuterPopover(element: HTMLElement) {
+  let outer: HTMLElement | null = null;
+  for (let el = element.parentElement; el; el = el.parentElement) {
+    if (el.matches("[popover]:popover-open")) outer = el;
+  }
+  outer?.hidePopover();
+}

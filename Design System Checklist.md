@@ -25,7 +25,7 @@
 
 ---
 
-## ✅ Phase 1: Foundation
+## ✅ Foundation
 
 ### ✅ Reset (#1)
 
@@ -109,7 +109,7 @@
 
 ---
 
-## ✅ Phase 2: Structure
+## ✅ Structure
 
 Add each component to `/style-guide` on the day you build it.
 
@@ -256,7 +256,7 @@ Add each component to `/style-guide` on the day you build it.
 
 ---
 
-## 🔁 Interactive components
+## ✅ Interactive components
 
 For each one: native HTML first, then React. Load the JavaScript only when needed.
 Make a sections in home page to showcase made components
@@ -270,16 +270,16 @@ Make a sections in home page to showcase made components
   - controlled state where needed, by default normal state, meaning if i use normally i can if i wanna controll state like close on form submission or other condition i can
   - Smooth scale reveal animation
   - ... Other needed features
-- [ ] Tabs
+- [x] Tabs
   - ... All needed features
   - Smooth slide fade out / in animation
-- [ ] Slider
+- [x] Slider
   - ... All needed features
   - Drag or swip in mobile
   - In pc only click on navigation or arrow keys or tab whatever you see fit for a site slider
   - Good primitives to control slider per view, e.g. `slidePerView={{ base: 3.5, lg: 2.5, sm: 1.2 }}` or whatever you see fit
   - Two built-in smooth animation, slide effect and fade effect
-- [ ] Dropdown
+- [x] Dropdown
   - ... All needed features
   - Open on click or hover i can choose with prop
   - Smooth animation
