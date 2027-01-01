@@ -41,3 +41,19 @@ export type PolymorphicProps<
 > = TOwnProps &
   (TAs extends "required" ? { as: Tag } : { as?: Tag }) &
   Omit<ComponentPropsWithRef<Tag>, keyof TOwnProps | "as">;
+
+// The Invoker Commands API: a button opens or closes a <dialog> or popover without JavaScript.
+// React passes the attributes through, but its types don't list them yet.
+declare module "react" {
+  interface ButtonHTMLAttributes<T> {
+    command?:
+      | "show-modal"
+      | "close"
+      | "request-close"
+      | "show-popover"
+      | "hide-popover"
+      | "toggle-popover"
+      | `--${string}`;
+    commandfor?: string;
+  }
+}

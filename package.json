@@ -46,7 +46,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "fontless": "^1.4.1",
     "prettier": "^3.10.3",
-    "typescript": "^7.1.2",
+    "typescript": "^6.0.3",
     "vite": "^8.4.6",
     "vite-imagetools": "^12.0.2",
     "wrangler": "^4.177.0"
