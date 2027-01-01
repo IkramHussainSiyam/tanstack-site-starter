@@ -1,5 +1,6 @@
 import { SectionHomeHero } from "#/components/sections/SectionHomeHero";
 import { SectionShowcase } from "#/components/sections/SectionShowcase";
+import { SectionShowcaseUi } from "#/components/sections/SectionShowcaseUi";
 import { getHomePageContent } from "#/content/content.functions";
 import { seo } from "#/utils/seo";
 import { createFileRoute } from "@tanstack/react-router";
@@ -17,6 +18,7 @@ function Home() {
     <>
       <SectionHomeHero {...homePageContent} />
       <SectionShowcase />
+      <SectionShowcaseUi />
     </>
   );
 }
