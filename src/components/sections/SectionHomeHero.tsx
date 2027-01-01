@@ -18,7 +18,7 @@ import { Image } from "#/components/ui/Image";
  */
 export function SectionHomeHero({ eyebrow, title, description }: SectionHomeHeroProps) {
   return (
-    <Section>
+    <Section spaceBottom="sitemargin">
       <Container variant="main">
         <Layout variant="apart">
           <LayoutColumn>
