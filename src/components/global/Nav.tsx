@@ -25,7 +25,7 @@ export function Nav() {
     <header className="nav-component">
       <Container variant="main" className="nav-container">
         <Link to="/" className="nav-logo" aria-label="Home">
-          <Logo variant="base" />
+          <Logo />
         </Link>
 
         <nav ref={menuRef} id={menuId} className="nav-menu" aria-label="Main" popover="auto">

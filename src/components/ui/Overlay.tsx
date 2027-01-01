@@ -3,18 +3,20 @@ import clsx from "clsx";
 import type { ComponentPropsWithRef } from "react";
 
 /**
- * @props `variant` `strength` `render`
+ * A dark layer over an image or video, so text on top stays readable. Put it inside an element
+ * with `position: relative`, after the media. Screen readers skip it.
+ *
+ * @props `variant`, `strength`, `render`
  */
-export default function Overlay({
-  variant = "default",
+export function Overlay({
+  variant = "solid",
   strength,
   render = true,
 
   className,
   style,
-
-  ...rest
-}: Props) {
+  ...props
+}: OverlayProps) {
   if (!render) {
     return null;
   }
@@ -23,40 +25,44 @@ export default function Overlay({
     <div
       className={clsx("overlay-component", className)}
       data-variant={variant}
-      style={styles({ "--_strength": strength! > 0 && `${strength}%` }, style)}
+      style={styles({ "--_strength": strength !== undefined && `${strength}%` }, style)}
       aria-hidden="true"
-      {...rest}
+      {...props}
     />
   );
 }
 
-type Props = Omit<ComponentPropsWithRef<"div">, "children"> & {
-  variant: Variant;
+export type OverlayProps = Omit<ComponentPropsWithRef<"div">, "children"> & {
+  /** `solid` darkens evenly, `gradient` darkens toward the bottom. Default: `solid` */
+  variant?: "solid" | "gradient";
+  /** How dark, in percent, 0 to 100. Default: 30 for `solid`, 60 for `gradient` */
   strength?: number;
   render?: boolean;
 };
-
-type Variant = "default" | "gradient";
 
 css`
   @layer components {
     .overlay-component {
       --_strength: 30%;
-      position: absolute;
-      inset: 0%;
 
-      inline-size: 100%;
-      block-size: 100%;
+      position: absolute;
+      inset: 0;
 
       pointer-events: none;
       -webkit-user-select: none;
       user-select: none;
 
-      &[data-variant="default"] {
+      &[data-variant="solid"] {
         background-color: color-mix(in srgb, black var(--_strength), transparent);
       }
+
       &[data-variant="gradient"] {
-        background-image: linear-gradient(transparent, #0000009b 85%);
+        --_strength: 60%;
+
+        background-image: linear-gradient(
+          transparent,
+          color-mix(in srgb, black var(--_strength), transparent) 85%
+        );
       }
     }
   }

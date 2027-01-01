@@ -38,7 +38,21 @@ export type BadgeProps<Tag extends BadgeTag = "p"> = PolymorphicProps<
 
 type BadgeTag = "p" | "li" | "a" | "span" | "div";
 
-export const BadgeLink = createLink(Badge);
+/** `Badge` as an `<a>`, so `createLink` has a real link to render. */
+function BadgeAnchor({ children, ...props }: BadgeProps<"a">) {
+  return (
+    <Badge {...props} as="a">
+      {children}
+    </Badge>
+  );
+}
+
+/**
+ * A `Badge` that links to a page on this site. `to` and `params` are type-checked.
+ *
+ * @props `variant`, `render`, and all `Link` props
+ */
+export const BadgeLink = createLink(BadgeAnchor);
 
 css`
   @layer components {

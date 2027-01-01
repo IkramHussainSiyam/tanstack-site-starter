@@ -32,29 +32,20 @@ const columns = [
       { label: "Cloudflare Workers", href: "https://workers.cloudflare.com" },
     ],
   },
-  {
-    title: "Social",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/IkramHussainSiyam",
-      },
-      {
-        label: "Facebook",
-        href: "https://www.facebook.com/IkramHussainSiyam",
-      },
-      {
-        label: "X / Twitter",
-        href: "https://x.com/IkramHussain30",
-      },
-    ],
-  },
+  { title: "Social", links: site.socials },
 ] as const;
 
-/** The big word at the bottom. For a longer name use a smaller `fontSize`, for a shorter one a bigger. */
-const wordmark = { text: "TanStack", fontSize: 220 };
+/**
+ * The site footer: link columns, the copyright line and a big wordmark.
+ * The links are in `columns` above; the social links, credit and wordmark come from `site.ts`.
+ *
+ * @props `render`
+ */
+export function Footer({ render = true }: FooterProps) {
+  if (!render) {
+    return null;
+  }
 
-export function Footer() {
   return (
     <footer className="footer-component">
       <Container variant="main" rowGap="8">
@@ -100,9 +91,11 @@ export function Footer() {
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </Text>
 
-          <Button variant="link" href="https://x.com/IkramHussain30" target="_blank">
-            Made by Ikram Hussain Siyam
-          </Button>
+          {site.credit && (
+            <Button variant="link" href={site.credit.href} target="_blank">
+              {site.credit.label}
+            </Button>
+          )}
         </div>
 
         <svg className="footer-wordmark" viewBox="0 0 1000 170" aria-hidden="true">
@@ -111,14 +104,18 @@ export function Footer() {
             y="165"
             textLength="995"
             lengthAdjust="spacingAndGlyphs"
-            fontSize={wordmark.fontSize}>
-            {wordmark.text}
+            fontSize={site.wordmark.fontSize}>
+            {site.wordmark.text}
           </text>
         </svg>
       </Container>
     </footer>
   );
 }
+
+export type FooterProps = {
+  render?: boolean;
+};
 
 css`
   @layer components {

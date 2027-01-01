@@ -4,12 +4,19 @@ import { Heading, type HeadingProps } from "../typography/Heading";
 import { Text, type TextProps } from "../typography/Text";
 
 /**
- * @props `variant` `render`
+ * A message box: neutral, or colored by status. Colors come from the `--success`, `--destructive`,
+ * `--warning` and `--info` tokens, so they follow the theme.
+ *
+ * Screen readers announce `error` and `warning` right away (`role="alert"`), and `success` and
+ * `info` when the screen reader is free (`role="status"`). Only an alert that appears after the
+ * page loaded is announced. Pass `role` to change it.
+ *
+ * @props `variant`, `render`
  *
  * @example
  * // --- Anatomy ---
- * <Alert>
- *   <AlertTitle>...</AlertTitle>
+ * <Alert variant="success">
+ *   <AlertTitle as="h2">...</AlertTitle>
  *   <AlertDescription>...</AlertDescription>
  * </Alert>
  */
@@ -17,11 +24,10 @@ export function Alert({
   variant = "default",
   render = true,
 
-  children,
   className,
-
+  children,
   ...props
-}: Props) {
+}: AlertProps) {
   if (!render) {
     return null;
   }
@@ -30,47 +36,71 @@ export function Alert({
     <div
       className={clsx("alert-component", className)}
       data-variant={variant}
-      role="alert"
+      role={ALERT_ROLES[variant]}
       {...props}>
       {children}
     </div>
   );
 }
 
-type Props = ComponentPropsWithRef<"div"> & {
+export type AlertProps = ComponentPropsWithRef<"div"> & {
+  /** `default` (neutral), `success`, `error`, `warning` or `info`. */
   variant?: "default" | "success" | "error" | "warning" | "info";
   render?: boolean;
 };
 
-export function AlertTitle(props: HeadingProps) {
+const ALERT_ROLES = {
+  default: undefined,
+  success: "status",
+  info: "status",
+  error: "alert",
+  warning: "alert",
+} as const;
+
+/**
+ * The bold first line. `as` sets the heading level.
+ *
+ * @props all `Heading` props
+ */
+export function AlertTitle({ className, ...props }: AlertTitleProps) {
   return (
     <Heading
       textStyle="lg"
       maxWidth="none"
       margin="none"
+      className={clsx("alert-title", className)}
       {...props}
-      className={clsx("alert-title", props.className)}
     />
   );
 }
 
-export function AlertDescription(props: Omit<TextProps, "as">) {
+export type AlertTitleProps = HeadingProps;
+
+/**
+ * The text under the title.
+ *
+ * @props all `Text` props except `as`
+ */
+export function AlertDescription({ className, ...props }: AlertDescriptionProps) {
   return (
     <Text
       as="p"
       textStyle="md"
       maxWidth="none"
       margin="none"
+      className={clsx("alert-description", className)}
       {...props}
-      className={clsx("alert-description", props.className)}
     />
   );
 }
+
+export type AlertDescriptionProps = Omit<TextProps, "as">;
 
 css`
   @layer components {
     .alert-component {
       --_row-gap: var(--sp-4);
+      --_tone: var(--text-1);
 
       display: grid;
       row-gap: var(--_row-gap);
@@ -82,61 +112,38 @@ css`
       border-radius: var(--radius-sm);
       background-color: var(--bg-2);
 
-      .alert-title {
-        font-weight: var(--fw-medium);
-        line-height: 100%;
-        text-box: trim-both cap alphabetic;
-        color: var(--text-1);
-      }
-
-      .alert-description {
-        font-size: var(--text-sm-fs);
-        text-box: trim-both cap alphabetic;
-        color: var(--text-2);
-      }
-
       &[data-variant="success"] {
-        background-color: color-mix(in srgb, #487d00 10%, white);
-
-        .alert-title {
-          color: #487d00;
-        }
-        .alert-description {
-          color: color-mix(in srgb, #487d00 85%, transparent);
-        }
+        --_tone: var(--success);
       }
-
       &[data-variant="error"] {
-        background-color: color-mix(in srgb, #c71d36 10%, white);
-
-        .alert-title {
-          color: #c71d36;
-        }
-        .alert-description {
-          color: color-mix(in srgb, #c71d36 85%, transparent);
-        }
+        --_tone: var(--destructive);
       }
-
       &[data-variant="warning"] {
-        background-color: color-mix(in srgb, #ba4c00 10%, white);
-
-        .alert-title {
-          color: #ba4c00;
-        }
-        .alert-description {
-          color: color-mix(in srgb, #ba4c00 85%, transparent);
-        }
+        --_tone: var(--warning);
+      }
+      &[data-variant="info"] {
+        --_tone: var(--info);
       }
 
-      &[data-variant="info"] {
-        background-color: color-mix(in srgb, #0069a9 10%, white);
+      &:not([data-variant="default"]) {
+        background-color: color-mix(in srgb, var(--_tone) 10%, var(--bg-1));
+      }
+    }
 
-        .alert-title {
-          color: #0069a9;
-        }
-        .alert-description {
-          color: color-mix(in srgb, #0069a9 85%, transparent);
-        }
+    .alert-title {
+      font-weight: var(--fw-medium);
+      line-height: 100%;
+      text-box: trim-both cap alphabetic;
+      color: var(--_tone);
+    }
+
+    .alert-description {
+      font-size: var(--text-sm-fs);
+      text-box: trim-both cap alphabetic;
+      color: color-mix(in srgb, var(--_tone) 85%, transparent);
+
+      .alert-component[data-variant="default"] & {
+        color: var(--text-2);
       }
     }
   }

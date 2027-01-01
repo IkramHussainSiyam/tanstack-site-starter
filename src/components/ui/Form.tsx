@@ -542,7 +542,7 @@ css`
       cursor: not-allowed;
     }
 
-    .form-field:has(:disabled) {
+    .form-field:has(.form-control:disabled, .form-choice > input:disabled) {
       opacity: 0.5;
     }
   }

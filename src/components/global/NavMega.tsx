@@ -47,7 +47,7 @@ export function NavMega() {
     <header className="nav-mega-component">
       <Container variant="main" className="nav-mega-container">
         <Link to="/" className="nav-mega-logo" aria-label="Home">
-          <Logo variant="base" />
+          <Logo />
         </Link>
 
         <nav id={drawerId} className="nav-mega-drawer" aria-label="Main" popover="auto">

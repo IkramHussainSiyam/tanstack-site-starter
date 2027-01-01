@@ -2,46 +2,114 @@ import clsx from "clsx";
 import type { ComponentPropsWithRef } from "react";
 
 /**
- * Scrolls sideways on narrow screens instead of overflowing the page.
- * @props `render`
+ * A data table that scrolls sideways on narrow screens instead of overflowing the page.
+ * Keyboard users can focus the scroll area and scroll it with the arrow keys.
+ * `className` and `style` go on the `<table>`.
+ *
+ * @props `label`, `render`
+ *
+ * @example
+ * // --- Anatomy ---
+ * <Table label="Invoices">
+ *   <TableCaption>...</TableCaption>
+ *   <TableHeader>
+ *     <TableRow>
+ *       <TableHead>...</TableHead>
+ *     </TableRow>
+ *   </TableHeader>
+ *   <TableBody>
+ *     <TableRow>
+ *       <TableCell>...</TableCell>
+ *     </TableRow>
+ *   </TableBody>
+ *   <TableFooter>...</TableFooter>
+ * </Table>
  */
-export function Table({ render = true, className, ...props }: TableProps) {
+export function Table({ label, render = true, className, ...props }: TableProps) {
   if (!render) {
     return null;
   }
 
   return (
-    <div className="table-component">
-      <table className={clsx("table", className)} {...props} />
+    // A scrollable area must be reachable by keyboard, so it can be scrolled without a mouse
+    <div
+      className="table-component"
+      tabIndex={0}
+      role={label ? "region" : undefined}
+      aria-label={label}>
+      <table className={clsx("table-element", className)} {...props} />
     </div>
   );
 }
 
 export type TableProps = ComponentPropsWithRef<"table"> & {
+  /** Names the scroll area for screen readers, for example `Invoices`. */
+  label?: string;
   render?: boolean;
 };
 
-export function TableHeader({ className, ...props }: ComponentPropsWithRef<"thead">) {
+/**
+ * The header rows (`thead`).
+ *
+ * @props `render`, and all `thead` props
+ */
+export function TableHeader({ render = true, className, ...props }: TableHeaderProps) {
+  if (!render) return null;
   return <thead className={clsx("table-header", className)} {...props} />;
 }
 
-export function TableBody({ className, ...props }: ComponentPropsWithRef<"tbody">) {
+export type TableHeaderProps = ComponentPropsWithRef<"thead"> & { render?: boolean };
+
+/**
+ * The body rows (`tbody`).
+ *
+ * @props `render`, and all `tbody` props
+ */
+export function TableBody({ render = true, className, ...props }: TableBodyProps) {
+  if (!render) return null;
   return <tbody className={clsx("table-body", className)} {...props} />;
 }
 
-export function TableFooter({ className, ...props }: ComponentPropsWithRef<"tfoot">) {
+export type TableBodyProps = ComponentPropsWithRef<"tbody"> & { render?: boolean };
+
+/**
+ * The totals rows (`tfoot`), with a line above them.
+ *
+ * @props `render`, and all `tfoot` props
+ */
+export function TableFooter({ render = true, className, ...props }: TableFooterProps) {
+  if (!render) return null;
   return <tfoot className={clsx("table-footer", className)} {...props} />;
 }
 
-export function TableRow({ className, ...props }: ComponentPropsWithRef<"tr">) {
+export type TableFooterProps = ComponentPropsWithRef<"tfoot"> & { render?: boolean };
+
+/**
+ * A row (`tr`).
+ *
+ * @props `render`, and all `tr` props
+ */
+export function TableRow({ render = true, className, ...props }: TableRowProps) {
+  if (!render) return null;
   return <tr className={clsx("table-row", className)} {...props} />;
 }
 
+export type TableRowProps = ComponentPropsWithRef<"tr"> & { render?: boolean };
+
 /**
  * A header cell (`th`). Defaults to `scope="col"`; use `scope="row"` for a row header.
- * @props `align`
+ *
+ * @props `align`, `render`
  */
-export function TableHead({ align, scope = "col", className, ...props }: TableHeadProps) {
+export function TableHead({
+  align,
+  scope = "col",
+  render = true,
+
+  className,
+  ...props
+}: TableHeadProps) {
+  if (!render) return null;
   return (
     <th className={clsx("table-head", className)} data-align={align} scope={scope} {...props} />
   );
@@ -49,33 +117,47 @@ export function TableHead({ align, scope = "col", className, ...props }: TableHe
 
 export type TableHeadProps = Omit<ComponentPropsWithRef<"th">, "align"> & {
   align?: TableAlign;
+  render?: boolean;
 };
 
 export type TableAlign = "start" | "center" | "end";
 
 /**
- * @props `align`
+ * A data cell (`td`).
+ *
+ * @props `align`, `render`
  */
-export function TableCell({ align, className, ...props }: TableCellProps) {
+export function TableCell({ align, render = true, className, ...props }: TableCellProps) {
+  if (!render) return null;
   return <td className={clsx("table-cell", className)} data-align={align} {...props} />;
 }
 
 export type TableCellProps = Omit<ComponentPropsWithRef<"td">, "align"> & {
   align?: TableAlign;
+  render?: boolean;
 };
 
-/** Shown below the table. */
-export function TableCaption({ className, ...props }: ComponentPropsWithRef<"caption">) {
+
+/**
+ * A short description, shown below the table.
+ *
+ * @props `render`, and all `caption` props
+ */
+export function TableCaption({ render = true, className, ...props }: TableCaptionProps) {
+  if (!render) return null;
   return <caption className={clsx("table-caption", className)} {...props} />;
 }
+
+export type TableCaptionProps = ComponentPropsWithRef<"caption"> & { render?: boolean };
 
 css`
   @layer components {
     .table-component {
       inline-size: 100%;
       overflow-x: auto;
+      border-radius: var(--radius-sm);
 
-      .table {
+      .table-element {
         inline-size: 100%;
 
         font-size: var(--text-sm-fs);
