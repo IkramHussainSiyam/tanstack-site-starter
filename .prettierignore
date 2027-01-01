@@ -1,6 +1,4 @@
 .git
-.next
-.astro
 .tanstack
 node_modules
 dist
@@ -9,3 +7,7 @@ coverage
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+
+# Generated
+src/routeTree.gen.ts
+.content-collections

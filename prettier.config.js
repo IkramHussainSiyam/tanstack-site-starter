@@ -8,17 +8,17 @@ const config = {
   semi: true,
   singleQuote: false,
   jsxSingleQuote: false,
-  quoteProps: 'as-needed',
-  trailingComma: 'all',
+  quoteProps: "as-needed",
+  trailingComma: "all",
   bracketSpacing: true,
   bracketSameLine: true,
-  arrowParens: 'always',
-  proseWrap: 'preserve',
-  htmlWhitespaceSensitivity: 'css',
-  endOfLine: 'auto',
+  arrowParens: "always",
+  proseWrap: "preserve",
+  htmlWhitespaceSensitivity: "css",
+  endOfLine: "auto",
   singleAttributePerLine: false,
-  embeddedLanguageFormatting: 'auto',
-  objectWrap: 'preserve',
-}
+  embeddedLanguageFormatting: "auto",
+  objectWrap: "preserve",
+};
 
-export default config
+export default config;

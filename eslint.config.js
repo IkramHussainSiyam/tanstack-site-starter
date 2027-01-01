@@ -45,6 +45,8 @@ export default [
     ignores: [
       ".content-collections/**",
       "eslint.config.js",
+      "eslint/**",
+      "stylelint.config.js",
       "prettier.config.js",
       "postcss.config.js",
     ],

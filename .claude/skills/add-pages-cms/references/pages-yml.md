@@ -16,10 +16,10 @@ If something here fails, the docs win: Pages CMS ships often.
 
 ```yaml
 media:
-  input: src/assets/uploads   # repo folder uploads are committed to (no leading/trailing /)
-  output: /uploads            # prefix written into content files
+  input: src/assets/uploads # repo folder uploads are committed to (no leading/trailing /)
+  output: /uploads # prefix written into content files
   extensions: [jpg, jpeg, png, webp, avif]
-  rename: safe                # false | true/safe | random
+  rename: safe # false | true/safe | random
 ```
 
 Uploading `team.jpg` commits `src/assets/uploads/team.jpg` and stores `/uploads/team.jpg` in the
@@ -92,7 +92,7 @@ The referencing field may override keys like `label` and `required`.
 ```yaml
 settings:
   content:
-    merge: true   # keep keys not described by fields on save (default false = drop them)
+    merge: true # keep keys not described by fields on save (default false = drop them)
 ```
 
 Other settings: `commit.identity: app | user` (whose name is on commits),
@@ -100,17 +100,17 @@ Other settings: `commit.identity: app | user` (whose name is on commits),
 
 ## Zod ↔ Pages CMS mapping
 
-| Zod (content-collections.ts)        | .pages.yml                                       |
-| ----------------------------------- | ------------------------------------------------ |
-| `z.string().min(1).max(80)`         | `type: string`, `required: true`, `options: { maxlength: 80 }` |
-| `optional(z.string().max(240))`     | `type: text` (or string) without `required`, `options: { maxlength: 240 }` |
-| `z.boolean().default(true)`         | `type: boolean`, `default: true`                 |
-| `z.enum(["light", "dark"])`         | `type: select`, `options: { values: [...] }`     |
-| `z.coerce.number()` for a select    | `type: select` with string values `"301"`        |
-| `imageWithAlt()`                    | `component: image`, `required: true`             |
-| `optional(imageWithAlt())`          | `component: image`                               |
-| `link()` / `optional(link())`       | `component: link` with / without `required`      |
-| `list(z.object({...}))`             | `type: object`, `list: ...`, `fields: [...]`     |
-| `date()`                            | `type: date`                                     |
-| Markdown `content: z.string()`      | `{ name: body, type: rich-text }`                |
-| `pageSeo()`                         | `component: seo`                                 |
+| Zod (content-collections.ts)     | .pages.yml                                                                 |
+| -------------------------------- | -------------------------------------------------------------------------- |
+| `z.string().min(1).max(80)`      | `type: string`, `required: true`, `options: { maxlength: 80 }`             |
+| `optional(z.string().max(240))`  | `type: text` (or string) without `required`, `options: { maxlength: 240 }` |
+| `z.boolean().default(true)`      | `type: boolean`, `default: true`                                           |
+| `z.enum(["light", "dark"])`      | `type: select`, `options: { values: [...] }`                               |
+| `z.coerce.number()` for a select | `type: select` with string values `"301"`                                  |
+| `imageWithAlt()`                 | `component: image`, `required: true`                                       |
+| `optional(imageWithAlt())`       | `component: image`                                                         |
+| `link()` / `optional(link())`    | `component: link` with / without `required`                                |
+| `list(z.object({...}))`          | `type: object`, `list: ...`, `fields: [...]`                               |
+| `date()`                         | `type: date`                                                               |
+| Markdown `content: z.string()`   | `{ name: body, type: rich-text }`                                          |
+| `pageSeo()`                      | `component: seo`                                                           |
