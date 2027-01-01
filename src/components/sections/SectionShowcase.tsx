@@ -1,3 +1,5 @@
+import coupleImage from "#/assets/images/couple-vertical.jpg?responsive";
+import tssStarterImage from "#/assets/images/tss-starter-image.jpg?responsive";
 import {
   Accordion,
   AccordionContent,
@@ -12,6 +14,23 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "#/components/interactive/Dialog";
+import {
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownItemLink,
+  DropdownTrigger,
+} from "#/components/interactive/Dropdown";
+import {
+  Slider,
+  SliderDots,
+  SliderNext,
+  SliderPrev,
+  SliderSlide,
+  SliderTrack,
+} from "#/components/interactive/Slider";
+import { Tabs, TabsList, TabsPanel, TabsTrigger } from "#/components/interactive/Tabs";
+import { Image } from "#/components/media/Image";
 import { Container } from "#/components/structure/Container";
 import { ContentWrap } from "#/components/structure/ContentWrap";
 import { Grid } from "#/components/structure/Grid";
@@ -23,6 +42,7 @@ import { Heading } from "#/components/typography/Heading";
 import { Text } from "#/components/typography/Text";
 import { Button } from "#/components/ui/Button";
 import { Form, FormInput } from "#/components/ui/Form";
+import Separator from "#/components/ui/Separator";
 import { type SubmitEvent, useState } from "react";
 import { LuPlus } from "react-icons/lu";
 
@@ -128,6 +148,158 @@ export function SectionShowcase() {
             </HStack>
           </LayoutColumn>
         </Layout>
+
+        {/* Tabs */}
+        <Layout variant="columns" ratio={[5, 7]} colGap="10">
+          <LayoutColumn>
+            <Heading as="h3" textStyle="h4">
+              Tabs
+            </Heading>
+            <Text as="p" textStyle="md" maxWidth="40ch">
+              Panels slide in from the side you're moving to. The second uses pills and only fades.
+            </Text>
+          </LayoutColumn>
+
+          <Grid variant="columns" colCount={{ base: 1 }} rowGap="10">
+            <Tabs defaultValue={steps[0].value}>
+              <TabsList aria-label="Process">
+                {steps.map((step) => (
+                  <TabsTrigger key={step.value} value={step.value}>
+                    {step.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              {steps.map((step) => (
+                <TabsPanel key={step.value} value={step.value}>
+                  <Text as="p" textStyle="md" margin="none">
+                    {step.text}
+                  </Text>
+                </TabsPanel>
+              ))}
+            </Tabs>
+
+            <Tabs defaultValue={steps[1].value} variant="pills" animation="fade" duration={250}>
+              <TabsList aria-label="Process, pills">
+                {steps.map((step) => (
+                  <TabsTrigger key={step.value} value={step.value}>
+                    {step.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              {steps.map((step) => (
+                <TabsPanel key={step.value} value={step.value}>
+                  <Text as="p" textStyle="md" margin="none">
+                    {step.text}
+                  </Text>
+                </TabsPanel>
+              ))}
+            </Tabs>
+          </Grid>
+        </Layout>
+
+        {/* Dropdown */}
+        <Layout variant="columns" ratio={[5, 7]} colGap="10">
+          <LayoutColumn>
+            <Heading as="h3" textStyle="h4">
+              Dropdown
+            </Heading>
+            <Text as="p" textStyle="md" maxWidth="40ch">
+              A native popover placed with CSS anchor positioning. The first opens on click, the
+              second on hover, the third above its button.
+            </Text>
+          </LayoutColumn>
+
+          <LayoutColumn>
+            <HStack variant="button-wrap" margin="none">
+              <Dropdown>
+                <DropdownTrigger variant="primary">Pages</DropdownTrigger>
+                <DropdownContent>
+                  <DropdownItemLink to="/">Home</DropdownItemLink>
+                  <DropdownItemLink to="/blogs">Blogs</DropdownItemLink>
+                  <DropdownItemLink to="/contact">Contact</DropdownItemLink>
+                  <Separator variant="sm" direction="x" />
+                  <DropdownItem href="https://tanstack.com/start" target="_blank">
+                    TanStack Start
+                  </DropdownItem>
+                </DropdownContent>
+              </Dropdown>
+
+              <Dropdown openOn="hover" align="center" animation="slide">
+                <DropdownTrigger variant="secondary">Hover me</DropdownTrigger>
+                <DropdownContent>
+                  <DropdownItem as="button" type="button">
+                    First action
+                  </DropdownItem>
+                  <DropdownItem as="button" type="button">
+                    Second action
+                  </DropdownItem>
+                </DropdownContent>
+              </Dropdown>
+
+              <Dropdown side="top" align="end" animation="fade">
+                <DropdownTrigger variant="secondary">Opens above</DropdownTrigger>
+                <DropdownContent>
+                  <DropdownItem as="button" type="button">
+                    Edit
+                  </DropdownItem>
+                  <DropdownItem as="button" type="button">
+                    Duplicate
+                  </DropdownItem>
+                </DropdownContent>
+              </Dropdown>
+            </HStack>
+          </LayoutColumn>
+        </Layout>
+
+        {/* Slider */}
+        <ContentWrap>
+          <Heading as="h3" textStyle="h4">
+            Slider
+          </Heading>
+          <Text as="p" textStyle="md" maxWidth="60ch">
+            Swipe on a phone; use the arrows, the dots or the arrow keys on a computer. The first
+            shows 3.5 slides, fewer on smaller screens. The second fades and plays by itself.
+          </Text>
+        </ContentWrap>
+
+        <Slider
+          aria-label="Example slides"
+          slidesPerView={{ base: 3.5, lg: 2.5, md: 1.5, sm: 1.2 }}>
+          <SliderTrack>
+            {Array.from({ length: 8 }, (_, i) => (
+              <SliderSlide key={i} className="showcase-slide">
+                <Text as="p" textStyle="h2" margin="none">
+                  {String(i + 1).padStart(2, "0")}
+                </Text>
+                <Text as="p" textStyle="md" margin="none">
+                  Slide {i + 1}
+                </Text>
+              </SliderSlide>
+            ))}
+          </SliderTrack>
+          <HStack variant="base" style={{ justifyContent: "space-between", alignItems: "center" }}>
+            <SliderDots />
+            <HStack variant="base" colGap="2">
+              <SliderPrev />
+              <SliderNext />
+            </HStack>
+          </HStack>
+        </Slider>
+
+        <Slider aria-label="Photos" effect="fade" autoplay={4000} duration={800} ease="sine-in-out">
+          <SliderTrack>
+            {photos.map((photo) => (
+              <SliderSlide key={photo.alt}>
+                <Image src={photo.src} alt={photo.alt} ratio="16x9" fit="cover" radius="sm" />
+              </SliderSlide>
+            ))}
+          </SliderTrack>
+          <HStack variant="base" style={{ justifyContent: "center", alignItems: "center" }}>
+            <SliderPrev />
+            <SliderDots />
+            <SliderNext />
+          </HStack>
+        </Slider>
       </Container>
     </Section>
   );
@@ -165,6 +337,29 @@ function NewsletterDialog() {
   );
 }
 
+const steps = [
+  {
+    value: "design",
+    label: "Design",
+    text: "We start with the content and a few sketches, then design the pages in the browser.",
+  },
+  {
+    value: "build",
+    label: "Build",
+    text: "Each page is prerendered at build time, so it loads fast and works before JavaScript.",
+  },
+  {
+    value: "launch",
+    label: "Launch",
+    text: "It goes live on Cloudflare, with redirects, a sitemap and SEO tags ready from day one.",
+  },
+];
+
+const photos = [
+  { src: tssStarterImage, alt: "TanStack Site Starter preview" },
+  { src: coupleImage, alt: "A couple standing together" },
+];
+
 const faqs = [
   {
     question: "Does it work without JavaScript?",
@@ -182,3 +377,16 @@ const faqs = [
       'Pass duration in milliseconds and an ease token, like ease="expo-out". Visitors who ask for reduced motion get no animation.',
   },
 ];
+
+css`
+  @layer components {
+    .showcase-slide {
+      display: grid;
+      align-content: space-between;
+      aspect-ratio: 4 / 5;
+      padding: var(--sp-5);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-2);
+    }
+  }
+`;

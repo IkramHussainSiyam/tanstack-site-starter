@@ -287,7 +287,7 @@ Make a sections in home page to showcase made components
 Rules:
 
 - Use `TanStack React Hotkeys` for keyboard features
-- Only add neccessary keyboard features, not everything like arrow key nav in accordion and tabs, etc. Just escape key, for only slider arrow keys nav
+  - Only add neccessary keyboard features, not everything like arrow key nav in accordion and tabs, etc. Just escape key, for only slider arrow keys nav
 - Try to use native apis and keep it simple, since these components are for sites, functions are very basic unlike for apps
 - For animations use mostly css where you can and gimme cools primitives i can use to customize animations, else use gsap and same primitives philosophy
 - Use compositible structure like: <Dialog> <DialogTrigger>, etc
