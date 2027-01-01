@@ -13,53 +13,56 @@ Before editing files for a substantial task:
 
 <!-- intent-skills:end -->
 
+# TanStack Site Starter
+
+A starter for marketing websites on TanStack Start, hosted on Cloudflare Workers. Every page is
+prerendered to HTML at build time, interactive parts hydrate only when needed, and images and
+fonts are optimized by the build. It's made to be built with AI agents: these docs are for you.
+
+## Rules that always apply
+
+- **Build from the design system.** Use the components in `src/components` and the tokens in `src/styles/base.css` before writing new CSS. Read the `design-system` skill before any visual work.
+- **Tokens only.** No hex colors, no `px`, no made-up spacing. Use logical properties (`inline-size`, `margin-block`).
+- **Pages stay static.** Content is read in server functions, interactive parts are native HTML first, and `<Hydrate>` delays JavaScript that isn't needed on load.
+- **Accessible by default.** One `h1` per page, headings in order, `alt` on every image, every control usable with the keyboard.
+- **Follow the component conventions.** They're in the `build-component` skill, and ESLint reports what doesn't follow them.
+- **Don't edit generated files:** `src/routeTree.gen.ts`, `.content-collections/`, `.claude/skills/design-system/references/components.md`.
+
+## Skills
+
+Read the matching skill before you start. Each is in `.claude/skills/<name>/SKILL.md`.
+
+| When you…                                                     | Read              |
+| ------------------------------------------------------------- | ----------------- |
+| Build or restyle anything visual, or write CSS                | `design-system`   |
+| Add or change a page, its SEO, or navigation links            | `build-page`      |
+| Create or change a component                                  | `build-component` |
+| Add something that opens, closes or moves, or use `<Hydrate>` | `interactive`     |
+| Add images, backgrounds, logos or social images               | `images`          |
+| Change or add fonts                                           | `fonts`           |
+| Add blog posts, content fields or collections                 | `content`         |
+| Move a page or add redirects                                  | `redirects`       |
+| Make content editable by a client                             | `add-pages-cms`   |
+
+For TanStack Router and Start themselves (loaders, server functions, links), use the Intent
+skills above.
+
+## Project map
+
+| Path                     | What's there                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `src/pages/`             | Routes. `home.tsx` is `/`, `*-home.tsx` is a folder's index, `$name` is dynamic                         |
+| `src/components/`        | The design system: `structure/`, `typography/`, `ui/`, `interactive/`, `global/`, `cards/`, `sections/` |
+| `src/styles/`            | `base.css` (tokens and themes), `compositions.css`, `utils.css` (utility classes), `reset.css`          |
+| `src/content/`           | Markdown and YAML content, and the server functions that read it                                        |
+| `src/assets/`            | Images and fonts, processed by the build                                                                |
+| `src/utils/`             | `site.ts` (site name, URL, socials, contact form), `seo.ts`, helpers                                    |
+| `content-collections.ts` | Content schemas                                                                                         |
+| `src/fonts.config.ts`    | Fonts                                                                                                   |
+| `src/tanstack.config.ts` | Router, prerender and sitemap settings                                                                  |
+
 ## Before you finish
 
-Run `pnpm check`. It runs TypeScript, ESLint, Stylelint and Prettier, and its errors say how to fix them. `pnpm format` fixes what can be fixed automatically.
-
-## Components
-
-Everything in `src/components` follows these rules. ESLint and Stylelint check most of them.
-
-### Files
-
-- **Named exports only.** No `export default` and no dot notation (`Layout.Column`).
-- **Parts live in the parent's file** and start with its name: `Layout` and `LayoutColumn`, `Button` and `ButtonIcon`. Every export starts with the file name.
-- **Component files export only components and types.** Put shared constants and helper functions in `src/utils`, or hot reload falls back to a full page reload.
-- **Order in a file:** imports, then each component followed by its own types, then one `css` block at the very bottom. The markup reads first, each type sits right under the component that uses it, and the styles for the whole file come last:
-
-  ```tsx
-  /** JSDoc */
-  export function Card() {}
-  export type CardProps = {};
-
-  /** JSDoc */
-  export function CardTitle() {}
-  export type CardTitleProps = {};
-
-  css`...`;
-  ```
-
-- **Imports:** inside `src/components` use relative paths (`../ui/Button`). Everywhere else use the `#/` alias (`#/components/ui/Button`).
-
-### Props
-
-- **Every component takes `render`** (default `true`) and returns `null` when it is `false`. A part that passes its props to another component (`CardTitle` to `Heading`) gets it from there. Page sections in `sections/` are the exception.
-- **Props types are named `<Component>Props` and exported.** Document any prop whose meaning isn't obvious with a `/** */` comment.
-- **Destructure in this order:** the component's own props, `render = true`, an empty line, then `className`, `style`, `children` and `...props`. The rest is always called `props`.
-- **Polymorphic components set a default tag** (`<Tag extends ElementType = "div">`) unless `as` is required. Without it, TypeScript stops checking props.
-- **Variants are optional** when there is a sensible default. Don't add a `variant` with a single value.
-- **Gaps are always two props,** `rowGap` and `colGap`, which set `--_row-gap` and `--_col-gap`. Never a single `gap`.
-- **Links:** a component that renders an `<a>` takes `href`. Add a `createLink()` version named `...Link` for pages on this site (`Button` and `ButtonLink`).
-
-### Docs
-
-- **Every exported component has a JSDoc:** one or two sentences on what it is and when to use it, then `@props` with its own props in backticks, comma-separated. Compound components add an `@example` titled `// --- Anatomy ---`.
-
-### Styles
-
-- **Layers and class names:** layout and text primitives (`structure/`, `typography/`, `Image`, `Icon`) use `@layer compositions` and a plain class (`.grid`). Everything else uses `@layer components` and `.<name>-component` on the root (`.dialog-component`). Parts are `.<name>-<part>` (`.dialog-title`).
-- **State and variants go in data attributes** (`data-variant`, `data-open`), not in extra classes.
-- **Private custom properties start with `--_`**, are declared at the top of the root rule, and are set from props with `styles()`.
-- **Only design tokens from `src/styles/base.css`:** no hex colors and no `px`. Use logical properties (`inline-size`, `margin-block`), not physical ones (`width`, `margin-top`).
-- **Property order** is set by Stylelint (`stylelint.config.js`); `pnpm format` sorts it.
+Run `pnpm check`. It runs TypeScript, ESLint, Stylelint and Prettier, and checks that the component
+list is up to date. Its errors say how to fix them. `pnpm format` fixes what it can, including the
+component list.

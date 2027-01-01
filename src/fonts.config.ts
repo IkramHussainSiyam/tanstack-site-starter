@@ -2,7 +2,7 @@ import type { FontlessOptions } from "fontless";
 
 /**
  * All fonts of the site. To change one, edit `families` here and `--ff-*` in base.css.
- * The names must be the same in both places. The full guide is in the README, under "Fonts".
+ * The names must be the same in both places. The full guide is in .claude/skills/fonts/SKILL.md.
  *
  * @example
  * // --- Local font, files in src/assets/fonts ---

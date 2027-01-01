@@ -82,6 +82,8 @@ const AccordionContext = createContext<{ name?: string }>({});
 // -----------------------------
 
 /**
+ * One section of the accordion: an `AccordionTrigger` and its `AccordionContent`.
+ *
  * @props `defaultOpen`, `render`
  */
 export function AccordionItem({

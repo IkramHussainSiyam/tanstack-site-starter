@@ -11,3 +11,4 @@ yarn.lock
 # Generated
 src/routeTree.gen.ts
 .content-collections
+.claude/skills/design-system/references/components.md

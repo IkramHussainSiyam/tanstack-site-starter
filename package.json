@@ -14,8 +14,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint",
     "lint:css": "stylelint \"src/**/*.{css,tsx}\"",
-    "check": "pnpm typecheck && pnpm lint && pnpm lint:css && prettier --check .",
-    "format": "stylelint \"src/**/*.{css,tsx}\" --fix && prettier --write . && eslint --fix"
+    "check": "pnpm typecheck && pnpm lint && pnpm lint:css && prettier --check . && node scripts/component-docs.js --check",
+    "docs:components": "node scripts/component-docs.js",
+    "format": "stylelint \"src/**/*.{css,tsx}\" --fix && prettier --write . && eslint --fix && node scripts/component-docs.js"
   },
   "dependencies": {
     "@tanstack/react-hotkeys": "^1.1.0",

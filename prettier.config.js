@@ -19,6 +19,13 @@ const config = {
   singleAttributePerLine: false,
   embeddedLanguageFormatting: "auto",
   objectWrap: "preserve",
+  overrides: [
+    {
+      // Examples in the docs are short and annotated; formatting them would move the comments
+      files: ["AGENTS.md", ".claude/skills/**/*.md"],
+      options: { embeddedLanguageFormatting: "off" },
+    },
+  ],
 };
 
 export default config;

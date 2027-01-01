@@ -140,7 +140,7 @@ using the mapping table in `references/pages-yml.md`. Things that matter:
 
 The starter already has redirects: `src/redirects/` (schema, matcher, Vite plugin), registered as
 `redirects()` in `vite.config.ts`, with the rules in `src/content/redirects.yaml`. Don't rebuild
-it; read the README's **Redirects** section. The file is an object, `redirects: [{ from, to,
+it; read the `redirects` skill. The file is an object, `redirects: [{ from, to,
 status }]`, so in `.pages.yml` it's `type: file` with one `redirects` field of `type: object` and
 `list: true` (see `assets/pages.yml`). The status is a select with string values `"301"`/`"302"`;
 the schema coerces them. Redirects work in `pnpm dev` (middleware), `pnpm preview` and production
@@ -170,7 +170,7 @@ server you started.
 
 ## Step 7: Document and hand over
 
-Add or update the **Content** section in `README.md`: the folder map (client vs developer-only),
+Add a **Client editing** section to the `content` skill (`.claude/skills/content/SKILL.md`): the folder map (client vs developer-only),
 how to add a client-editable collection (schema → server function → loader → `.pages.yml`), how
 to add an internal collection (same, skip `.pages.yml`), the Zod ↔ `.pages.yml` table, images,
 redirects, and how to connect Pages CMS.

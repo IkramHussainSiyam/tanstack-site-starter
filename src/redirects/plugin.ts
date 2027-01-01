@@ -4,7 +4,7 @@
 //   so Cloudflare answers old URLs at the edge, before the Worker or React runs.
 // - `pnpm dev`: Cloudflare isn't involved, so this plugin applies the same rules itself.
 //
-// The file is plain content: edit it by hand, or let a CMS edit it (see README → Redirects).
+// The file is plain content: edit it by hand, or let a CMS edit it (see .claude/skills/redirects/SKILL.md).
 
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";

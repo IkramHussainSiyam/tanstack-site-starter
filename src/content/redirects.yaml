@@ -1,5 +1,5 @@
 # Old URL → new URL. The build turns this into Cloudflare's _redirects file,
-# and `pnpm dev` applies the same rules. See README → Redirects.
+# and `pnpm dev` applies the same rules. See .claude/skills/redirects/SKILL.md.
 #
 # status: 301 = permanent with search engines ranking, 302 = temporary.
 # Tip: try a new rule as 302 first; browsers remember 301s for a long time.
