@@ -38,6 +38,7 @@ css`
       column-gap: var(--_col-gap);
 
       width: fit-content;
+
       color: var(--text-2);
 
       .breadcrumb-item {

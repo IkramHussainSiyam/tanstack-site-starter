@@ -77,18 +77,22 @@ css`
 
       .table {
         inline-size: 100%;
-        border-collapse: collapse;
+
         font-size: var(--text-sm-fs);
-        line-height: 1.5;
         font-variant-numeric: tabular-nums;
+        line-height: 1.5;
+
+        border-collapse: collapse;
       }
 
       .table-head,
       .table-cell {
         padding-block: 0.625em;
         padding-inline: 0.5em;
+
         text-align: start;
         vertical-align: middle;
+
         border-block-end: var(--border-w-1) solid var(--border-c-1);
 
         &[data-align="center"] {
@@ -109,17 +113,17 @@ css`
       }
 
       .table-footer > .table-row > * {
-        background-color: color-mix(in srgb, var(--bg-2) 40%, transparent);
         font-weight: var(--fw-medium);
         border-block-start: var(--border-w-1) solid var(--border-c-1);
         border-block-end: 0;
+        background-color: color-mix(in srgb, var(--bg-2) 40%, transparent);
       }
 
       .table-caption {
-        caption-side: bottom;
         margin-block-start: 1em;
-        color: var(--text-2);
         font-size: var(--text-sm-fs);
+        caption-side: bottom;
+        color: var(--text-2);
       }
     }
   }

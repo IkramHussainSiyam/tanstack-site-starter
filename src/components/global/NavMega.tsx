@@ -149,11 +149,12 @@ css`
 
       display: flex;
       align-items: center;
+
       block-size: var(--nav-height);
 
+      border-block-end: var(--border-w-1) solid var(--border-c-1);
       background-color: var(--nav-bg);
       color: var(--text-1);
-      border-block-end: var(--border-w-1) solid var(--border-c-1);
     }
 
     .nav-mega-container {
@@ -173,33 +174,37 @@ css`
     }
 
     .nav-mega-drawer {
-      color: inherit;
       background-color: var(--nav-bg);
+      color: inherit;
 
       /* Desktop: not a drawer, just the row */
       @media (width > bkp(lg)) {
-        display: block;
         position: static;
         inset: auto;
+
+        display: block;
+
         margin: 0;
         padding: 0;
-        border: 0;
         overflow: visible;
+
+        border: 0;
       }
 
       /* Mobile: a full-height drawer under the header */
       @media (width <= bkp(lg)) {
         position: fixed;
         inset: var(--nav-height) 0 0;
+
         inline-size: 100%;
         block-size: auto;
         max-block-size: none;
         margin: 0;
+        padding-block: var(--sp-3);
+        padding-inline: var(--site-margin);
         overflow-x: hidden;
         overflow-y: auto;
 
-        padding-block: var(--sp-3);
-        padding-inline: var(--site-margin);
         border: 0;
 
         &:popover-open {
@@ -213,15 +218,16 @@ css`
     }
 
     .nav-mega-actions {
+      flex-wrap: nowrap;
       grid-column: -2;
       justify-self: end;
-      flex-wrap: nowrap;
       white-space: nowrap;
     }
 
     .nav-mega-toggle {
       display: none;
       place-items: center;
+
       inline-size: 2.75rem;
       block-size: 2.75rem;
       margin-inline-end: -0.625rem;

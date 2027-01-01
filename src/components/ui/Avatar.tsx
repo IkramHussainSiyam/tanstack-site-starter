@@ -61,9 +61,9 @@ css`
         flex-direction: column;
         gap: 0.5rem;
 
-        margin-block-end: 0.25rem;
         inline-size: 100%;
         max-inline-size: 24ch;
+        margin-block-end: 0.25rem;
 
         .avatar-title {
           font-weight: var(--fw-semibold);
@@ -79,8 +79,8 @@ css`
       &[data-variant="small"],
       &[data-variant="small-center"] {
         .avatar-image {
-          max-inline-size: 4.5rem;
           --_radius: 0.75rem;
+          max-inline-size: 4.5rem;
         }
 
         .avatar-title {
@@ -92,8 +92,8 @@ css`
         align-items: center;
 
         .avatar-content {
-          margin-block-end: 0;
           margin-block-start: 0.25rem;
+          margin-block-end: 0;
         }
       }
     }

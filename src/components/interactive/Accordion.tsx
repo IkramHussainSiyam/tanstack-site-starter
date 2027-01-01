@@ -137,6 +137,8 @@ css`
       --_row-gap: 0rem;
       --_icon-turn: 180deg;
 
+      --_time: var(--_duration);
+
       display: grid;
       row-gap: var(--_row-gap);
 
@@ -153,8 +155,6 @@ css`
           background-color: var(--bg-2);
         }
       }
-
-      --_time: var(--_duration);
 
       @media (prefers-reduced-motion: reduce) {
         --_time: 0ms;
@@ -180,13 +180,14 @@ css`
       align-items: center;
       justify-content: space-between;
       column-gap: var(--sp-4);
+
       padding-block: var(--sp-5);
 
       font-size: var(--h6-fs);
       font-weight: var(--h6-fw);
       line-height: var(--h6-lh);
-
       list-style: none;
+
       cursor: pointer;
       user-select: none;
 

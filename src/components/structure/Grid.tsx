@@ -63,11 +63,10 @@ css`
     .grid {
       --_row-gap: var(--site-gutter);
       --_col-gap: var(--site-gutter);
-
-      inline-size: 100%;
       display: grid;
       row-gap: var(--_row-gap);
       column-gap: var(--_col-gap);
+      inline-size: 100%;
 
       &[data-variant="columns"] {
         --_cols-lg: var(--_cols-base);

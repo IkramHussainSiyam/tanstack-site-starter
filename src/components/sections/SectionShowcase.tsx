@@ -415,8 +415,10 @@ css`
     .showcase-slide {
       display: grid;
       align-content: space-between;
+
       aspect-ratio: 4 / 5;
       padding: var(--sp-5);
+
       border-radius: var(--radius-sm);
       background-color: var(--bg-2);
     }

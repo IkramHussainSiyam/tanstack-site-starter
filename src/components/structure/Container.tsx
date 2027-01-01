@@ -44,6 +44,8 @@ css`
     .container {
       --_row-gap: var(--sp-10);
 
+      position: relative;
+
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -52,8 +54,6 @@ css`
       inline-size: var(--site-width);
       max-inline-size: var(--mw-main);
       margin-inline: auto;
-
-      position: relative;
 
       &[data-variant="article"] {
         max-inline-size: var(--mw-article);

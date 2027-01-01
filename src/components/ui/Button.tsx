@@ -47,72 +47,73 @@ export function Button<Tag extends ButtonTag = "a">({
 css`
   @layer components {
     .button {
+      position: relative;
+
       display: inline-flex;
       align-items: start;
       justify-content: center;
-      text-align: center;
       column-gap: 0.35rem;
-
-      font-size: var(--text-md-fs);
-      line-height: var(--lh-sm);
-      text-decoration: none;
 
       padding-block: 1rem;
       padding-inline: 1.75rem;
 
+      font-size: var(--text-md-fs);
+      line-height: var(--lh-sm);
+      text-align: center;
+      text-decoration: none;
+
       border: 1px solid transparent;
       border-radius: var(--radius-round);
-      position: relative;
-      cursor: pointer;
 
       transition: 200ms ease;
       transition-property: background-color, color, border-color;
 
+      cursor: pointer;
+
       &[data-variant="primary"] {
+        border-color: var(--btn-1-border);
         background-color: var(--btn-1-bg);
         color: var(--btn-1-text);
-        border-color: var(--btn-1-border);
 
         @media (hover: hover) {
           &:hover {
+            border-color: var(--btn-1-border-hover);
             background-color: var(--btn-1-bg-hover);
             color: var(--btn-1-text-hover);
-            border-color: var(--btn-1-border-hover);
           }
         }
       }
 
       &[data-variant="secondary"] {
+        border-color: var(--btn-2-border);
         background-color: var(--btn-2-bg);
         color: var(--btn-2-text);
-        border-color: var(--btn-2-border);
 
         @media (hover: hover) {
           &:hover {
+            border-color: var(--btn-2-border-hover);
             background-color: var(--btn-2-bg-hover);
             color: var(--btn-2-text-hover);
-            border-color: var(--btn-2-border-hover);
           }
         }
       }
 
       &[data-variant="link"] {
-        background-color: transparent;
-        color: var(--link-text);
-        border-color: var(--link-border);
-
-        padding-inline: 0rem;
         padding-block-start: 0rem;
         padding-block-end: 0.25rem;
+        padding-inline: 0rem;
 
-        border-radius: 0rem;
-        border-inline: none;
+        border-color: var(--link-border);
         border-block-start: none;
+        border-inline: none;
+        border-radius: 0rem;
+        background-color: transparent;
+        color: var(--link-text);
 
         @media (hover: hover) {
           &:hover {
-            color: var(--link-text-hover);
             border-color: var(--link-border-hover);
+            color: var(--link-text-hover);
           }
         }
       }

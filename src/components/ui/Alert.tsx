@@ -44,25 +44,25 @@ css`
 
       display: grid;
       row-gap: var(--_row-gap);
-      padding: var(--sp-5);
+
       inline-size: 100%;
       max-inline-size: 65ch;
+      padding: var(--sp-5);
 
       border-radius: var(--radius-sm);
-
       background-color: var(--bg-2);
 
       .alert-title {
         font-weight: var(--fw-medium);
-        color: var(--text-1);
         line-height: 100%;
         text-box: trim-both cap alphabetic;
+        color: var(--text-1);
       }
 
       .alert-description {
         font-size: var(--text-sm-fs);
-        color: var(--text-2);
         text-box: trim-both cap alphabetic;
+        color: var(--text-2);
       }
 
       &[data-variant="success"] {

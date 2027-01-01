@@ -305,12 +305,13 @@ css`
     .form-fieldset {
       --_row-gap: var(--sp-5);
       --_col-gap: var(--sp-5);
+      position: relative;
 
       display: flex;
       row-gap: var(--_row-gap);
       column-gap: var(--_col-gap);
+
       min-inline-size: 0;
-      position: relative;
 
       &[data-variant="section"] {
         flex-direction: column;
@@ -322,8 +323,8 @@ css`
         flex-wrap: wrap;
 
         & > .form-legend {
-          font-weight: var(--fw-medium);
           margin-block-end: var(--sp-1);
+          font-weight: var(--fw-medium);
         }
 
         & > :is(.form-hint, .form-error) {
@@ -333,11 +334,13 @@ css`
     }
 
     .form-field {
+      position: relative;
+
       display: flex;
       flex-direction: column;
       row-gap: var(--sp-1);
+
       min-inline-size: 0;
-      position: relative;
     }
 
     .form-label {
@@ -364,6 +367,7 @@ css`
 
       border: var(--border-w-1) solid var(--field-border);
       border-radius: var(--radius-sm);
+
       transition: border-color 200ms ease;
 
       &::placeholder {
@@ -382,8 +386,10 @@ css`
       &[type="range"] {
         min-block-size: 1.5rem;
         padding: 0;
+
         border: none;
         accent-color: var(--text-1);
+
         cursor: pointer;
       }
 
@@ -414,8 +420,8 @@ css`
       }
 
       & > .form-control {
-        appearance: none;
         padding-inline-end: calc(var(--sp-3) * 2 + 1rem);
+        appearance: none;
         cursor: pointer;
       }
 
@@ -430,16 +436,21 @@ css`
       display: flex;
       align-items: flex-start;
       column-gap: var(--sp-1);
+
       inline-size: fit-content;
+
       cursor: pointer;
 
       & > input {
         flex: none;
+
         inline-size: 1.125rem;
         block-size: 1.125rem;
         /* Centers it on the first line of the label */
         margin-block-start: calc((1lh - 1.125rem) / 2);
+
         accent-color: var(--text-1);
+
         cursor: inherit;
       }
     }

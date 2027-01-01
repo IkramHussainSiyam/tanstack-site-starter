@@ -11,9 +11,6 @@
 
 html,
 :host {
-  line-height: 1.5;
-  -webkit-text-size-adjust: 100%;
-  tab-size: 4;
   font-family:
     system-ui,
     -apple-system,
@@ -30,13 +27,17 @@ html,
     "Noto Color Emoji";
   font-feature-settings: normal;
   font-variation-settings: normal;
+  line-height: 1.5;
+  tab-size: 4;
+
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 hr {
   block-size: 0;
-  background-color: color-mix(in srgb, currentcolor, transparent 80%);
   border: none;
+  background-color: color-mix(in srgb, currentcolor, transparent 80%);
 }
 
 abbr:where([title]) {
@@ -55,9 +56,9 @@ h6 {
 }
 
 a {
-  color: inherit;
   -webkit-text-decoration: inherit;
   text-decoration: inherit;
+  color: inherit;
 }
 
 a:not([class]) {
@@ -76,10 +77,9 @@ pre {
   font-family:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
     monospace;
+  font-size: 1em;
   font-feature-settings: normal;
   font-variation-settings: normal;
-
-  font-size: 1em;
 }
 
 small {
@@ -88,9 +88,9 @@ small {
 
 sub,
 sup {
+  position: relative;
   font-size: 75%;
   line-height: 0;
-  position: relative;
   vertical-align: baseline;
 }
 
@@ -154,9 +154,11 @@ textarea,
   font-feature-settings: inherit;
   font-variation-settings: inherit;
   letter-spacing: inherit;
-  color: inherit;
+
   border-radius: 0;
   background-color: transparent;
+  color: inherit;
+
   opacity: 1;
 }
 

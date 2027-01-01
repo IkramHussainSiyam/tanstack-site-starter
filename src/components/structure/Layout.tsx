@@ -66,12 +66,12 @@ css`
       --_align: start;
       --_row-gap: var(--sp-8);
       --_col-gap: var(--sp-8);
-
-      inline-size: 100%;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       row-gap: var(--_row-gap);
       column-gap: var(--_col-gap);
+
+      inline-size: 100%;
 
       /* Stacked is the default. Columns are only added on wider screens. */
       @media (width > bkp(lg)) {
@@ -93,8 +93,8 @@ css`
           --_align: end;
 
           grid-template-columns: auto auto;
-          justify-content: space-between;
           align-items: var(--_align);
+          justify-content: space-between;
         }
       }
 

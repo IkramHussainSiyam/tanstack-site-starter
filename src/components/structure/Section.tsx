@@ -50,17 +50,19 @@ css`
       --_space-top: var(--sp-sec-md);
       --_space-bottom: var(--sp-sec-md);
       --_row-gap: var(--sp-10);
+      position: relative;
+      isolation: isolate;
 
       display: flex;
       flex-direction: column;
       justify-content: center;
       row-gap: var(--_row-gap);
+
       padding-block-start: var(--_space-top);
       padding-block-end: var(--_space-bottom);
+
       background-color: var(--bg-1);
       color: var(--text-1);
-      position: relative;
-      isolation: isolate;
     }
   }
 
@@ -80,10 +82,12 @@ css`
     .background-slot :is(img, video) {
       position: absolute;
       inset: 0%;
+
       inline-size: 100%;
       block-size: 100%;
-      object-fit: cover;
+
       border-radius: 0;
+      object-fit: cover;
     }
   }
 `;

@@ -38,16 +38,15 @@ css`
       --_font-mono: "Menlo", monospace;
       --_flow: 1.5em;
 
+      /* Paragraphs */
+      font-family: var(--_font-body);
+      font-size: var(--text-md-fs);
+      line-height: var(--text-md-lh);
       overflow-wrap: break-word;
 
       > * {
         margin-block-end: var(--_flow);
       }
-
-      /* Paragraphs */
-      font-family: var(--_font-body);
-      font-size: var(--text-md-fs);
-      line-height: var(--text-md-lh);
 
       /* Headings. */
       :where(h1, h2, h3, h4, h5, h6) {
@@ -73,9 +72,8 @@ css`
         font-size: fluid(3rem, 2.25rem);
       }
       :where(h3) {
-        font-size: fluid(2.25rem, 2rem);
-
         margin-block-end: calc(var(--_flow) / 2.4);
+        font-size: fluid(2.25rem, 2rem);
       }
       :where(h4) {
         font-size: 1.5rem;
@@ -106,8 +104,8 @@ css`
         cursor: help;
       }
       :where(del, s) {
-        color: var(--text-2);
         text-decoration-line: line-through;
+        color: var(--text-2);
       }
 
       /* Lists. */
@@ -156,8 +154,8 @@ css`
         margin-block-end: var(--_flow);
       }
       :where(summary) {
-        cursor: pointer;
         font-weight: var(--fw-medium);
+        cursor: pointer;
       }
       :where(summary)::marker {
         color: var(--text-1);
@@ -165,60 +163,65 @@ css`
 
       /* Keyboard keys. */
       :where(kbd) {
+        padding: 0.0625em 0.35em;
+
         font-family: inherit;
         font-size: 0.85em;
         font-weight: var(--fw-medium);
+
         border: var(--border-w-1) solid var(--border-c-1);
         border-block-end-width: var(--border-w-2);
         border-radius: 0.25em;
-        padding: 0.0625em 0.35em;
       }
 
       /* Inline code. */
       :where(:not(pre) > code) {
-        background-color: var(--bg-2);
+        padding: 0.125em 0.3em;
         font-family: var(--_font-mono);
         border-radius: 0.25em;
-        padding: 0.125em 0.3em;
+        background-color: var(--bg-2);
       }
 
       /* Code blocks. */
       :where(pre) {
-        background-color: var(--bg-2);
+        margin-block-end: var(--_flow);
+        padding: 1em;
+        overflow-x: auto;
+
         font-family: var(--_font-mono);
         font-size: 0.875em;
         line-height: 1.5;
         tab-size: 2;
         direction: ltr;
+
         border-radius: 0.5em;
-        padding: 1em;
-        overflow-x: auto;
-        margin-block-end: var(--_flow);
+        background-color: var(--bg-2);
       }
       :where(pre code) {
-        background-color: transparent;
+        padding: 0;
+
         font-family: inherit;
         font-size: inherit;
-        padding: 0;
+
         border-radius: 0;
+        background-color: transparent;
       }
 
       /* Blockquote. */
       :where(blockquote) {
-        border-inline-start: 0.125rem solid currentColor;
-        padding-inline-start: 1.25em;
         margin-block-end: var(--_flow);
         margin-inline: 0;
+        padding-inline-start: 1.25em;
+        border-inline-start: 0.125rem solid currentColor;
       }
 
       /* Dividers. */
 
       :where(hr) {
-        border: 0;
-        border-block-start: 0.0625rem solid var(--border-c-1);
-
         margin-block-start: calc(var(--_flow) * 1.75);
         margin-block-end: var(--_flow);
+        border: 0;
+        border-block-start: 0.0625rem solid var(--border-c-1);
       }
 
       :where(*:has(+ hr)) {
@@ -232,55 +235,58 @@ css`
       /* Math. */
       :where(math[display="block"]) {
         margin-block-end: var(--_flow);
-
+        padding-block: 0.25em;
         overflow-x: auto;
         overflow-y: hidden;
-        padding-block: 0.25em;
       }
 
       /* Media. */
       :where(img, video) {
-        border-radius: var(--radius-md);
         max-inline-size: 100%;
         block-size: auto;
-        object-fit: cover;
-
         margin-block-end: calc(var(--_flow) / 1.5);
+
+        border-radius: var(--radius-md);
+        object-fit: cover;
       }
       :where(figure) {
-        margin-inline: 0;
         margin-block-start: var(--_flow);
         margin-block-end: calc(var(--_flow) * 1.75);
+        margin-inline: 0;
       }
       :where(figcaption, caption) {
-        color: color-mix(in srgb, currentColor 70%, transparent);
         font-size: var(--text-sm-fs);
         text-align: center;
+        color: color-mix(in srgb, currentColor 70%, transparent);
       }
       :where(caption) {
-        caption-side: bottom;
         margin-block-start: 1em;
+        caption-side: bottom;
       }
 
       /* Tables: same look as <Table> in components/ui/Table.tsx. Markdown can't wrap a table
          in a scroll container, so the table itself scrolls (and sizes to its content). */
       :where(table) {
         display: block;
+
         max-inline-size: 100%;
+        margin-block-end: var(--_flow);
         overflow-x: auto;
 
-        border-collapse: collapse;
         font-size: var(--text-sm-fs);
-        line-height: 1.5;
         font-variant-numeric: tabular-nums;
-        margin-block-end: var(--_flow);
+        line-height: 1.5;
+
+        border-collapse: collapse;
       }
 
       :where(th, td) {
         padding-block: 0.625em;
         padding-inline: 0.5em;
+
         text-align: start;
         vertical-align: middle;
+
         border-block-end: var(--border-w-1) solid var(--border-c-1);
       }
       :where(th) {
@@ -293,10 +299,10 @@ css`
         border-block-end: 0;
       }
       :where(tfoot) :where(th, td) {
-        background-color: color-mix(in srgb, var(--bg-2) 40%, transparent);
         font-weight: var(--fw-medium);
         border-block-start: var(--border-w-1) solid var(--border-c-1);
         border-block-end: 0;
+        background-color: color-mix(in srgb, var(--bg-2) 40%, transparent);
       }
 
       /* Markdown alignment (:--- :---: ---:) */

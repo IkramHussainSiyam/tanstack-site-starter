@@ -34,11 +34,11 @@ css`
   @layer components {
     .overlay-component {
       --_strength: 30%;
+      position: absolute;
+      inset: 0%;
 
       inline-size: 100%;
       block-size: 100%;
-      position: absolute;
-      inset: 0%;
 
       pointer-events: none;
       -webkit-user-select: none;

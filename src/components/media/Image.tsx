@@ -114,23 +114,28 @@ css`
       --_pos-y: 50%;
       --_radius: var(--radius-md);
       --_placeholder: none;
-
-      display: block;
-      inline-size: 100%;
-      aspect-ratio: var(--_ratio);
-      border-radius: var(--_radius);
-      overflow: clip;
       position: relative;
 
+      display: block;
+
+      inline-size: 100%;
+      aspect-ratio: var(--_ratio);
+      overflow: clip;
+
+      border-radius: var(--_radius);
+
       &[data-placeholder]::before {
-        content: "";
         position: absolute;
         inset: 0;
+
         background: var(--bg-skeleton) var(--_placeholder) var(--_pos-x) var(--_pos-y) / cover
           no-repeat;
+
         animation:
           image-placeholder 200ms ease 200ms both,
           image-placeholder-pulse 1s ease-in-out 400ms 20 alternate;
+
+        content: "";
 
         @media (prefers-reduced-motion: reduce) {
           animation: image-placeholder 200ms ease 200ms both;
@@ -159,8 +164,10 @@ css`
     .image {
       position: absolute;
       inset: 0;
+
       inline-size: 100%;
       block-size: 100%;
+
       object-fit: var(--_fit);
       object-position: var(--_pos-x) var(--_pos-y);
     }

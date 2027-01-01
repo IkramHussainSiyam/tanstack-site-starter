@@ -240,6 +240,7 @@ css`
       position-anchor: var(--_anchor);
       /* Flips to the other side or edge when there's no room */
       position-try-fallbacks: flip-block, flip-inline;
+
       min-inline-size: max(12rem, anchor-size(inline));
       max-inline-size: calc(100vw - var(--site-margin) * 2);
       margin: 0;
@@ -253,8 +254,8 @@ css`
       box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 8%);
 
       opacity: 0;
-      scale: var(--_from-scale);
       translate: 0 var(--_from-y);
+      scale: var(--_from-scale);
       transition:
         opacity var(--_time) var(--_ease),
         scale var(--_time) var(--_ease),
@@ -265,13 +266,13 @@ css`
       &:popover-open {
         display: grid;
         opacity: 1;
-        scale: 1;
         translate: 0 0;
+        scale: 1;
 
         @starting-style {
           opacity: 0;
-          scale: var(--_from-scale);
           translate: 0 var(--_from-y);
+          scale: var(--_from-scale);
         }
       }
 
@@ -304,13 +305,18 @@ css`
 
     .dropdown-item {
       display: block;
+
       padding-block: var(--sp-2);
       padding-inline: var(--sp-3);
-      border-radius: calc(var(--radius-sm) / 2);
+
       text-align: start;
       white-space: nowrap;
-      cursor: pointer;
+
+      border-radius: calc(var(--radius-sm) / 2);
+
       transition: background-color 150ms ease;
+
+      cursor: pointer;
 
       @media (hover: hover) {
         &:hover {

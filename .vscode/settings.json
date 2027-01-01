@@ -9,5 +9,11 @@
     "**/routeTree.gen.ts": true
   },
 
-  "css.styleSheets": ["/src/styles/_style.css"]
+  "css.styleSheets": ["/src/styles/_style.css"],
+
+  // Stylelint extension: checks the css\`\` blocks in .tsx too, and sorts properties on save
+  "stylelint.validate": ["css", "typescriptreact"],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.stylelint": "explicit"
+  }
 }

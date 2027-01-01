@@ -73,12 +73,13 @@ css`
 
       display: flex;
       align-items: center;
+
       block-size: var(--nav-height);
 
-      background-color: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      color: var(--text-1);
       border-block-end: var(--border-w-1) solid var(--border-c-1);
+      background-color: var(--nav-bg);
+      color: var(--text-1);
+      backdrop-filter: blur(12px);
     }
 
     .nav-container {
@@ -104,31 +105,34 @@ css`
       color: inherit;
 
       @media (width > bkp(md)) {
-        display: block;
         position: static;
+        display: block;
 
         /* If the window grows while the menu is open, the popover keeps floating. This centers it */
         &:popover-open {
           position: fixed;
           inset: 0 0 auto;
+
+          align-content: center;
+
           inline-size: fit-content;
           block-size: var(--nav-height);
           margin-inline: auto;
-          align-content: center;
         }
       }
 
       @media (width <= bkp(md)) {
         position: fixed;
         inset: var(--nav-height) 0 auto;
+
         inline-size: 100%;
         max-block-size: calc(100dvh - var(--nav-height));
-        overflow-y: auto;
-
         padding-block: var(--sp-3);
         padding-inline: var(--site-margin);
-        background-color: var(--nav-bg);
+        overflow-y: auto;
+
         border-block-end: var(--border-w-1) solid var(--border-c-1);
+        background-color: var(--nav-bg);
 
         &:popover-open {
           transition: opacity 200ms ease;
@@ -153,12 +157,14 @@ css`
 
     .nav-link {
       display: block;
+
       padding-block: var(--sp-1);
 
       font-weight: var(--fw-medium);
       text-decoration: underline transparent;
       text-decoration-thickness: var(--border-w-2);
       text-underline-offset: 0.375em;
+
       transition: text-decoration-color 200ms ease;
 
       @media (hover: hover) {
@@ -178,15 +184,16 @@ css`
     }
 
     .nav-actions {
+      flex-wrap: nowrap;
       grid-column: -2;
       justify-self: end;
-      flex-wrap: nowrap;
       white-space: nowrap;
     }
 
     .nav-toggle {
       display: none;
       place-items: center;
+
       inline-size: 2.75rem;
       block-size: 2.75rem;
       /* Lines the icon up with the edge of the page */

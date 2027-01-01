@@ -417,10 +417,11 @@ css`
       .slider-component[data-effect="slide"] > & {
         display: flex;
         column-gap: var(--_col-gap);
+
         overflow-x: auto;
         overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
         scrollbar-width: none;
+        scroll-snap-type: x mandatory;
 
         &::-webkit-scrollbar {
           display: none;
@@ -470,10 +471,13 @@ css`
     .slider-arrow {
       display: grid;
       place-items: center;
+
       inline-size: 3rem;
       block-size: 3rem;
+
       border: var(--border-w-1) solid var(--border-c-1);
       border-radius: var(--radius-round);
+
       transition:
         background-color 200ms ease,
         opacity 200ms ease;
@@ -505,14 +509,17 @@ css`
       block-size: 1.5rem;
 
       &::before {
-        content: "";
         inline-size: 0.5rem;
         block-size: 0.5rem;
+
         border-radius: var(--radius-round);
         background-color: var(--border-c-1);
+
         transition:
           background-color 200ms ease,
           inline-size var(--_time) var(--_ease);
+
+        content: "";
       }
 
       &[aria-current="true"]::before {

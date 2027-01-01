@@ -95,10 +95,10 @@ css`
     .blog-card-link {
       /* The link covers the whole card */
       &::after {
-        content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
+        content: "";
       }
 
       &:focus-visible {

@@ -126,7 +126,9 @@ css`
       display: flex;
       flex-direction: column;
       row-gap: var(--sp-10);
+
       padding-block-start: var(--sp-sec-md);
+
       background-color: var(--bg-1);
       color: var(--text-1);
     }
@@ -137,17 +139,22 @@ css`
       justify-content: space-between;
       row-gap: var(--sp-1);
       column-gap: var(--sp-5);
+
       padding-block-start: var(--sp-4);
+
       border-block-start: var(--border-w-1) solid var(--border-c-1);
     }
 
     .footer-wordmark {
       block-size: auto;
-      fill: var(--text-2);
+
       font-family: var(--ff-body);
       font-weight: var(--fw-bold);
       letter-spacing: var(--ls-tight);
+
+      fill: var(--text-2);
       mask-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 10%));
+
       pointer-events: none;
       -webkit-user-select: none;
       user-select: none;

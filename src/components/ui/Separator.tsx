@@ -42,8 +42,8 @@ css`
       }
 
       &[data-direction="y"] {
-        block-size: 1.5rem;
         inline-size: var(--border-w-1);
+        block-size: 1.5rem;
         margin-inline: var(--_space-around);
       }
 

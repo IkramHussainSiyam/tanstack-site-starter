@@ -285,8 +285,8 @@ css`
 
       /* Closed state. The open state and @starting-style below animate from here */
       opacity: 0;
-      scale: var(--_from-scale);
       translate: 0 var(--_from-y);
+      scale: var(--_from-scale);
 
       /* display and overlay keep the dialog on screen until the close animation ends */
       transition:
@@ -298,13 +298,13 @@ css`
 
       &[open] {
         opacity: 1;
-        scale: 1;
         translate: 0 0;
+        scale: 1;
 
         @starting-style {
           opacity: 0;
-          scale: var(--_from-scale);
           translate: 0 var(--_from-y);
+          scale: var(--_from-scale);
         }
       }
 
@@ -350,13 +350,17 @@ css`
     /* Floats so the title wraps around it instead of running under it */
     .dialog-close-icon {
       float: inline-end;
+
       display: grid;
       place-items: center;
+
       inline-size: 2.5rem;
       block-size: 2.5rem;
       margin-block-start: calc(var(--sp-2) * -1);
       margin-inline: var(--sp-4) calc(var(--sp-2) * -1);
+
       border-radius: var(--radius-round);
+
       transition: background-color 200ms ease;
 
       @media (hover: hover) {

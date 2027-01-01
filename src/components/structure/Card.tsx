@@ -57,29 +57,30 @@ css`
     .card-component {
       --_alignment: start;
 
+      position: relative;
+
       display: flex;
       flex-direction: column;
+      align-items: var(--_alignment);
       justify-content: space-between;
       row-gap: var(--sp-4);
 
-      align-items: var(--_alignment);
+      padding: var(--sp-1);
+
       text-align: var(--_alignment);
 
-      padding: var(--sp-1);
+      border: var(--border-w-1) solid var(--border-c-1);
+      border-radius: var(--radius-lg);
       background-color: var(--bg-1);
       color: var(--text-1);
-      border-radius: var(--radius-lg);
-      border: var(--border-w-1) solid var(--border-c-1);
-
-      position: relative;
 
       .card-image {
         border-radius: inherit;
       }
 
       > :not(.card-image) {
-        padding-inline: var(--sp-2);
         padding-block-end: var(--sp-2);
+        padding-inline: var(--sp-2);
       }
 
       > :first-child {

@@ -233,8 +233,6 @@
 /* ---------- Theme ---------- */
 :root,
 [data-theme="light"] {
-  color-scheme: light;
-
   /* General */
   --bg-1: var(--clr-white-100);
   --bg-2: var(--clr-white-200);
@@ -282,11 +280,10 @@
 
   --link-border: transparent;
   --link-border-hover: var(--text-1);
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
-  color-scheme: dark;
-
   /* General */
   --bg-1: var(--clr-dark-300);
   --bg-2: var(--clr-dark-100);
@@ -334,11 +331,10 @@
 
   --link-border: transparent;
   --link-border-hover: var(--text-1);
+  color-scheme: dark;
 }
 
 [data-theme="brand"] {
-  color-scheme: light;
-
   /* General */
   --bg-1: var(--clr-brand);
   --bg-2: color-mix(in srgb, var(--bg-1) 90%, var(--text-1));
@@ -386,6 +382,7 @@
 
   --link-border: transparent;
   --link-border-hover: var(--text-1);
+  color-scheme: light;
 }
 
 /* ---------- Base Stylings ---------- */
@@ -409,6 +406,7 @@ html {
 
 svg {
   display: block;
+
   inline-size: 100%;
   max-inline-size: 100%;
   block-size: 100%;
@@ -416,9 +414,8 @@ svg {
 }
 
 body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
   background-color: var(--bg-1);
   color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

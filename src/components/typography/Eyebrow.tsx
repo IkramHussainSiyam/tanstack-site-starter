@@ -41,9 +41,9 @@ css`
   @layer compositions {
     .eyebrow {
       --_margin: var(--text-md-margin);
-      text-transform: uppercase;
-      letter-spacing: var(--ls-loose);
       margin-block-end: var(--_margin);
+      letter-spacing: var(--ls-loose);
+      text-transform: uppercase;
     }
   }
 `;

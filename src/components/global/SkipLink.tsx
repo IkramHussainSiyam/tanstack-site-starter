@@ -25,6 +25,7 @@ css`
 
       padding-block: var(--sp-2);
       padding-inline: var(--sp-4);
+
       border-radius: var(--radius-sm);
       background-color: var(--text-1);
       color: var(--bg-1);

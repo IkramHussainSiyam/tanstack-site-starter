@@ -58,7 +58,6 @@ css`
 
       display: flex;
       flex-direction: column;
-
       align-items: var(--_alignment);
       text-align: var(--_alignment);
 

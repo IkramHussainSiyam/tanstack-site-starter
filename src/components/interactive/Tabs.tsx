@@ -180,12 +180,17 @@ css`
     }
 
     .tabs-trigger {
-      flex: none;
       position: relative;
+
+      flex: none;
+
       padding-block: var(--sp-3);
+
       font-weight: var(--fw-medium);
-      color: var(--text-2);
       white-space: nowrap;
+
+      color: var(--text-2);
+
       transition:
         color 200ms ease,
         background-color 200ms ease;
@@ -202,13 +207,17 @@ css`
 
       /* underline: a bar that grows from the center */
       .tabs-component[data-variant="underline"] > .tabs-list > &::after {
-        content: "";
         position: absolute;
         inset: auto 0 calc(var(--border-w-1) * -1);
+
         block-size: var(--border-w-2);
+
         background-color: currentcolor;
+
         scale: 0 1;
         transition: scale var(--_time) var(--_ease);
+
+        content: "";
       }
 
       .tabs-component[data-variant="underline"] > .tabs-list > &[aria-selected="true"]::after {
@@ -217,8 +226,8 @@ css`
 
       /* pills: the active tab gets a background */
       .tabs-component[data-variant="pills"] > .tabs-list > & {
-        padding-inline: var(--sp-4);
         padding-block: var(--sp-2);
+        padding-inline: var(--sp-4);
         border-radius: var(--radius-round);
 
         &[aria-selected="true"] {

@@ -421,8 +421,8 @@ css`
           opacity var(--_time) var(--_ease);
 
         &:has(.mega-menu-panel:popover-open) {
-          translate: -30% 0;
           opacity: 0;
+          translate: -30% 0;
         }
       }
 
@@ -438,12 +438,14 @@ css`
       display: flex;
       align-items: center;
       column-gap: var(--sp-1);
+
       padding-block: var(--sp-1);
 
       font-weight: var(--fw-medium);
       text-decoration: underline transparent;
       text-decoration-thickness: var(--border-w-2);
       text-underline-offset: 0.375em;
+
       transition: text-decoration-color 200ms ease;
 
       @media (hover: hover) {
@@ -494,6 +496,7 @@ css`
       /* Under the header, full width. It's in the top layer, so fixed means the viewport */
       position: fixed;
       inset: var(--nav-height) 0 auto;
+
       inline-size: 100%;
       max-inline-size: none;
       max-block-size: calc(100dvh - var(--nav-height));
@@ -541,6 +544,7 @@ css`
         /* Popovers default to height: fit-content. auto lets the insets set the height */
         block-size: auto;
         max-block-size: none;
+
         border-block-end: 0;
         box-shadow: none;
       }
@@ -558,11 +562,12 @@ css`
         align-items: center;
         justify-content: space-between;
         column-gap: var(--sp-3);
+
         padding-block: var(--sp-2);
         padding-inline: var(--site-margin);
 
-        background-color: var(--nav-bg);
         border-block-end: var(--border-w-1) solid var(--border-c-1);
+        background-color: var(--nav-bg);
       }
     }
 
@@ -570,9 +575,11 @@ css`
       display: flex;
       align-items: center;
       column-gap: var(--sp-1);
+
       min-block-size: 2.75rem;
       /* Lines the icon up with the edge of the page */
       margin-inline-start: -0.375rem;
+
       font-weight: var(--fw-medium);
     }
 

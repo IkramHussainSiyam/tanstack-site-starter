@@ -60,9 +60,9 @@ css`
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-
       row-gap: var(--_row-gap);
       column-gap: var(--_col-gap);
+
       margin-block-start: var(--_margin);
 
       &[data-variant="button-wrap"],
@@ -72,9 +72,9 @@ css`
 
       &[data-variant="button-wrap-full-sm"] {
         @media (width <= bkp(sm)) {
-          inline-size: 100%;
           flex-direction: column;
           align-items: stretch;
+          inline-size: 100%;
         }
       }
     }

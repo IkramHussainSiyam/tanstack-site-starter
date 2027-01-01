@@ -37,6 +37,7 @@ css`
 
       padding-block: 0.375rem;
       padding-inline: 0.75rem;
+
       font-size: 0.875rem;
       line-height: 100%;
 

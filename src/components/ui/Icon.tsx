@@ -47,14 +47,14 @@ css`
     .icon {
       --_size: 1rem;
       --_ratio: var(--ratio-1x1);
-
-      flex: none;
       display: flex;
+      flex: none;
       align-items: center;
       justify-content: center;
 
       inline-size: var(--_size);
       aspect-ratio: var(--_ratio);
+
       color: currentColor;
     }
   }
