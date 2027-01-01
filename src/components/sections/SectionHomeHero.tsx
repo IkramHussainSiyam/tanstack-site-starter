@@ -1,5 +1,4 @@
 import tssStarterImage from "#/assets/images/tss-starter-image.jpg?responsive";
-import { Image } from "#/components/media/Image";
 import { Container } from "#/components/structure/Container";
 import { ContentWrap } from "#/components/structure/ContentWrap";
 import { HStack } from "#/components/structure/HStack";
@@ -9,6 +8,7 @@ import { Eyebrow } from "#/components/typography/Eyebrow";
 import { Heading } from "#/components/typography/Heading";
 import { Text } from "#/components/typography/Text";
 import { ButtonIcon, ButtonLink } from "#/components/ui/Button";
+import { Image } from "#/components/ui/Image";
 
 /**
  * The home page's first section: eyebrow, headline, intro text, a button and the hero image.

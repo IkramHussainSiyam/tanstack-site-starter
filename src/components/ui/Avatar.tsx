@@ -1,8 +1,8 @@
 import type { PolymorphicProps } from "#/types";
 import clsx from "clsx";
 import type { ComponentPropsWithRef, ElementType } from "react";
-import { Image, type ImageProps } from "../media/Image";
 import type { HeadingTag } from "../typography/Heading";
+import { Image, type ImageProps } from "./Image";
 
 /**
  * A person: photo, name and a short description side by side. For testimonials, authors and team

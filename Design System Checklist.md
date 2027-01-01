@@ -295,35 +295,30 @@ Rules:
 
 ---
 
-## Initial Finalization
+## ✅ Initial Finalization
 
-### Full check
+### ✅ Full check
 
-- [ ] Check if all okk nothing missing
-- [ ] Check if existing things need improvements, improve
-- [ ] Look at everything review thoroughly with AI assistant
-- [ ] Test phone width, keyboard and 200% zoom
-- [ ] Fix what you find
-- [ ] Every component in all three themes on `/style-guide`
-- [ ] Keyboard, 200% zoom, reduced motion
-- [ ] Chrome, Safari, Firefox and a real phone
-- [ ] Lighthouse mobile, on `pnpm build` then `pnpm preview`
+- [x] Check if all okk nothing missing
+- [x] Check if existing things need improvements, improve
+- [x] Look at everything review thoroughly with AI assistant
+- [x] Linting formating conventions
+- [x] CSS linting / formating
+- [x] Fix what you find
 
-### Documentation (§11)
+### Documentation & Scaffolding (§11)
 
-- Core Docs in README
-- [ ] Short design system rules in `AGENTS.md`
-  - [ ] Add how to use the design system to the README
-- [ ] Agent skills
+- All Docs by default for agents in AGENTS.md or Skills, and since it's on markdown, humans also understands, since were gonna build with Ai assistant this starter is designed for that but also humans can do that if they want
 
-### Adding 6 Example Blogs and other example pages
+- Docs covers everything
+  - Main modules & architectures like: image & font loading, content-collection, static rendering, etc.
+  - Design system: tokens, components, patterns, etc.
 
-### Clean up & Publish
+- (Optional) If possible make scaffolder e.g. `pnpm create tanstack-site-starter`
 
-- [ ] Remove the trial client's content and set neutral token values
-- [ ] Run `pnpm lint`, `pnpm check` and `pnpm build`
-- [ ] Follow the new client checklist from the start, as if it were a new project
-- [ ] (Optional) if possible make pnpm / npm command to create new project
+- Clean up & Publish
+  - Run `pnpm lint`, `pnpm check` and `pnpm build`
+  - Follow the new client checklist from the start, as if it were a new project
 
 **Done when:** the starter is ready for the next client site.
 
@@ -352,6 +347,9 @@ Make a 20 Page site with all you made
 
 ### Fix the system
 
+- [ ] Lighthouse mobile, on `pnpm build` then `pnpm preview`
+- [ ] Keyboard, 200% zoom, reduced motion
+- [ ] Chrome, Safari, Firefox and a real phone
 - [ ] Fix the awkward parts in the components, not on the page
 - [ ] Update the plan if a decision changed
 

@@ -1,4 +1,3 @@
-import { Image } from "#/components/media/Image";
 import { Container } from "#/components/structure/Container";
 import { ContentWrap } from "#/components/structure/ContentWrap";
 import { Section } from "#/components/structure/Section";
@@ -6,6 +5,7 @@ import { Article } from "#/components/typography/Article";
 import { Eyebrow } from "#/components/typography/Eyebrow";
 import { Heading } from "#/components/typography/Heading";
 import { Text } from "#/components/typography/Text";
+import { Image } from "#/components/ui/Image";
 import { getSingleBlog } from "#/content/content.functions";
 import { blogCover } from "#/content/images";
 import { formatDate } from "#/utils";

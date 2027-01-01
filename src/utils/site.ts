@@ -16,7 +16,7 @@ type Site = {
   /**
    * Where the contact form sends its data. A Formspree form endpoint: create a form at
    * formspree.io and paste its URL here. Until then the form shows an error when sent.
-   * @example 'https://formspree.io/f/abcdwxyz'
+   * @example 'https://formspree.io/f/YOUR_FORM_ID'
    */
   contactFormAction: string;
   /** Links in the footer's "Social" column. */
@@ -36,7 +36,7 @@ const site: Site = {
   description:
     "A TanStack Start starter for fast marketing websites, with prerendered pages, optimized images, Markdown content, built-in SEO and plain CSS design tokens.",
   lang: "en_US",
-  contactFormAction: "https://formspree.io/f/YOUR_FORM_ID",
+  contactFormAction: "https://formspree.io/f/mdezbqkz",
   socials: [
     { label: "GitHub", href: "https://github.com/IkramHussainSiyam" },
     { label: "Facebook", href: "https://www.facebook.com/IkramHussainSiyam" },

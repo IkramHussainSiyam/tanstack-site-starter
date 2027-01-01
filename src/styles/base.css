@@ -245,14 +245,12 @@
 
   --border-c-1: color-mix(in srgb, var(--text-1) 20%, transparent);
 
-  /* Form */
+  /* Form & Status */
   --field-border: var(--border-c-1);
-  --destructive: #c4122f;
-
-  /* Status: Alert and messages */
   --success: #487d00;
   --warning: #ba4c00;
   --info: #0069a9;
+  --destructive: #c4122f;
 
   --selection-bg: color-mix(in srgb, var(--text-1) 20%, transparent);
   --selection-text: var(--text-1);
@@ -285,6 +283,7 @@
 
   --link-border: transparent;
   --link-border-hover: var(--text-1);
+
   color-scheme: light;
 }
 
@@ -301,14 +300,12 @@
 
   --border-c-1: color-mix(in srgb, var(--text-1) 20%, transparent);
 
-  /* Form */
+  /* Form & Status */
   --field-border: var(--border-c-1);
-  --destructive: #ff8a8a;
-
-  /* Status: Alert and messages */
   --success: #9fd36a;
   --warning: #ffb070;
   --info: #7cc4ff;
+  --destructive: #ff8a8a;
 
   --selection-bg: color-mix(in srgb, var(--text-1) 20%, transparent);
   --selection-text: var(--text-1);
@@ -341,6 +338,7 @@
 
   --link-border: transparent;
   --link-border-hover: var(--text-1);
+
   color-scheme: dark;
 }
 
@@ -357,14 +355,12 @@
 
   --border-c-1: color-mix(in srgb, var(--text-1) 20%, transparent);
 
-  /* Form */
+  /* Form & Status */
   --field-border: var(--border-c-1);
-  --destructive: #b00020;
-
-  /* Status: Alert and messages */
   --success: #2f5400;
   --warning: #8a3800;
   --info: #004f80;
+  --destructive: #b00020;
 
   --selection-bg: color-mix(in srgb, var(--text-1) 20%, transparent);
   --selection-text: var(--text-1);
@@ -397,6 +393,7 @@
 
   --link-border: transparent;
   --link-border-hover: var(--text-1);
+
   color-scheme: light;
 }
 

@@ -14,7 +14,7 @@ function belongsInSitemap(path: string, html: string) {
 const tanstackConfig = {
   router: {
     indexToken: /^(home|.*-home)$/,
-    routeToken: "layout",
+    routeToken: /^(layout|.*-layout)$/,
     routesDirectory: "pages",
   },
   prerender: {

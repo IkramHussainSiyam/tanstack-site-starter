@@ -30,7 +30,6 @@ import {
   SliderTrack,
 } from "#/components/interactive/Slider";
 import { Tabs, TabsList, TabsPanel, TabsTrigger } from "#/components/interactive/Tabs";
-import { Image } from "#/components/media/Image";
 import { Container } from "#/components/structure/Container";
 import { ContentWrap } from "#/components/structure/ContentWrap";
 import { Grid } from "#/components/structure/Grid";
@@ -42,6 +41,7 @@ import { Heading } from "#/components/typography/Heading";
 import { Text } from "#/components/typography/Text";
 import { Button } from "#/components/ui/Button";
 import { Form, FormInput } from "#/components/ui/Form";
+import { Image } from "#/components/ui/Image";
 import { Separator } from "#/components/ui/Separator";
 import { Hydrate } from "@tanstack/react-start";
 import { interaction, visible } from "@tanstack/react-start/hydration";

@@ -1,10 +1,10 @@
 import type { PolymorphicProps } from "#/types";
 import clsx from "clsx";
 import type { ElementType } from "react";
-import { Image, type ImageProps } from "../media/Image";
 import { Heading, type HeadingProps } from "../typography/Heading";
 import { Text, type TextProps, type TextTag } from "../typography/Text";
 import { Icon, type IconProps, type IconTag } from "../ui/Icon";
+import { Image, type ImageProps } from "../ui/Image";
 import { ContentWrap, type ContentWrapProps } from "./ContentWrap";
 import { HStack, type HStackProps } from "./HStack";
 

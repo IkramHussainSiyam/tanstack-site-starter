@@ -1,6 +1,6 @@
 import coupleImage from "#/assets/images/couple-vertical.jpg?responsive";
 import tssStarterImage from "#/assets/images/tss-starter-image.jpg?responsive";
-import { Image } from "../media/Image";
+import { LuCheck } from "react-icons/lu";
 import { Container } from "../structure/Container";
 import { ContentWrap } from "../structure/ContentWrap";
 import { Grid } from "../structure/Grid";
@@ -15,6 +15,7 @@ import { Alert, AlertDescription, AlertTitle } from "../ui/Alert";
 import { Avatar, AvatarContent, AvatarDescription, AvatarImage, AvatarTitle } from "../ui/Avatar";
 import { Badge, BadgeLink } from "../ui/Badge";
 import { Breadcrumb, BreadcrumbItem } from "../ui/Breadcrumb";
+import { Image } from "../ui/Image";
 import { Overlay } from "../ui/Overlay";
 import {
   Table,
@@ -25,7 +26,6 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/Table";
-import { LuCheck } from "react-icons/lu";
 
 /**
  * Demos of the components that have no JavaScript: one block each, in the same layout as

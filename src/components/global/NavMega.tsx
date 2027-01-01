@@ -84,6 +84,7 @@ export function NavMega({ render = true }: NavMegaProps) {
                     imageProps={{ src: tssStarterImage, alt: "", ratio: "16x9" }}
                     tags={["New"]}
                     title="See all services"
+                    titleTag="h3"
                     description="Every service side by side, with prices and timelines."
                     buttonText="Get in touch"
                     buttonLink="/contact"
