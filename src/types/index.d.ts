@@ -7,7 +7,7 @@ export type Radius = "none" | "sm" | "md" | "lg" | "round";
 export type SectionSpace = "none" | "sitemargin" | "sm" | "md" | "lg" | "header";
 export type GeneralSpace = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
 
-export type Space = "none" | "inherit" | GeneralSpace;
+export type Space = "none" | "inherit" | "auto" | GeneralSpace;
 
 export type ScreenSizes<T> = {
   base?: T;

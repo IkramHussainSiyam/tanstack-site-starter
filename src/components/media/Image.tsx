@@ -80,7 +80,7 @@ export function Image({
           "--_fit": fit,
           "--_pos-x": position?.x !== undefined && `${position.x}%`,
           "--_pos-y": position?.y !== undefined && `${position.y}%`,
-          "--_radius": radius && (radius === "none" ? "0px" : `var(--radius-${radius})`),
+          "--_radius": radius && (radius === "none" ? "0rem" : `var(--radius-${radius})`),
           "--_placeholder": showPlaceholder && placeholder === "blur" && src.placeholder,
         },
         style,
@@ -147,7 +147,7 @@ css`
       }
 
       &[data-fill] {
-        --_radius: 0px;
+        --_radius: 0rem;
 
         position: absolute;
         inset: 0;

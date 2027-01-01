@@ -134,7 +134,7 @@ css`
     .accordion-component {
       --_duration: 300ms;
       --_ease: var(--power2-out);
-      --_row-gap: 0px;
+      --_row-gap: 0rem;
       --_icon-turn: 180deg;
 
       display: grid;

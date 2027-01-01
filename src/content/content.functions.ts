@@ -3,8 +3,9 @@ import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import z from "zod";
 
+/** Every post without its body, newest first. */
 export const getBlogList = createServerFn().handler(() =>
-  allBlogs.map(({ html, ...blog }) => blog),
+  allBlogs.map(({ html, content, ...blog }) => blog).sort((a, b) => b.date.localeCompare(a.date)),
 );
 
 export const getSingleBlog = createServerFn()

@@ -24,6 +24,11 @@ export const blogsCollection = defineCollection({
     title: z.string().max(80),
     description: z.string().max(160),
     author: z.string(),
+    /** Publish date, `YYYY-MM-DD`. The list shows the newest first. */
+    date: z.iso.date(),
+    tags: z.array(z.string()).max(3).default([]),
+    /** A file in src/assets/images/blogs/. Until it exists, the starter image shows. */
+    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
   }),
 
   transform: async (doc, ctx) => {
@@ -36,6 +41,8 @@ export const blogsCollection = defineCollection({
       ...doc,
       slug: doc._meta.path,
       html,
+      /** Minutes, at about 200 words a minute. */
+      readingTime: Math.max(1, Math.round(doc.content.split(/\s+/).length / 200)),
     };
   },
 });

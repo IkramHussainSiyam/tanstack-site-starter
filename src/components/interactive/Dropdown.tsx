@@ -205,7 +205,7 @@ css`
       --_ease: var(--power2-out);
       --_time: var(--_duration);
       --_from-scale: 1;
-      --_from-y: 0px;
+      --_from-y: 0rem;
 
       display: inline-block;
 

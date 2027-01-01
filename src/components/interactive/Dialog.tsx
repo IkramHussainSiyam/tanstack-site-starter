@@ -268,7 +268,7 @@ css`
       --_time: var(--_duration);
       --_size: 32rem;
       --_from-scale: 1;
-      --_from-y: 0px;
+      --_from-y: 0rem;
 
       inline-size: min(100% - var(--site-margin) * 2, var(--_size));
       max-inline-size: none;

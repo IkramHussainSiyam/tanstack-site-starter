@@ -152,7 +152,7 @@ css`
       --_duration: 400ms;
       --_ease: var(--power2-out);
       --_time: var(--_duration);
-      --_shift: 0px;
+      --_shift: 0rem;
 
       display: grid;
       grid-template-columns: minmax(0, 1fr);

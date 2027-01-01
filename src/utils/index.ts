@@ -15,13 +15,15 @@ export function slugify(text: string): string {
 export function spaceValue(space?: Space) {
   if (!space) return;
 
-  if (space === "none") {
-    // "0px" and not "0", because calc() needs a unit
-    return "0px";
-  } else if (space === "inherit") {
-    return "inherit";
-  } else {
-    return `var(--sp-${space})`;
+  switch (space) {
+    case "none":
+      return "0rem";
+    case "inherit":
+      return "inherit";
+    case "auto":
+      return "auto";
+    default:
+      return `var(--sp-${space})`;
   }
 }
 
@@ -91,4 +93,14 @@ export function styles(
   }
 
   return Object.keys(result).length > 0 ? result : undefined;
+}
+
+/** `2026-12-01` → `1 Dec 2026`. Reads the date as UTC, so it's the same on the server and in every time zone. */
+export function formatDate(isoDate: string, locale = "en-GB") {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(isoDate));
 }
