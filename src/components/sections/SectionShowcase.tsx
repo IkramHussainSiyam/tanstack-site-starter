@@ -43,10 +43,19 @@ import { Text } from "#/components/typography/Text";
 import { Button } from "#/components/ui/Button";
 import { Form, FormInput } from "#/components/ui/Form";
 import Separator from "#/components/ui/Separator";
+import { Hydrate } from "@tanstack/react-start";
+import { interaction, visible } from "@tanstack/react-start/hydration";
 import { type SubmitEvent, useState } from "react";
 import { LuPlus } from "react-icons/lu";
 
-/** One block per interactive component. Add the next one below the last. */
+/**
+ * One block per interactive component. Add the next one below the last.
+ *
+ * Each demo sits in a <Hydrate> boundary. The page arrives as HTML, and React hydrates a boundary
+ * only when its `when` is met: `visible()` when it nears the screen, `interaction()` on first
+ * hover or focus, `idle()` when the browser is free, `media("(width <= 48rem)")` on a screen
+ * size. The JSX inside each boundary is split into its own small chunk.
+ */
 export function SectionShowcase() {
   return (
     <Section>
@@ -115,37 +124,40 @@ export function SectionShowcase() {
           </LayoutColumn>
 
           <LayoutColumn>
-            <HStack variant="button-wrap" margin="none">
-              <Dialog>
-                <DialogTrigger variant="primary">Basic dialog</DialogTrigger>
-                <DialogContent closeOnOutsideClick>
-                  <DialogTitle>Native and light</DialogTitle>
-                  <DialogDescription>
-                    The browser traps focus, closes on Escape and puts focus back on the button.
-                    This one also closes when you click outside.
-                  </DialogDescription>
-                  <HStack variant="button-wrap" margin="none">
-                    <DialogClose variant="primary">Got it</DialogClose>
-                  </HStack>
-                </DialogContent>
-              </Dialog>
+            {/* The controlled dialog needs React running before its first open */}
+            <Hydrate when={visible()}>
+              <HStack variant="button-wrap" margin="none">
+                <Dialog>
+                  <DialogTrigger variant="primary">Basic dialog</DialogTrigger>
+                  <DialogContent closeOnOutsideClick>
+                    <DialogTitle>Native and light</DialogTitle>
+                    <DialogDescription>
+                      The browser traps focus, closes on Escape and puts focus back on the button.
+                      This one also closes when you click outside.
+                    </DialogDescription>
+                    <HStack variant="button-wrap" margin="none">
+                      <DialogClose variant="primary">Got it</DialogClose>
+                    </HStack>
+                  </DialogContent>
+                </Dialog>
 
-              <NewsletterDialog />
+                <NewsletterDialog />
 
-              <Dialog>
-                <DialogTrigger variant="secondary">Alert dialog</DialogTrigger>
-                <DialogContent alert size="sm" animation="fade">
-                  <DialogTitle>Delete this project?</DialogTitle>
-                  <DialogDescription>
-                    Escape and outside clicks do nothing here: pick one of the buttons.
-                  </DialogDescription>
-                  <HStack variant="button-wrap" margin="none">
-                    <DialogClose variant="secondary">Cancel</DialogClose>
-                    <DialogClose variant="primary">Delete</DialogClose>
-                  </HStack>
-                </DialogContent>
-              </Dialog>
-            </HStack>
+                <Dialog>
+                  <DialogTrigger variant="secondary">Alert dialog</DialogTrigger>
+                  <DialogContent alert size="sm" animation="fade">
+                    <DialogTitle>Delete this project?</DialogTitle>
+                    <DialogDescription>
+                      Escape and outside clicks do nothing here: pick one of the buttons.
+                    </DialogDescription>
+                    <HStack variant="button-wrap" margin="none">
+                      <DialogClose variant="secondary">Cancel</DialogClose>
+                      <DialogClose variant="primary">Delete</DialogClose>
+                    </HStack>
+                  </DialogContent>
+                </Dialog>
+              </HStack>
+            </Hydrate>
           </LayoutColumn>
         </Layout>
 
@@ -160,41 +172,44 @@ export function SectionShowcase() {
             </Text>
           </LayoutColumn>
 
-          <Grid variant="columns" colCount={{ base: 1 }} rowGap="10">
-            <Tabs defaultValue={steps[0].value}>
-              <TabsList aria-label="Process">
+          {/* Tabs need React to switch, so hydrate when they scroll into view */}
+          <Hydrate when={visible()}>
+            <Grid variant="columns" colCount={{ base: 1 }} rowGap="10">
+              <Tabs defaultValue={steps[0].value}>
+                <TabsList aria-label="Process">
+                  {steps.map((step) => (
+                    <TabsTrigger key={step.value} value={step.value}>
+                      {step.label}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
                 {steps.map((step) => (
-                  <TabsTrigger key={step.value} value={step.value}>
-                    {step.label}
-                  </TabsTrigger>
+                  <TabsPanel key={step.value} value={step.value}>
+                    <Text as="p" textStyle="md" margin="none">
+                      {step.text}
+                    </Text>
+                  </TabsPanel>
                 ))}
-              </TabsList>
-              {steps.map((step) => (
-                <TabsPanel key={step.value} value={step.value}>
-                  <Text as="p" textStyle="md" margin="none">
-                    {step.text}
-                  </Text>
-                </TabsPanel>
-              ))}
-            </Tabs>
+              </Tabs>
 
-            <Tabs defaultValue={steps[1].value} variant="pills" animation="fade" duration={250}>
-              <TabsList aria-label="Process, pills">
+              <Tabs defaultValue={steps[1].value} variant="pills" animation="fade" duration={250}>
+                <TabsList aria-label="Process, pills">
+                  {steps.map((step) => (
+                    <TabsTrigger key={step.value} value={step.value}>
+                      {step.label}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
                 {steps.map((step) => (
-                  <TabsTrigger key={step.value} value={step.value}>
-                    {step.label}
-                  </TabsTrigger>
+                  <TabsPanel key={step.value} value={step.value}>
+                    <Text as="p" textStyle="md" margin="none">
+                      {step.text}
+                    </Text>
+                  </TabsPanel>
                 ))}
-              </TabsList>
-              {steps.map((step) => (
-                <TabsPanel key={step.value} value={step.value}>
-                  <Text as="p" textStyle="md" margin="none">
-                    {step.text}
-                  </Text>
-                </TabsPanel>
-              ))}
-            </Tabs>
-          </Grid>
+              </Tabs>
+            </Grid>
+          </Hydrate>
         </Layout>
 
         {/* Dropdown */}
@@ -210,44 +225,48 @@ export function SectionShowcase() {
           </LayoutColumn>
 
           <LayoutColumn>
-            <HStack variant="button-wrap" margin="none">
-              <Dropdown>
-                <DropdownTrigger variant="primary">Pages</DropdownTrigger>
-                <DropdownContent>
-                  <DropdownItemLink to="/">Home</DropdownItemLink>
-                  <DropdownItemLink to="/blogs">Blogs</DropdownItemLink>
-                  <DropdownItemLink to="/contact">Contact</DropdownItemLink>
-                  <Separator variant="sm" direction="x" />
-                  <DropdownItem href="https://tanstack.com/start" target="_blank">
-                    TanStack Start
-                  </DropdownItem>
-                </DropdownContent>
-              </Dropdown>
+            {/* Click menus open natively before hydration. The first hover only loads the code, */}
+            {/* so the hover menu opens from the second hover on. Use visible() if that matters. */}
+            <Hydrate when={interaction({ events: ["pointerenter", "focusin"] })}>
+              <HStack variant="button-wrap" margin="none">
+                <Dropdown>
+                  <DropdownTrigger variant="primary">Pages</DropdownTrigger>
+                  <DropdownContent>
+                    <DropdownItemLink to="/">Home</DropdownItemLink>
+                    <DropdownItemLink to="/blogs">Blogs</DropdownItemLink>
+                    <DropdownItemLink to="/contact">Contact</DropdownItemLink>
+                    <Separator variant="sm" direction="x" />
+                    <DropdownItem href="https://tanstack.com/start" target="_blank">
+                      TanStack Start
+                    </DropdownItem>
+                  </DropdownContent>
+                </Dropdown>
 
-              <Dropdown openOn="hover" align="center" animation="slide">
-                <DropdownTrigger variant="secondary">Hover me</DropdownTrigger>
-                <DropdownContent>
-                  <DropdownItem as="button" type="button">
-                    First action
-                  </DropdownItem>
-                  <DropdownItem as="button" type="button">
-                    Second action
-                  </DropdownItem>
-                </DropdownContent>
-              </Dropdown>
+                <Dropdown openOn="hover" align="center" animation="slide">
+                  <DropdownTrigger variant="secondary">Hover me</DropdownTrigger>
+                  <DropdownContent>
+                    <DropdownItem as="button" type="button">
+                      First action
+                    </DropdownItem>
+                    <DropdownItem as="button" type="button">
+                      Second action
+                    </DropdownItem>
+                  </DropdownContent>
+                </Dropdown>
 
-              <Dropdown side="top" align="end" animation="fade">
-                <DropdownTrigger variant="secondary">Opens above</DropdownTrigger>
-                <DropdownContent>
-                  <DropdownItem as="button" type="button">
-                    Edit
-                  </DropdownItem>
-                  <DropdownItem as="button" type="button">
-                    Duplicate
-                  </DropdownItem>
-                </DropdownContent>
-              </Dropdown>
-            </HStack>
+                <Dropdown side="top" align="end" animation="fade">
+                  <DropdownTrigger variant="secondary">Opens above</DropdownTrigger>
+                  <DropdownContent>
+                    <DropdownItem as="button" type="button">
+                      Edit
+                    </DropdownItem>
+                    <DropdownItem as="button" type="button">
+                      Duplicate
+                    </DropdownItem>
+                  </DropdownContent>
+                </Dropdown>
+              </HStack>
+            </Hydrate>
           </LayoutColumn>
         </Layout>
 
@@ -262,44 +281,57 @@ export function SectionShowcase() {
           </Text>
         </ContentWrap>
 
-        <Slider
-          aria-label="Example slides"
-          slidesPerView={{ base: 3.5, lg: 2.5, md: 1.5, sm: 1.2 }}>
-          <SliderTrack>
-            {Array.from({ length: 8 }, (_, i) => (
-              <SliderSlide key={i} className="showcase-slide">
-                <Text as="p" textStyle="h2" margin="none">
-                  {String(i + 1).padStart(2, "0")}
-                </Text>
-                <Text as="p" textStyle="md" margin="none">
-                  Slide {i + 1}
-                </Text>
-              </SliderSlide>
-            ))}
-          </SliderTrack>
-          <HStack variant="base" style={{ justifyContent: "space-between", alignItems: "center" }}>
-            <SliderDots />
-            <HStack variant="base" colGap="2">
+        {/* Swiping works before hydration (native scroll); the arrows and dots need React */}
+        <Hydrate when={visible({ rootMargin: "200px" })}>
+          <Slider
+            aria-label="Example slides"
+            slidesPerView={{ base: 3.5, lg: 2.5, md: 1.5, sm: 1.2 }}>
+            <SliderTrack>
+              {Array.from({ length: 8 }, (_, i) => (
+                <SliderSlide key={i} className="showcase-slide">
+                  <Text as="p" textStyle="h2" margin="none">
+                    {String(i + 1).padStart(2, "0")}
+                  </Text>
+                  <Text as="p" textStyle="md" margin="none">
+                    Slide {i + 1}
+                  </Text>
+                </SliderSlide>
+              ))}
+            </SliderTrack>
+            <HStack
+              variant="base"
+              style={{ justifyContent: "space-between", alignItems: "center" }}>
+              <SliderDots />
+              <HStack variant="base" colGap="2">
+                <SliderPrev />
+                <SliderNext />
+              </HStack>
+            </HStack>
+          </Slider>
+        </Hydrate>
+
+        {/* Autoplay needs React, so it starts once the slider is near the screen */}
+        <Hydrate when={visible({ rootMargin: "200px" })}>
+          <Slider
+            aria-label="Photos"
+            effect="fade"
+            autoplay={4000}
+            duration={800}
+            ease="sine-in-out">
+            <SliderTrack>
+              {photos.map((photo) => (
+                <SliderSlide key={photo.alt}>
+                  <Image src={photo.src} alt={photo.alt} ratio="16x9" fit="cover" radius="sm" />
+                </SliderSlide>
+              ))}
+            </SliderTrack>
+            <HStack variant="base" style={{ justifyContent: "center", alignItems: "center" }}>
               <SliderPrev />
+              <SliderDots />
               <SliderNext />
             </HStack>
-          </HStack>
-        </Slider>
-
-        <Slider aria-label="Photos" effect="fade" autoplay={4000} duration={800} ease="sine-in-out">
-          <SliderTrack>
-            {photos.map((photo) => (
-              <SliderSlide key={photo.alt}>
-                <Image src={photo.src} alt={photo.alt} ratio="16x9" fit="cover" radius="sm" />
-              </SliderSlide>
-            ))}
-          </SliderTrack>
-          <HStack variant="base" style={{ justifyContent: "center", alignItems: "center" }}>
-            <SliderPrev />
-            <SliderDots />
-            <SliderNext />
-          </HStack>
-        </Slider>
+          </Slider>
+        </Hydrate>
       </Container>
     </Section>
   );
